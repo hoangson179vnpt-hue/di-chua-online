@@ -42,24 +42,17 @@
         .animate-shake {
             animation: shakeItem 0.35s ease-in-out;
         }
-        @keyframes pulseGlow {
-            0%, 100% { filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.4)); }
-            50% { filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.8)); }
-        }
-        .buddha-glow {
-            animation: pulseGlow 4s infinite ease-in-out;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col w-full bg-[#0f1422] relative pb-24">
 
     <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-amber-800/40 px-4 py-3 flex items-center justify-between w-full shadow-md">
         <div class="flex items-center gap-2">
-            <span class="text-amber-400 text-xl animate-pulse">🪷</span>
+            <span class="text-amber-400 text-xl">🪷</span>
             <h1 class="font-serif-vn font-bold text-amber-400 text-base sm:text-lg">Đi Chùa Online</h1>
         </div>
         <div class="flex items-center gap-2">
-            <span id="clock" class="text-xs text-slate-400 font-mono bg-slate-900 px-2 py-1 rounded border border-slate-800">00:00</span>
+            <span id="clock" class="text-xs text-slate-400 font-mono bg-slate-900 px-2.5 py-1 rounded border border-slate-800">00:00</span>
             <button onclick="ringBell()" class="bg-amber-500/20 active:bg-amber-500/40 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-full text-xs font-medium flex items-center gap-1 transition">
                 <span>🔔</span>
                 <span>Thỉnh Chuông</span>
@@ -69,20 +62,18 @@
 
     <main class="flex-1 p-4 space-y-5 w-full max-w-xl mx-auto">
         <section class="bg-gradient-to-b from-amber-950/60 via-[#141b2d] to-[#0f1422] border border-amber-700/50 rounded-2xl p-4 text-center relative overflow-hidden shadow-xl">
-            <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
             <div class="relative z-10 flex flex-col items-center">
-                <!-- Hình Phật dát vàng chân thực sắc nét -->
-                <div class="w-full h-72 rounded-xl overflow-hidden border-2 border-amber-500/60 shadow-2xl relative flex items-center justify-center bg-black buddha-glow">
-                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/4QBaRXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAA==" alt="Phật A Di Đà Dát Vàng" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none"></div>
+                <!-- Dùng link ảnh Phật dát vàng trực tiếp chuẩn xác, không sợ lỗi trống ảnh -->
+                <div class="w-full h-72 rounded-xl overflow-hidden border-2 border-amber-500/60 shadow-2xl relative flex items-center justify-center bg-black">
+                    <img src="https://images.unsplash.com/photo-1543248939-f9c34d3d2a45?q=80&w=1000&auto=format&fit=crop" onerror="this.src='https://images.unsplash.com/photo-1609137144813-7728d8bd8164?q=80&w=1000&auto=format&fit=crop'" alt="Phật A Di Đà Dát Vàng" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
                 </div>
 
                 <h2 class="font-serif-vn text-xl font-bold text-amber-300 tracking-wide mt-3 drop-shadow">Nam Mô A Di Đà Phật</h2>
                 <p class="text-xs text-amber-200/80 mt-0.5">Đại Hùng Bảo Điện • Tâm Thành Tất Ứng</p>
             </div>
 
-            <!-- Khu vực hương nhang & khói trầm -->
+            <!-- Hiệu ứng hương nhang & khói trầm -->
             <div class="relative mt-8 pt-3 flex flex-col items-center">
                 <div id="smoke-box" class="absolute -top-14 flex gap-4 hidden pointer-events-none">
                     <div class="w-2.5 h-16 bg-slate-300/30 rounded-full blur-sm smoke-1"></div>
@@ -125,16 +116,4 @@
                 </h3>
                 <span class="text-[11px] text-slate-400">Công đức: <b id="merit-points" class="text-amber-400">108</b></span>
             </div>
-            <input type="text" id="input-name" placeholder="Nhập họ tên tín chủ..." class="w-full bg-[#0b0f19] border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
-            <textarea id="input-wish" rows="2" placeholder="Nhập lời khấn nguyện (gia đạo bình an, sức khỏe, tài lộc...)" class="w-full bg-[#0b0f19] border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 resize-none transition"></textarea>
-            <button onclick="sendWish()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 active:scale-[0.98] text-slate-950 font-bold py-3 px-4 rounded-xl text-sm shadow-lg transition block text-center">
-                Thành Kính Dâng Lời Nguyện
-            </button>
-        </section>
-
-        <section class="bg-[#141b2d] border border-slate-800 rounded-2xl p-4 shadow-xl">
-            <h3 class="text-sm font-bold text-amber-400 mb-3 flex items-center gap-1.5">
-                <span>🙏</span><span>Lời Nguyện Cầu Tại Đạo Tràng</span>
-            </h3>
-            <div id="wishes-container" class="space-y-2.5 max-h-48 overflow-y-auto text-xs pr-1">
-                <div class="bg-[#0b0f19]/80 p-3 rounded-xl border border-slate-
+            <input type="text" id="input-name" placeholder="Nhập họ tên tín chủ
