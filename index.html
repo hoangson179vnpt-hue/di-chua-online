@@ -42,13 +42,6 @@
         .animate-shake {
             animation: shakeItem 0.35s ease-in-out;
         }
-        @keyframes auraGlow {
-            0%, 100% { filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.6)); }
-            50% { filter: drop-shadow(0 0 28px rgba(245, 158, 11, 0.95)); }
-        }
-        .buddha-aura {
-            animation: auraGlow 4s infinite ease-in-out;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col w-full bg-[#0b0f19] relative pb-24">
@@ -70,20 +63,247 @@
 
     <!-- Main Content -->
     <main class="flex-1 p-4 space-y-5 w-full max-w-xl mx-auto">
-        <!-- Chính Điện - Tượng Phật Dát Vàng & Hào Quang -->
+        <!-- Chính Điện - Hình ảnh Phật thực tế -->
         <section class="bg-gradient-to-b from-amber-950/70 via-[#141b2d] to-[#0f1422] border border-amber-600/50 rounded-2xl p-4 text-center relative overflow-hidden shadow-2xl">
             <div class="absolute -top-12 left-1/2 -translate-x-1/2 w-72 h-72 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="relative z-10 flex flex-col items-center">
-                <!-- Khung Tượng Phật Đát Vàng Trực Quan Tuyệt Đẹp -->
-                <div class="w-full h-80 rounded-xl overflow-hidden border-2 border-amber-500/80 shadow-2xl relative flex flex-col items-center justify-center bg-gradient-to-b from-[#1c1208] via-[#2d1e0a] to-[#0a0603] p-4 buddha-aura">
-                    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]"></div>
-                    
-                    <!-- Hào quang Phật -->
-                    <div class="absolute w-48 h-48 rounded-full border-2 border-amber-400/50 animate-pulse flex items-center justify-center bg-amber-500/5">
-                        <div class="w-36 h-36 rounded-full border border-amber-300/40"></div>
-                    </div>
+                <div class="w-full h-80 rounded-xl overflow-hidden border-2 border-amber-500/80 shadow-2xl relative flex items-center justify-center bg-black">
+                    <img src="1000035753_2.jpg" onerror="this.src='https://images.unsplash.com/photo-1543248939-f9c34d3d2a45?q=80&w=1000&auto=format&fit=crop'" alt="Phật A Di Đà Dát Vàng" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none"></div>
+                </div>
 
-                    <!-- Tượng Phật SVG Dát Vàng Trang Nghiêm -->
-                    <svg class="w-36 h-36 text-amber-400 drop-shadow-[0_0_20px_rgba(245,158,11,0.8)] relative z-10" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2C9.5 2 7.5 4 7.5 6.5C7.5 7.8 8.1 9 9 9.8V12C6 12.3 3.5 14.8 3.5 18C3.5 20.2 5.3 22 7.5 22H16.5C18.7 22 20.5 20.2 20.5 18C20.5 14.8 18 12.3 15 12V9.8C15.9 9 16.5 7.8 16.5 6.5C16.5 4 14.5 2 12 2M12 4C13.4 4 14.5 5.1 14.5 6.5C14.5 7.9 13.4 9 12 9C10.6 9 9.5 7.9 9.5 6.5C9.5 5.1 10.6 4 12 4M12 14C15.3 14 18 15.6 18 17.5C18 19.4 15.3 21 12 21C8.7 21 6 19.4 6 17.5C6
+                <h2 class="font-serif-vn text-xl font-bold text-amber-300 tracking-wide mt-3 drop-shadow">Nam Mô A Di Đà Phật</h2>
+                <p class="text-xs text-amber-200/80 mt-0.5">Tâm Thành Tất Ứng • Vạn Sự Cát Tường</p>
+            </div>
+
+            <!-- Hương Nhang & Khói Trầm -->
+            <div class="relative mt-8 pt-3 flex flex-col items-center">
+                <div id="smoke-box" class="absolute -top-16 flex gap-4 hidden pointer-events-none">
+                    <div class="w-2.5 h-16 bg-slate-300/35 rounded-full blur-sm smoke-1"></div>
+                    <div class="w-3.5 h-20 bg-amber-100/35 rounded-full blur-sm smoke-2"></div>
+                    <div class="w-2.5 h-16 bg-slate-300/35 rounded-full blur-sm smoke-3"></div>
+                </div>
+
+                <div id="incense-sticks" class="absolute -top-9 flex gap-3 hidden">
+                    <div class="w-1 h-11 bg-amber-600 rounded-t-full relative"><span class="absolute -top-1 -left-0.5 w-2 h-2 bg-red-500 rounded-full animate-ping"></span><span class="absolute -top-0.5 left-0 w-1 h-1.5 bg-orange-400 rounded-full"></span></div>
+                    <div class="w-1 h-12 bg-amber-600 rounded-t-full relative -mt-1"><span class="absolute -top-1 -left-0.5 w-2 h-2 bg-red-500 rounded-full animate-ping"></span><span class="absolute -top-0.5 left-0 w-1 h-1.5 bg-orange-400 rounded-full"></span></div>
+                    <div class="w-1 h-11 bg-amber-600 rounded-t-full relative"><span class="absolute -top-1 -left-0.5 w-2 h-2 bg-red-500 rounded-full animate-ping"></span><span class="absolute -top-0.5 left-0 w-1 h-1.5 bg-orange-400 rounded-full"></span></div>
+                </div>
+
+                <div class="w-44 h-12 bg-gradient-to-b from-amber-600 via-amber-800 to-amber-950 border border-amber-400/70 rounded-b-2xl rounded-t-lg shadow-xl flex items-center justify-center relative">
+                    <div class="w-36 h-1.5 bg-amber-950 rounded-full absolute top-1 shadow-inner"></div>
+                    <span class="text-[11px] font-serif-vn font-bold text-amber-200 tracking-widest mt-1">LƯ HƯƠNG TÂM THÀNH</span>
+                </div>
+            </div>
+
+            <!-- Nút Tương Tác -->
+            <div class="grid grid-cols-3 gap-2.5 mt-6">
+                <button onclick="lightIncense()" class="bg-amber-500 active:bg-amber-600 text-slate-950 font-bold py-3.5 px-2 rounded-xl text-xs shadow-lg flex flex-col items-center justify-center gap-1 transition active:scale-95">
+                    <span class="text-lg">🕯️</span>
+                    <span id="incense-label">Thắp Hương</span>
+                </button>
+                <button id="wooden-fish-btn" onclick="hitWoodenFish()" class="bg-amber-900/70 active:bg-amber-800 border border-amber-500/60 text-amber-200 font-bold py-3.5 px-2 rounded-xl text-xs shadow-lg flex flex-col items-center justify-center gap-1 transition active:scale-95">
+                    <span class="text-lg">🪵</span>
+                    <span>Gõ Mõ (<span id="chant-count">0</span>)</span>
+                </button>
+                <button onclick="openFortune()" class="bg-slate-800 active:bg-slate-700 border border-amber-500/60 text-amber-300 font-bold py-3.5 px-2 rounded-xl text-xs shadow-lg flex flex-col items-center justify-center gap-1 transition active:scale-95">
+                    <span class="text-lg">🎋</span>
+                    <span>Xin Quẻ</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Form Nguyện Cầu -->
+        <section class="bg-[#141b2d] border border-slate-800 rounded-2xl p-4 shadow-xl space-y-3">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-amber-400 flex items-center gap-1.5">
+                    <span>✍️</span><span>Gửi Lời Nguyện Cầu Bình An</span>
+                </h3>
+                <span class="text-[11px] text-slate-400">Công đức: <b id="merit-points" class="text-amber-400">108</b></span>
+            </div>
+            <input type="text" id="input-name" placeholder="Nhập họ tên tín chủ..." class="w-full bg-[#0b0f19] border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 transition">
+            <textarea id="input-wish" rows="2" placeholder="Nhập lời khấn nguyện (gia đạo bình an, sức khỏe, tài lộc...)" class="w-full bg-[#0b0f19] border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 resize-none transition"></textarea>
+            <button onclick="sendWish()" class="w-full bg-gradient-to-r from-amber-500 to-amber-600 active:scale-[0.98] text-slate-950 font-bold py-3 px-4 rounded-xl text-sm shadow-lg transition block text-center">
+                Thành Kính Dâng Lời Nguyện
+            </button>
+        </section>
+
+        <!-- Danh Sách Lời Nguyện Cầu -->
+        <section class="bg-[#141b2d] border border-slate-800 rounded-2xl p-4 shadow-xl">
+            <h3 class="text-sm font-bold text-amber-400 mb-3 flex items-center gap-1.5">
+                <span>🙏</span><span>Lời Nguyện Cầu Tại Đạo Tràng</span>
+            </h3>
+            <div id="wishes-container" class="space-y-2.5 max-h-48 overflow-y-auto text-xs pr-1">
+                <div class="bg-[#0b0f19]/80 p-3 rounded-xl border border-slate-800/80 shadow-sm">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold text-amber-300">Phật tử Diệu Âm</span>
+                        <span class="text-[10px] text-slate-500">Vừa xong</span>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">Nam Mô A Di Đà Phật, cầu nguyện cho gia đạo bình an, vạn sự cát tường.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Xin Xăm -->
+    <div id="fortune-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-[#141b2d] border border-amber-500/60 rounded-2xl w-full max-w-sm p-5 text-center relative shadow-2xl">
+            <button onclick="closeFortune()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center text-sm font-bold hover:bg-slate-700 transition">✕</button>
+            <div id="tube-icon" class="text-6xl my-3 inline-block drop-shadow-lg">🎋</div>
+            <h3 class="font-serif-vn text-xl font-bold text-amber-400">Xin Xăm Quan Âm</h3>
+            <p class="text-[11px] text-slate-400 mb-3">Chắp tay thành tâm niệm danh hiệu Bồ Tát trước khi lắc quẻ</p>
+            <div id="fortune-result" class="bg-[#0b0f19] border border-amber-900/50 rounded-xl p-3.5 my-3 text-left min-h-[120px] flex flex-col justify-center">
+                <p class="text-xs text-slate-300 text-center italic">"Tâm thành thì linh ứng. Mời thí chủ bấm nút bên dưới để lắc ống xăm..."</p>
+            </div>
+            <button onclick="shakeFortune()" class="w-full bg-amber-500 active:bg-amber-600 text-slate-950 font-bold py-3.5 rounded-xl text-sm shadow-xl transition active:scale-98">
+                Lắc Ống Xin Quẻ
+            </button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 w-full bg-[#070a12]/95 backdrop-blur-md border-t border-slate-800 py-2.5 px-4 grid grid-cols-4 text-center text-[11px] z-40 max-w-xl mx-auto shadow-2xl">
+        <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="flex flex-col items-center gap-0.5 text-amber-400 font-medium">
+            <span class="text-base">🏯</span><span>Chính Điện</span>
+        </button>
+        <button onclick="hitWoodenFish()" class="flex flex-col items-center gap-0.5 text-slate-400 active:text-amber-400 transition">
+            <span class="text-base">🪵</span><span>Gõ Mõ</span>
+        </button>
+        <button onclick="openFortune()" class="flex flex-col items-center gap-0.5 text-slate-400 active:text-amber-400 transition">
+            <span class="text-base">🎋</span><span>Xin Quẻ</span>
+        </button>
+        <button onclick="ringBell()" class="flex flex-col items-center gap-0.5 text-slate-400 active:text-amber-400 transition">
+            <span class="text-base">🔔</span><span>Thỉnh Chuông</span>
+        </button>
+    </nav>
+
+    <!-- JavaScript Xử Lý Âm Thanh & Tương Tác -->
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('clock').textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        let audioCtx = null;
+        function initAudio() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        // Âm thanh gõ mõ trầm ấm
+        function playWoodenFishSound() {
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(320, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.12);
+            gain.gain.setValueAtTime(0.9, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.16);
+        }
+
+        // Âm thanh chuông chùa ngân vang
+        function ringBell() {
+            initAudio();
+            const now = audioCtx.currentTime;
+            [523.25, 1046.5, 1567.98].forEach((freq, idx) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.4 / (idx + 1), now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.5);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 2.5);
+            });
+            addMerit(5);
+        }
+
+        let incenseLit = false;
+        function lightIncense() {
+            ringBell();
+            if (!incenseLit) {
+                document.getElementById('incense-sticks').classList.remove('hidden');
+                document.getElementById('smoke-box').classList.remove('hidden');
+                document.getElementById('incense-label').textContent = 'Đang Cháy';
+                incenseLit = true;
+                addMerit(10);
+                alert('Nam Mô A Di Đà Phật! Đã dâng 3 nén tâm hương lên Phật đài.');
+            } else {
+                alert('Hương đang tỏa khói, lòng thành của thí chủ đã thấu.');
+            }
+        }
+
+        let chantTotal = 0;
+        let meritTotal = 108;
+        function addMerit(points) {
+            meritTotal += points;
+            document.getElementById('merit-points').textContent = meritTotal.toLocaleString('vi-VN');
+        }
+
+        function hitWoodenFish() {
+            playWoodenFishSound();
+            chantTotal++;
+            document.getElementById('chant-count').textContent = chantTotal;
+            addMerit(1);
+            const btn = document.getElementById('wooden-fish-btn');
+            btn.classList.remove('animate-shake');
+            void btn.offsetWidth;
+            btn.classList.add('animate-shake');
+        }
+
+        function sendWish() {
+            const name = document.getElementById('input-name').value.trim();
+            const wish = document.getElementById('input-wish').value.trim();
+            if (!name || !wish) {
+                alert('Xin thí chủ vui lòng nhập đầy đủ họ tên và lời nguyện cầu.');
+                return;
+            }
+            const container = document.getElementById('wishes-container');
+            const card = document.createElement('div');
+            card.className = 'bg-[#0b0f19]/80 p-3 rounded-xl border border-amber-500/30 shadow-sm';
+            card.innerHTML = `<div class="flex justify-between items-center mb-1"><span class="font-semibold text-amber-300">${name}</span><span class="text-[10px] text-slate-500">Vừa xong</span></div><p class="text-slate-300 leading-relaxed">${wish}</p>`;
+            container.prepend(card);
+            document.getElementById('input-name').value = '';
+            document.getElementById('input-wish').value = '';
+            ringBell();
+            addMerit(20);
+            alert('Lời nguyện cầu đã được dâng lên Phật đài. Nguyện chúc thí chủ vạn sự bình an!');
+        }
+
+        const fortuneList = [
+            { number: "Quẻ Số 01 - Thượng Thượng", title: "Tiên Ông Chỉ Lộ", poem: "Mây tan trăng sáng chiếu muôn nơi,\nViệc lớn thành công bởi ý trời.\nCầu tài, cầu lộc đều như ý,\nGia đạo bình an phước thảnh thơi.", meaning: "Đây là quẻ đại cát. Mọi dự định sắp tới của bạn đều gặp quý nhân phù trợ, công việc hanh thông." },
+            { number: "Quẻ Số 08 - Đại Cát", title: "Tùng Bách Gặp Xuân", poem: "Cây tùng gặp nắng đón mùa xuân,\nVượt qua gian khó hóa hồng ân.\nGiữ tâm lương thiện bền ý chí,\nTài lộc tự nhiên đến thật gần.", meaning: "Những khó khăn trước mắt sắp qua đi. Hãy kiên nhẫn và giữ vững ý chí, thành quả tốt đẹp sẽ đến." },
+            { number: "Quẻ Số 15 - Trung Cát", title: "Thuyền Thuận Gió Xuôi", poem: "Gió nhẹ buồm căng lướt sóng êm,\nTâm an vạn sự tự êm đềm,\nChớ nên nóng vội mà hư việc,\nTích đức hành thiện phước dày thêm.", meaning: "Mọi việc diễn ra ổn định. Làm việc thiện và giữ tâm bình tĩnh sẽ gặp nhiều may mắn." }
+        ];
+
+        function openFortune() { document.getElementById('fortune-modal').classList.remove('hidden'); }
+        function closeFortune() { document.getElementById('fortune-modal').classList.add('hidden'); }
+
+        function shakeFortune() {
+            const tube = document.getElementById('tube-icon');
+            const resultBox = document.getElementById('fortune-result');
+            playWoodenFishSound();
+            tube.classList.remove('animate-shake');
+            void tube.offsetWidth;
+            tube.classList.add('animate-shake');
+            resultBox.innerHTML = `<p class="text-xs text-amber-300 text-center animate-pulse">Đang lắc ống xăm, xin chờ trong giây lát...</p>`;
+            setTimeout(() => {
+                ringBell();
+                const q = fortuneList[Math.floor(Math.random() * fortuneList.length)];
+                resultBox.innerHTML = `<div class="space-y-1.5"><div class="text-xs font-bold text-amber-400 text-center border-b border-amber-800/50 pb-1">${q.number} • ${q.title}</div><pre class="font-serif-vn text-xs text-amber-200 whitespace-pre-line text-center leading-relaxed italic py-1">${q.poem}</pre><p class="text-[11px] text-slate-300 leading-relaxed pt-1 border-t border-slate-800"><b class="text-amber-400">Lời giải:</b> ${q.meaning}</p></div>`;
+                addMerit(15);
+            }, 700);
+        }
+    </script>
+</body>
+</html>
