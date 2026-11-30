@@ -1,664 +1,182 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Diệu Pháp Âm</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@500;700&display=swap">
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a0b05">
+<title>Đi Chùa Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Noto+Serif:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.1"></script>
 <style>
-/* Layout: brand hero with stats, then a single reading column; bottom tab bar switches four views. */
-:root {
-  --bg: #f7f5f5;
-  --surface: #ffffff;
-  --fg: #251c1c;
-  --muted: #6c6060;
-  --line: #e6dede;
-  --accent: #6f0608;
-  --accent-fg: #ffffff;
-  --accent-soft: #f4e4e4;
-  --brand: #6f0608;
-  --brand-fg: #fbeeee;
-  --brand-muted: #e2b9ba;
-  --font-display: "Lora", Georgia, "Times New Roman", serif;
-  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+:root{
+  --gold:#e8c46a; --gold-soft:#f6e2a8; --gold-deep:#b8893a;
+  --red:#a3182a; --red-deep:#5e0b15; --cream:#fbf0d9;
+  --brown:#2a1409; --brown-deep:#170804;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #161112; --surface: #211a1b; --fg: #f2eaea; --muted: #a99b9b; --line: #3a2e2f;
-    --accent: #e58a8c; --accent-fg: #240708; --accent-soft: #3b1f20; --brand: #4d0508;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #161112; --surface: #211a1b; --fg: #f2eaea; --muted: #a99b9b; --line: #3a2e2f;
-  --accent: #e58a8c; --accent-fg: #240708; --accent-soft: #3b1f20; --brand: #4d0508;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--fg);
-  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
-  padding-bottom: 92px;
-}
-a { color: inherit; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b0503;overflow:hidden;
+  font-family:'Be Vietnam Pro','Noto Sans',system-ui,sans-serif;color:var(--cream);
+  -webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{display:flex;align-items:center;justify-content:center}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.serif{font-family:'Noto Serif','Times New Roman',serif}
 
-.wrap {
-  max-width: 720px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.hero {
-  background: var(--brand); color: var(--brand-fg);
-  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
-  padding-bottom: 22px;
-}
-.hero h1 { font-family: var(--font-display); font-size: 2rem; line-height: 1.15; margin: 0; font-weight: 700; text-wrap: balance; color: #fff; }
-.hero p { margin: 6px 0 0; color: var(--brand-muted); max-width: 46ch; }
-.stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; list-style: none; }
-.stats li { display: flex; flex-direction: column; min-width: 0; }
-.stats b { font-family: var(--font-display); font-size: 1.25rem; color: #fff; font-variant-numeric: tabular-nums; }
-.stats span { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--brand-muted); }
+/* ===== Khung 9:16 — mọi kích thước tính theo cqw (1cqw = 1% bề rộng khung) ===== */
+#stage{position:relative;
+  width:min(100vw,calc(100vh*9/16));width:min(100vw,calc(100dvh*9/16));
+  aspect-ratio:9/16;container-type:inline-size;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 0%,#4a2411 0%,#2a1409 55%,#170804 100%)}
 
-main { padding-top: 18px; }
-h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 4px; text-wrap: balance; }
-.lead { color: var(--muted); margin: 0 0 14px; }
+/* ===== Bàn thờ (nửa trên) ===== */
+#altar{position:absolute;left:0;top:0;width:100%;height:91.4cqw;overflow:hidden;z-index:1}
+#altarImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform-origin:50% 42%;animation:breathe 16s ease-in-out infinite alternate}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.035)}}
+.halo{position:absolute;left:50%;top:21%;width:64%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,226,140,.55),rgba(255,200,90,.2) 45%,transparent 70%);
+  mix-blend-mode:screen;animation:halo 5s ease-in-out infinite}
+@keyframes halo{0%,100%{opacity:.35;transform:translate(-50%,-50%) scale(.95)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.08)}}
+.rays{position:absolute;left:50%;top:21%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:repeating-conic-gradient(rgba(255,226,140,.5) 0 3deg,transparent 3deg 12deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 18%,#000 28%,transparent 52%);
+  mask-image:radial-gradient(circle,transparent 18%,#000 28%,transparent 52%);
+  mix-blend-mode:screen;opacity:.28;animation:spin 70s linear infinite}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.lamp{position:absolute;top:85%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,200,100,.8),transparent 65%);mix-blend-mode:screen;animation:flick 2.6s infinite}
+.lamp.l{left:23.6%}.lamp.r{left:76%;animation-delay:-1.3s}
+@keyframes flick{0%{opacity:.5}20%{opacity:.9}35%{opacity:.6}55%{opacity:1}75%{opacity:.55}100%{opacity:.5}}
+.altar-fade{position:absolute;left:0;right:0;bottom:0;height:9cqw;background:linear-gradient(180deg,transparent,#2e170b)}
 
-.search { position: relative; margin-bottom: 12px; }
-.search input {
-  width: 100%; height: 46px; padding: 0 14px 0 42px; font: inherit; color: var(--fg);
-  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-}
-.search input::placeholder { color: var(--muted); }
-.search svg { position: absolute; left: 14px; top: 13px; width: 20px; height: 20px; color: var(--muted); }
+/* ===== Khu tương tác (nửa dưới) ===== */
+#bottom{position:absolute;left:0;right:0;top:91.4cqw;bottom:0;z-index:1;display:flex;flex-direction:column;
+  gap:2.2cqw;padding:0 3.5cqw 7cqw;background:linear-gradient(180deg,#2e170b 0%,#24100a 40%,#170804 100%)}
+#bottom::before{content:"";position:absolute;left:8cqw;right:8cqw;top:0;height:.5cqw;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.titlebar{display:flex;justify-content:space-between;align-items:center;height:6cqw;margin-top:1.5cqw;
+  font-size:3.6cqw;font-weight:700;letter-spacing:.14em;color:var(--gold)}
+.titlebar b{color:var(--gold-soft);font-size:4.2cqw;letter-spacing:.04em;margin-left:1cqw}
 
-.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: thin; }
-.chip {
-  flex: none; display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; cursor: pointer;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; white-space: nowrap;
-}
-.chip small { color: var(--muted); font-variant-numeric: tabular-nums; }
-.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-.chip[aria-pressed="true"] small { color: inherit; opacity: 0.8; }
+.notice{flex:none;height:17.5cqw;border-radius:3.5cqw;border:.35cqw solid rgba(232,196,106,.6);
+  background:linear-gradient(180deg,rgba(163,24,42,.6),rgba(70,10,18,.7));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 3cqw;
+  box-shadow:0 0 5cqw rgba(163,24,42,.35),inset 0 0 4cqw rgba(0,0,0,.35)}
+.n-name{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-family:'Noto Serif',serif;font-weight:800;font-size:6.4cqw;line-height:1.2;color:var(--gold-soft);
+  text-shadow:0 .3cqw 1cqw rgba(0,0,0,.6)}
+.n-text{font-size:4.3cqw;font-weight:600;line-height:1.25;color:var(--cream)}
 
-.bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin: 4px 0 6px; }
-.count { color: var(--muted); font-size: 0.85rem; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
-.seg button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; font-size: 0.85rem; }
-.seg button + button { border-left: 1px solid var(--line); }
-.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.actions{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw}
+.btn{height:19cqw;border-radius:3.2cqw;border:.35cqw solid var(--gold-deep);
+  background:linear-gradient(180deg,#b01c30,#5e0b15);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.5cqw;font-weight:800;font-size:3.6cqw;line-height:1.1;text-align:center;
+  box-shadow:0 .8cqw 0 #2f0509,inset 0 0 0 .3cqw rgba(255,230,160,.22);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(.7cqw);box-shadow:0 .1cqw 0 #2f0509}
+.btn svg{width:8cqw;height:8cqw;fill:var(--gold-soft);stroke:var(--gold-soft)}
+.btn small{font-size:2.8cqw;font-weight:700;color:var(--gold);opacity:.95}
 
-.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.row { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.tile {
-  flex: none; width: 46px; height: 46px; border-radius: 8px; display: grid; place-items: center;
-  background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 1.2rem;
-}
-.body { flex: 1; min-width: 0; }
-.body a { text-decoration: none; font-weight: 600; display: block; overflow-wrap: anywhere; }
-.body a:hover { text-decoration: underline; }
-.body p { margin: 2px 0 4px; color: var(--muted); font-size: 0.88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.meta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.meta .cat { color: var(--accent); font-weight: 500; }
-.fav { flex: none; width: 40px; height: 40px; border: 0; background: transparent; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: var(--muted); }
-.fav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.fav[aria-pressed="true"] { color: var(--accent); }
-.fav[aria-pressed="true"] svg { fill: currentColor; }
+.wall{flex:1;min-height:0;position:relative;border-radius:3.5cqw;border:.35cqw solid rgba(232,196,106,.5);
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);
+  box-shadow:inset 0 0 6cqw rgba(232,196,106,.12);overflow:hidden;display:flex;flex-direction:column}
+.wall-h{flex:none;text-align:center;font-size:3.1cqw;font-weight:700;letter-spacing:.2em;color:var(--gold);padding:1.3cqw 0 .3cqw}
+.lanes{flex:1;min-height:0;display:grid;grid-template-rows:repeat(3,1fr)}
+.lane{position:relative;overflow:hidden}
+.ribbon{position:absolute;left:0;top:50%;margin-top:-3.4cqw;height:6.8cqw;will-change:transform}
+.ribbon-in{height:100%;display:flex;align-items:center;white-space:nowrap;padding:0 5.5cqw 0 4cqw;
+  font-size:3.9cqw;font-weight:600;color:var(--cream);
+  background:linear-gradient(180deg,#b8182c,#7a0f1c 55%,#a3182a);
+  border-top:.35cqw solid var(--gold);border-bottom:.35cqw solid var(--gold);
+  clip-path:polygon(0 0,100% 0,calc(100% - 2.6cqw) 50%,100% 100%,0 100%);
+  animation:bob 3.2s ease-in-out infinite alternate;box-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.4)}
+.ribbon-in::before{content:"";width:2cqw;height:2cqw;border-radius:50%;margin-right:2cqw;flex:none;
+  background:radial-gradient(circle at 35% 35%,#fff0b8,var(--gold-deep))}
+.ribbon-in b{color:var(--gold-soft);font-weight:800;margin-right:1.4cqw}
+@keyframes bob{from{transform:translateY(-.5cqw) rotate(-.4deg)}to{transform:translateY(.5cqw) rotate(.4deg)}}
 
-.empty { padding: 28px 0; color: var(--muted); }
-.empty a, .note a { color: var(--accent); }
-.note { color: var(--muted); font-size: 0.85rem; margin: 14px 0 0; }
+/* ===== Lớp hiệu ứng ===== */
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+#rip{position:absolute;inset:0;pointer-events:none;z-index:30}
+.ring{position:absolute;border-radius:50%;border:.9cqw solid rgba(255,224,140,.85);
+  box-shadow:0 0 3cqw rgba(255,210,110,.7),inset 0 0 3cqw rgba(255,210,110,.45);transform:translate(-50%,-50%) scale(.1);opacity:0}
 
-.news { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--line); }
-.news li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.news a { font-weight: 600; text-decoration: none; }
-.news a:hover { text-decoration: underline; }
-.news .meta { margin-top: 2px; }
-.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 8px 0 0; }
-.links a { display: block; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; text-decoration: none; font-weight: 600; }
-.links small { display: block; font-weight: 400; color: var(--muted); }
+/* ===== Xin xăm ===== */
+#xam{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;
+  background:rgba(10,4,2,.8);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .5s}
+#xam.show{opacity:1}
+.xam-box{display:grid;width:88cqw}
+.xam-box>*{grid-area:1/1;transition:opacity .6s,transform .6s}
+.xam-pick{display:flex;flex-direction:column;align-items:center}
+.xam-who{font-size:5cqw;font-weight:700;color:var(--gold-soft);text-align:center;margin-bottom:3cqw;line-height:1.3;
+  max-width:84cqw;overflow-wrap:anywhere}
+.pane{position:relative;width:70cqw;height:100cqw}
+.tubewrap{position:absolute;left:11cqw;bottom:6cqw;width:48cqw;height:64.8cqw;transform-origin:50% 92%}
+.tubewrap svg{width:100%;height:100%;display:block}
+.tubewrap.shaking{animation:shake .34s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg) translateX(-1cqw)}50%{transform:rotate(0)}75%{transform:rotate(11deg) translateX(1cqw)}}
+.tubewrap{z-index:2}
+.stick{position:absolute;left:30.5cqw;top:44.6cqw;width:9cqw;height:44cqw;z-index:1;opacity:0;
+  border-radius:1.5cqw;background:linear-gradient(90deg,#c58a38,#f3d58c 50%,#c58a38);border:.3cqw solid #7a4a14;
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.stick span{display:block;margin-top:1.2cqw;text-align:center;font:800 5cqw 'Noto Serif',serif;color:#8f1422}
+.stick::after{content:"";position:absolute;left:50%;top:9.5cqw;bottom:2cqw;width:.5cqw;background:rgba(122,74,20,.35);transform:translateX(-50%)}
+.stick.out{opacity:1;transform:translateY(-24cqw)}
+.xam-card{opacity:0;transform:scale(.7) rotateY(60deg);text-align:center;
+  background:linear-gradient(180deg,#fbf0d9,#f0daa8);color:#3b1d10;border:.9cqw solid #8f1422;border-radius:3.5cqw;
+  outline:.4cqw solid var(--gold);outline-offset:-2cqw;padding:7cqw 7cqw 6cqw;box-shadow:0 0 8cqw rgba(232,196,106,.45)}
+.reveal .xam-pick{opacity:0;transform:scale(.8)}
+.reveal .xam-card{opacity:1;transform:none}
+.c-who{font-size:4.2cqw;font-weight:700;color:#7a5a3a;overflow-wrap:anywhere}
+.c-no{margin-top:2cqw;font-size:4.6cqw;font-weight:800;letter-spacing:.3em;color:#8f1422}
+.c-num{font:800 20cqw/1 'Noto Serif',serif;color:#8f1422;margin:1cqw 0}
+.c-title{font:800 8cqw/1.2 'Noto Serif',serif;color:#5a3118}
+.c-line{height:.5cqw;margin:3.5cqw 10cqw;background:linear-gradient(90deg,transparent,#b8893a,transparent)}
+.c-text{font-size:5cqw;font-weight:600;line-height:1.5;color:#3b1d10}
+.c-foot{margin-top:4cqw;font-size:3.3cqw;font-style:italic;color:#7a5a3a;line-height:1.35}
 
-dl { margin: 12px 0 0; display: grid; gap: 14px; }
-dt { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-dd { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; overflow-wrap: anywhere; min-width: 0; }
-.copy { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 10px; font-size: 0.8rem; cursor: pointer; }
+/* ===== Bảng host (ẩn — chạm 3 lần vào dòng tiêu đề để mở) ===== */
+#host{position:absolute;left:0;right:0;bottom:0;z-index:90;padding:4cqw;background:rgba(15,6,3,.97);
+  border-top:.5cqw solid var(--gold);transform:translateY(105%);transition:transform .35s;max-height:100%;overflow:auto}
+#host.open{transform:none}
+#host h3{margin:0 0 3cqw;font-size:4.6cqw;color:var(--gold)}
+#host input[type=text],#host textarea{width:100%;font:600 4.2cqw 'Be Vietnam Pro',sans-serif;color:#fff;
+  background:#2b1710;border:.3cqw solid var(--gold-deep);border-radius:2cqw;padding:2.4cqw 3cqw;margin-bottom:2cqw;
+  -webkit-user-select:text;user-select:text}
+#host textarea{height:20cqw;resize:none}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-bottom:2.5cqw}
+.hbtn{padding:3cqw 1cqw;border-radius:2cqw;border:.3cqw solid var(--gold-deep);background:#6b0f1c;font-weight:700;font-size:3.7cqw}
+.hrow{display:flex;gap:4cqw;align-items:center;font-size:3.8cqw;font-weight:600;margin:2cqw 0}
+.hrow input{width:5cqw;height:5cqw}
 
-nav.tabs {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-  background: var(--surface); border-top: 1px solid var(--line);
-  padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
-}
-nav.tabs ul { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-nav.tabs a { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; text-decoration: none; font-size: 0.72rem; color: var(--muted); }
-.frame { width: 100%; height: calc(100vh - 230px); min-height: 460px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.btn { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; }
-nav.tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-nav.tabs a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-nav.tabs .badge { font-variant-numeric: tabular-nums; }
+/* ===== Màn hình vào lễ ===== */
+#intro{position:absolute;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:0 8cqw;transition:opacity .8s;background:#120603}
+#intro.hide{opacity:0;pointer-events:none}
+#introBg{position:absolute;inset:-4%;background-size:cover;background-position:50% 30%;filter:blur(7px) brightness(.4) saturate(1.1)}
+#intro>*:not(#introBg){position:relative}
+.i-lotus{font-size:16cqw;line-height:1;filter:drop-shadow(0 0 4cqw rgba(255,180,200,.6))}
+.i-title{margin:3cqw 0 2cqw;font:800 10cqw/1.1 'Noto Serif',serif;color:var(--gold-soft);text-shadow:0 0 5cqw rgba(232,196,106,.55)}
+.i-sub{font-size:4.6cqw;font-weight:600;color:var(--cream);letter-spacing:.06em;line-height:1.5}
+.i-go{margin-top:12cqw;width:74cqw;padding:5cqw 0;border-radius:50cqw;border:.6cqw solid var(--gold);
+  background:linear-gradient(180deg,#c21f36,#6a0d19);font:800 8cqw 'Noto Serif',serif;color:var(--gold-soft);letter-spacing:.06em;
+  box-shadow:0 0 6cqw rgba(232,196,106,.5);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 4cqw rgba(232,196,106,.35)}50%{transform:scale(1.05);box-shadow:0 0 9cqw rgba(232,196,106,.8)}}
+.i-note{margin-top:5cqw;font-size:3.8cqw;color:var(--gold);font-weight:600}
 </style>
+</head>
+<body>
 
-<header class="hero">
-  <div class="wrap">
-    <h1>Diệu Pháp Âm</h1>
-    <p>Thư viện Phật pháp của Chùa Diệu Pháp: kinh, luật, thiền, tịnh độ, sách nói, video và nhạc.</p>
-    <ul class="stats">
-      <li><b>994</b><span>Tác phẩm</span></li>
-      <li><b>14</b><span>Danh mục</span></li>
-      <li><b>4.054.064</b><span>Lượt tải</span></li>
-    </ul>
-  </div>
-</header>
+<!-- Icon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-huong" viewBox="0 0 48 48"><g stroke-width="2.6" stroke-linecap="round"><line x1="15" y1="14" x2="15" y2="34"/><line x1="24" y1="12" x2="24" y2="34"/><line x1="33" y1="14" x2="33" y2="34"/></g><g fill="#ff9a3c" stroke="none"><circle cx="15" cy="13" r="2.6"/><circle cx="24" cy="11" r="2.6"/><circle cx="33" cy="13" r="2.6"/></g><path stroke="none" d="M7 34h34l-3.5 10h-27z"/><path fill="none" stroke-width="1.6" opacity=".7" d="M24 2c-4 2 4 4 0 7"/></symbol>
+  <symbol id="i-chuong" viewBox="0 0 48 48"><path stroke="none" d="M24 7c-9 0-12.500 8-12.500 16v7l-4.500 5.500h34L36.500 30v-7C36.500 15 33 7 24 7z"/><circle cx="24" cy="5.500" r="2.500" stroke="none"/><circle cx="24" cy="41" r="3.200" stroke="none"/></symbol>
+  <symbol id="i-mo" viewBox="0 0 48 48"><ellipse cx="22" cy="29" rx="17" ry="13.500" stroke="none"/><path fill="none" stroke="#5e0b15" stroke-width="2.600" stroke-linecap="round" d="M9.500 31q12.500 6 25 0"/><line x1="40" y1="5" x2="31" y2="20" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="4.500" r="3.800" stroke="none"/></symbol>
+  <symbol id="i-xam" viewBox="0 0 48 48"><path stroke="none" d="M13 19h22l-2.500 25h-17z"/><g stroke-width="2.600" stroke-linecap="round"><line x1="18" y1="19" x2="14" y2="4"/><line x1="24" y1="19" x2="24" y2="2"/><line x1="30" y1="19" x2="34" y2="4"/></g></symbol>
+</svg>
 
-<main class="wrap">
-  <section id="v-thu-vien" aria-label="Thư viện">
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Tìm tác phẩm theo tên hoặc tác giả" autocomplete="off" aria-label="Tìm tác phẩm">
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Danh mục"></div>
-    <div class="bar">
-      <span class="count" id="count" aria-live="polite"></span>
-      <div class="seg" id="sort" role="group" aria-label="Sắp xếp">
-        <button type="button" data-s="new" aria-pressed="true">Mới nhất</button>
-        <button type="button" data-s="dl" aria-pressed="false">Tải nhiều</button>
-        <button type="button" data-s="az" aria-pressed="false">A–Z</button>
-      </div>
-    </div>
-    <ul class="list" id="list"></ul>
-    <p class="note" id="srcnote"></p>
-  </section>
-
-  <section id="v-yeu-thich" aria-label="Yêu thích" hidden>
-    <h2>Yêu thích</h2>
-    <p class="lead">Các tác phẩm bạn đã đánh dấu, lưu ngay trên thiết bị này.</p>
-    <ul class="list" id="favlist"></ul>
-  </section>
-
-  <section id="v-tin-tuc" aria-label="Tin tức" hidden>
-    <h2>Thông tin chung</h2>
-    <p class="lead">Thông báo mới nhất từ ban biên tập.</p>
-    <ul class="news" id="news"></ul>
-    <h2>Chuyên mục khác</h2>
-    <div class="links">
-      <a href="https://dieuphapam.net/sections/thu-phap.26/" target="_blank" rel="noopener">Thư pháp<small>Chữ và lời dạy</small></a>
-      <a href="https://dieuphapam.net/dpa/categories/500-mon-an-chay.29/" target="_blank" rel="noopener">500 Món Ăn Chay<small>Video hướng dẫn nấu</small></a>
-      <a href="https://tinyurl.com/thinhtangpham" target="_blank" rel="noopener">Thỉnh Kinh Sách<small>Đăng ký thỉnh tặng phẩm</small></a>
-    </div>
-  </section>
-
-  <section id="v-di-chua" aria-label="Đi chùa online" hidden>
-    <h2>Đi Chùa Online</h2>
-    <p class="lead">Thắp hương, thỉnh chuông, gõ mõ và xin xăm trực tuyến. Bật âm thanh để nghe chuông mõ.</p>
-    <iframe class="frame" id="dichua" title="Đi Chùa Online" allow="autoplay" loading="lazy"></iframe>
-    <a class="btn" href="https://hoangson179vnpt-hue.github.io/di-chua-online/" target="_blank" rel="noopener">Mở toàn màn hình</a>
-  </section>
-
-  <section id="v-gioi-thieu" aria-label="Giới thiệu" hidden>
-    <h2>Giới thiệu</h2>
-    <p class="lead">Diệu Pháp Âm lưu giữ và chia sẻ kinh, luật, luận, bài giảng, sách nói và phim Phật giáo để mọi người nghe, đọc và tải về miễn phí.</p>
-    <dl>
-      <dt>Chủ nhiệm</dt><dd>Thích Minh Thiền</dd>
-      <dt>Địa chỉ</dt><dd>Chùa Diệu Pháp, Số 72/14 Phú Mỹ, Phú Hòa Đông, Củ Chi, TP.HCM <a href="https://goo.gl/maps/LScRn8x2aiRnb2Hv9" target="_blank" rel="noopener" style="color:var(--accent)">Xem bản đồ</a></dd>
-      <dt>Điện thoại</dt><dd><span id="tel">028.36208438</span><button class="copy" type="button" data-copy="tel">Chép</button></dd>
-      <dt>Email</dt><dd><span id="mail">bientap@dieuphapam.net</span><button class="copy" type="button" data-copy="mail">Chép</button></dd>
-      <dt>Trang web</dt><dd><a href="https://dieuphapam.net/" target="_blank" rel="noopener" style="color:var(--accent)">dieuphapam.net</a></dd>
-    </dl>
-    <p class="note">Ứng dụng này tổng hợp nội dung hiển thị trên dieuphapam.net. Nghe, xem và tải đầy đủ ở trang gốc.</p>
-  </section>
-</main>
-
-<nav class="tabs" aria-label="Điều hướng">
-  <ul>
-    <li><a href="#thu-vien" data-v="thu-vien"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v14h-4z"/><path d="M16.5 6.5l3.6-1 2.4 12.6-3.6 1z" transform="translate(-2 0)"/></svg>Thư viện</a></li>
-    <li><a href="#yeu-thich" data-v="yeu-thich"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.600-7 10-7 10z"/></svg><span>Yêu thích <span class="badge" id="favbadge"></span></span></a></li>
-    <li><a href="#tin-tuc" data-v="tin-tuc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/></svg>Tin tức</a></li>
-    <li><a href="#di-chua" data-v="di-chua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5 21V11l7-5 7 5v10"/><path d="M9 21v-5h6v5"/></svg>Đi chùa</a></li>
-    <li><a href="#gioi-thieu" data-v="gioi-thieu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>Giới thiệu</a></li>
-  </ul>
-</nav>
-
-<script>
-(function () {
-  var BASE = "https://dieuphapam.net/";
-  var CATS = [
-    ["Kinh", 135, "kinh.7"], ["Luật", 44, "luat.8"], ["Video", 163, "video.24"], ["Nhạc", 59, "nhac.3"],
-    ["Luận", 16, "luan.9"], ["Cơ bản", 194, "co-ban.10"], ["Tịnh độ", 52, "tinh-do.11"], ["Triết", 17, "triet.12"],
-    ["Thiền", 116, "thien.13"], ["Truyện", 54, "truyen.14"], ["Bài giảng", 42, "bai-giang.15"],
-    ["Kinh tụng", 17, "kinh-tung.22"], ["Khác", 14, "khac.23"]
-  ];
-  // [id, slug, title, category, description, ISO date, downloads]
-  var W = [
-    [4265, "nhung-dau-chan-tren-con-duong-nhiem-mau-den-phat-qua-giong-mien-bac", "Những Dấu Chân Trên Con Đường Nhiệm Màu Đến Phật Quả (giọng miền Bắc)", "Thiền", "Trưởng lão Nā Uyane Ariyadhamma", "2025-07-28", 832],
-    [4264, "nhung-dau-chan-tren-con-duong-nhiem-mau-den-phat-qua", "Những Dấu Chân Trên Con Đường Nhiệm Màu Đến Phật Quả", "Thiền", "Trưởng lão Nā Uyane Ariyadhamma", "2025-06-17", 1093],
-    [4263, "bat-dau-tu-viec-nho-tap-2", "Bắt Đầu Từ Việc Nhỏ (tập 2)", "Thiền", "Tuyển tập bài Pháp cho tân thiền sinh", "2025-02-10", 1121],
-    [4262, "bat-dau-tu-viec-nho-tap-1", "Bắt Đầu Từ Việc Nhỏ (tập 1)", "Thiền", "Tuyển tập bài Pháp cho tân thiền sinh", "2025-01-17", 1320],
-    [4261, "tinh-hoa-nikaya-tap-3", "Tinh Hoa Nikaya tập 3", "Thiền", "Tinh Hoa Nikaya tập 3", "2024-03-29", 1286],
-    [4260, "tinh-hoa-nikaya-tap-2", "Tinh Hoa Nikaya tập 2", "Thiền", "Tinh Hoa Nikaya tập 2", "2024-03-29", 1399],
-    [4259, "tinh-hoa-nikaya-tap-1", "Tinh Hoa Nikaya tập 1", "Thiền", "Tinh Hoa Nikaya tập 1", "2024-03-29", 2006],
-    [4258, "kinh-dai-phat-danh-thu-lang-nghiem-pham-50-am-ma", "Kinh Đại Phật Đảnh Thủ Lăng Nghiêm - Phẩm 50 Ấm Ma", "Kinh", "Kinh Đại Phật Đảnh Thủ Lăng Nghiêm - Phẩm 50 Ấm Ma", "2024-03-04", 2000],
-    [4257, "toi-la-ai-mot-phuong-phap-hanh-thien", "Tôi Là Ai? Một Phương Pháp Hành Thiền", "Thiền", "Tôi Là Ai? Một Phương Pháp Hành Thiền", "2023-11-20", 1948],
-    [4256, "kinh-ban-nguyen-cua-bo-tat-dia-tang", "Kinh Bản Nguyện Của Bồ Tát Địa Tạng", "Kinh", "Dịch giả HT Thích Tuệ Hải", "2023-11-16", 2072],
-    [4255, "huong-dan-tinh-yeu-ve-thien", "Hướng Dẫn Tinh Yếu Về Thiền", "Thiền", "Hướng Dẫn Tinh Yếu Về Thiền", "2023-08-17", 2191],
-    [4254, "bat-chanh-dao", "Bát Chánh Đạo", "Cơ bản", "Con đường đưa đến chấm dứt đau khổ", "2023-07-11", 4012],
-    [4253, "khi-nao-chim-sat-bay", "Khi Nào Chim Sắt Bay", "Thiền", "Hành trình Phật giáo về phương Tây", "2023-06-15", 1635],
-    [4252, "ky-nang-giai-thoat", "Kỹ Năng Giải Thoát", "Thiền", "Ajahn Lee Dhammadharo, Thanissaro Bhikkhu", "2023-05-15", 1801],
-    [4251, "huong-dan-thien-phat-giao-giong-binh-nguyen", "Hướng Dẫn Thiền Phật Giáo giọng Bình Nguyên", "Thiền", "Hướng Dẫn Thiền Phật Giáo giọng Bình Nguyên", "2023-05-04", 1668],
-    [4250, "tap-tho-khai-thi-tri-giac", "Tập Thơ Khai Thị Trí Giác", "Khác", "Tập thơ khai thị về trí giác", "2023-05-04", 1316],
-    [4249, "huong-dan-thien-phat-giao-giong-huy-ho", "Hướng Dẫn Thiền Phật Giáo giọng Huy Hồ", "Thiền", "Hướng dẫn thiền Phật giáo Nguyên Thủy", "2023-04-20", 1740],
-    [4248, "kinh-phap-hoa-gian-yeu-va-tieu-ban", "Kinh Pháp Hoa Giản Yếu và Tiểu Bản", "Kinh", "Kinh Pháp Hoa Giản Yếu và Tiểu Bản", "2023-02-04", 2241],
-    [4246, "quan-chao-trang-cua-tieu-gioi-san", "Quán Cháo Trắng Của Tiểu Giới Sân", "Truyện", "Quán Cháo Trắng Của Tiểu Giới Sân", "2022-12-27", 1947],
-    [4245, "luat-tu-phan-ty-kheo-ni-gioi-bon-chu-giai-quyen-ha", "Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Chú Giải Quyển Hạ", "Luật", "Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Chú Giải Quyển Hạ", "2022-11-07", 1641],
-    [4244, "luat-tu-phan-ty-kheo-ni-gioi-bon-chu-giai-quyen-trung-b", "Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Chú Giải Quyển Trung B", "Luật", "", "2022-11-04", 1300],
-    [4243, "luat-tu-phan-ty-kheo-ni-gioi-bon-chu-giai-quyen-trung-a", "Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Chú Giải Quyển Trung A", "Luật", "", "2022-10-25", 1813],
-    [4242, "tanh-khong-trong-truyen-thong-phat-giao-tay-tang", "Tánh Không Trong Truyền Thống Phật Giáo Tây Tạng", "Cơ bản", "So sánh hai cách hiểu về tánh không (Shentong và Rangtong)", "2022-10-18", 1697],
-    [4241, "sau-tieu-pham-ho-gioi", "Sáu Tiểu Phẩm Hộ Giới", "Cơ bản", "Sáu phần ngắn về việc giữ gìn giới luật", "2022-10-15", 1329],
-    [4240, "tong-tap-gioi-phap-xuat-gia-tap-2-sa-di-ni-gioi", "Tổng Tập Giới Pháp Xuất Gia Tập 2 - Sa Di Ni Giới", "Luật", "", "2022-10-06", 1208],
-    [4239, "tong-tap-gioi-phap-xuat-gia-tap-2-sa-di-gioi", "Tổng Tập Giới Pháp Xuất Gia Tập 2 - Sa Di Giới", "Luật", "", "2022-10-06", 1249],
-    [4238, "luoc-giai-kinh-dai-bao-tich-tap-2", "Lược Giải Kinh Đại Bảo Tích Tập 2", "Cơ bản", "Phần lược giải thứ hai của kinh Đại Bảo Tích", "2022-09-30", 1417],
-    [4237, "kinh-phap-cu-giong-nu", "Kinh Pháp Cú giọng nữ", "Kinh", "", "2022-09-30", 1984],
-    [4236, "kinh-phap-cu-giong-nam", "Kinh Pháp Cú giọng nam", "Kinh", "", "2022-09-30", 2379],
-    [4235, "chu-giai-luat-tu-phan-ty-kheo-ni-gioi-bon-quyen-thuong-b", "Chú Giải Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Quyển Thượng B", "Luật", "", "2022-09-22", 1377],
-    [4234, "luoc-giai-kinh-dai-bao-tich-tap-1", "Lược Giải Kinh Đại Bảo Tích Tập 1", "Cơ bản", "Phần lược giải thứ nhất của kinh Đại Bảo Tích", "2022-09-01", 1530],
-    [4233, "kinh-tieu-bo-tap-6-giong-mien-nam", "Kinh Tiểu Bộ Tập 6 giọng miền Nam", "Kinh", "", "2022-08-29", 1722],
-    [4232, "chu-giai-luat-tu-phan-ty-kheo-ni-gioi-bon-quyen-thuong-a", "Chú Giải Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Quyển Thượng A", "Luật", "", "2022-08-25", 1397],
-    [4231, "song-la-dan-chet", "Sống Là Dần Chết", "Thiền", "Chuẩn bị cho lúc cận tử, chết và sau khi chết", "2022-07-26", 2856],
-    [4230, "kinh-tieu-bo-tap-6-giong-mien-bac", "Kinh Tiểu Bộ Tập 6 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-07-26", 1207],
-    [4229, "nhung-bai-giang-cho-dao-trang-phap-hoa-nam-2020", "Những Bài Giảng Cho Đạo Tràng Pháp Hoa Năm 2020", "Bài giảng", "Lễ hội giảng pháp, tổ chức năm 2020", "2022-07-26", 1361],
-    [4228, "kinh-tieu-bo-tap-5-giong-mien-nam", "Kinh Tiểu Bộ Tập 5 giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Nam)", "2022-07-26", 1690],
-    [4227, "kinh-tieu-bo-tap-4-giong-mien-nam", "Kinh Tiểu Bộ Tập 4 giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Nam)", "2022-07-01", 1527],
-    [4226, "kinh-tieu-bo-tap-5-giong-mien-bac", "Kinh Tiểu Bộ Tập 5 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-06-26", 1558],
-    [4225, "canh-cua-man-nguyen", "Cánh Cửa Mãn Nguyện", "Thiền", "Lời dạy của một vị sư Phật giáo Tây Tạng", "2022-06-26", 3371],
-    [4224, "tri-phuong-tien", "Trí Phương Tiện", "Cơ bản", "Bài giảng của HT Thích Trí Quảng về trí phương tiện", "2022-06-17", 1502],
-    [4223, "kinh-tieu-bo-tap-3-giong-mien-nam", "Kinh Tiểu Bộ Tập 3 giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Nam)", "2022-06-06", 1871],
-    [4222, "kinh-tieu-bo-tap-4-giong-mien-bac", "Kinh Tiểu Bộ Tập 4 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-05-30", 1321],
-    [4221, "ba-diem-tinh-yeu-tren-duong-tu-tap", "Ba Điểm Tinh Yếu Trên Đường Tu Tập", "Cơ bản", "Ba điểm cốt lõi cho người tu tập", "2022-05-30", 1525],
-    [4220, "kinh-tieu-bo-tap-2-giong-mien-nam", "Kinh Tiểu Bộ Tập 2 giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Nam)", "2022-05-06", 1706],
-    [4219, "kinh-tieu-bo-tap-3-giong-mien-bac", "Kinh Tiểu Bộ Tập 3 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-04-29", 1508],
-    [4218, "kinh-tieu-bo-tap-1-giong-mien-nam", "Kinh Tiểu Bộ Tập 1 giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Nam)", "2022-04-17", 2011],
-    [4217, "kinh-tieu-bo-tap-2-giong-mien-bac", "Kinh Tiểu Bộ Tập 2 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-03-25", 1521],
-    [4216, "hoi-ky-quang-doi-minh-vao-chon-thien-mon", "Hồi Ký Quăng Đời Mình Vào Chốn Thiền Môn", "Khác", "Hồi ký về việc bước vào đời tu", "2022-03-12", 1836],
-    [4215, "kinh-tieu-bo-tap-1-giong-mien-bac", "Kinh Tiểu Bộ Tập 1 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-02-27", 2347],
-    [4214, "du-gia-bo-tat-gioi-gioi-bon-giang-nghia-tap-21-29", "Du Già Bồ Tát Giới Giới Bổn Giảng Nghĩa tập 21-29", "Video", "Giảng bởi Pháp sư Thiên Nhân (Đài Loan)", "2022-02-22", null],
-    [4213, "kinh-tang-chi-bo-giong-mien-bac", "Kinh Tăng Chi Bộ giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tăng Chi Bộ (giọng miền Bắc)", "2022-01-26", 1998],
-    [4212, "kinh-tang-chi-bo-giong-mien-nam", "Kinh Tăng Chi Bộ giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tăng Chi Bộ (giọng miền Nam)", "2022-01-24", 3146],
-    [4211, "kinh-tuong-ung-bo-giong-mien-nam", "Kinh Tương Ưng Bộ - Giọng Miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tương Ưng Bộ (giọng miền Nam)", "2022-01-03", 2963],
-    [4208, "kinh-trung-bo-moi-track-mot-bai-kinh-giong-mien-bac", "Kinh Trung Bộ - Mỗi track một bài Kinh - giọng miền Bắc", "Kinh", "", "2021-12-20", null],
-    [4203, "tuyen-duong-chanh-phap-long-hoa", "Tuyên Dương Chánh Pháp Long Hoa", "Nhạc", "Chuyển thể HT Thích Thanh Sơn chùa Khuông Việt, phổ nhạc Cao Tuấn Anh", "2021-10-19", 1653],
-    [4202, "du-gia-bo-tat-gioi-gioi-bon-giang-nghia-tap-16-20", "Du Già Bồ Tát Giới Giới Bổn Giảng Nghĩa tập 16-20", "Video", "Giảng bởi Pháp sư Thiên Nhân (Đài Loan)", "2021-10-06", null],
-    [4201, "du-gia-bo-tat-gioi-gioi-bon-giang-nghia-tap-11-15", "Du Già Bồ Tát Giới Giới Bổn Giảng Nghĩa tập 11-15", "Video", "Giảng bởi Pháp sư Thiên Nhân (Đài Loan)", "2021-09-28", null],
-    [4200, "du-gia-bo-tat-gioi-gioi-bon-giang-nghia-tap-1-10", "Du Già Bồ Tát Giới Giới Bổn Giảng Nghĩa tập 1-10", "Video", "Giảng bởi Pháp sư Thiên Nhân (Đài Loan)", "2021-09-18", null],
-    [4199, "cuoc-doi-sieu-viet-cua-16-vi-to-karmapa-tay-tang", "Cuộc Đời Siêu Việt Của 16 Vị Tổ Karmapa Tây Tạng", "Truyện", "Nguyên tác The History of the Sixteen Karmapas of Tibet", "2021-08-27", 2347],
-    [4198, "nhung-giao-ly-thiet-yeu-cua-dai-thua", "Những Giáo Lý Thiết Yếu Của Đại Thừa", "Cơ bản", "Giáo lý cơ bản của Đại Thừa theo Đức Dalai Lama XIV", "2021-07-27", 3407],
-    [4197, "su-nhay-mua-ao-dieu", "Sự Nhảy Múa Ảo Diệu", "Thiền", "Trò phô diễn của tự tánh năm Dakini trí huệ", "2021-07-15", 1762],
-    [4196, "phap-bao-cua-su-giai-thoat", "Pháp Bảo Của Sự Giải Thoát", "Thiền", "Gems of Dharma, Jewels of Freedom", "2021-07-05", 3354],
-    [4195, "tu-hoc-phat-phap", "Tu Học Phật Pháp", "Cơ bản", "Nguồn gốc của hạnh phúc tạm thời và hạnh phúc lâu dài", "2021-06-14", 2118],
-    [4194, "100-loi-khuyen-day-giao-ly-cua-phat-giao-tay-tang-ve-nhung-dieu-quan-trong-nhat", "100 Lời Khuyên Dạy - Giáo Lý Của Phật Giáo Tây Tạng Về Những Điều Quan Trọng Nhất", "Cơ bản", "Một trăm lời khuyên thực hành theo truyền thống Tây Tạng", "2021-06-05", 2781],
-    [4193, "tong-tap-gioi-phap-xuat-gia-sau-gioi-phap-xuat-gia-ty-kheo-ni-gioi", "Tổng Tập Giới Pháp Xuất Gia - Sáu Giới Pháp Xuất Gia - Tỷ Kheo Ni Giới", "Luật", "Tỷ-kheo Trí Quang biên tập", "2021-05-27", 1787],
-    [4192, "tong-tap-gioi-phap-xuat-gia-sau-gioi-phap-xuat-gia-thuc-xoa-ma-na-ni-gioi", "Tổng Tập Giới Pháp Xuất Gia - Sáu Giới Pháp Xuất Gia - Thức Xoa Ma Na Ni Giới", "Luật", "Tỷ-kheo Trí Quang", "2021-05-21", 1491],
-    [4191, "dai-an-thien-xoa-tan-bong-toi-cua-vo-minh", "Đại Ấn Thiền Xóa Tan Bóng Tối Của Vô Minh", "Thiền", "Nguyên tác The Mahamudra Eliminating The Darkness", "2021-05-19", 3269],
-    [4190, "tong-tap-gioi-phap-xuat-gia-ty-kheo-gioi-cua-tu-phan-luat", "Tổng Tập Giới Pháp Xuất Gia - Tỷ-kheo Giới Của Tứ Phần Luật", "Luật", "Tỷ-kheo Trí Quang", "2021-05-08", 1547],
-    [4189, "tong-tap-gioi-phap-xuat-gia-bo-tat-gioi", "Tổng Tập Giới Pháp Xuất Gia - Bồ Tát Giới", "Luật", "Tỷ-kheo Trí Quang", "2021-05-08", 1718],
-    [4188, "tong-tap-gioi-phap-xuat-gia-kinh-phung-kinh-di-giao", "Tổng Tập Giới Pháp Xuất Gia - Kính Phụng Kinh Di Giáo", "Cơ bản", "Do Tỳ kheo Trí Quang biên tập", "2021-05-08", 1435],
-    [4187, "luat-ma-ha-tang-ky-tap-3", "Luật Ma Ha Tăng Kỳ Tập 3", "Luật", "Hán dịch: Phật Đà Bạt Đà La - Sa Môn Pháp Hiển", "2021-05-03", 1596],
-    [4186, "luat-ma-ha-tang-ky-tap-2", "Luật Ma Ha Tăng Kỳ Tập 2", "Luật", "Hán dịch: Phật Đà Bạt Đà La - Sa Môn Pháp Hiển", "2021-04-27", 1657],
-    [4185, "tieu-tang-thanh-van-luat-tu-phan-tap-3", "Tiểu Tạng Thanh Văn - Luật Tứ Phần Tập 3", "Luật", "Hán dịch: Tam tạng Phật-đà Da-xá và Trúc-phật-niệm", "2021-04-20", 1834],
-    [4184, "luat-ma-ha-tang-ky-tap-4", "Luật Ma Ha Tăng Kỳ Tập 4", "Luật", "Hán dịch: Phật Đà Bạt Đà La - Sa Môn Pháp Hiển", "2021-04-14", 1559],
-    [4183, "luat-ma-ha-tang-ky-tap-1", "Luật Ma Ha Tăng Kỳ Tập 1", "Luật", "Hán dịch: Phật Đà Bạt Đà La - Sa Môn Pháp Hiển", "2021-04-07", 1814],
-    [4182, "tieu-tang-thanh-van-luat-tu-phan-tap-5", "Tiểu Tạng Thanh Văn - Luật Tứ Phần Tập 5", "Luật", "Tam tạng Phật-đà Da-xá và Trúc-phật-niệm dịch", "2021-03-31", 1601],
-    [4181, "dung-khi-giac-ngo", "Dũng Khí Giác Ngộ", "Thiền", "Dilgo Khyentse Rinpoche", "2021-03-25", 3546],
-    [4180, "tieu-tang-thanh-van-luat-tu-phan-tap-2", "Tiểu Tạng Thanh Văn - Luật Tứ Phần Tập 2", "Luật", "Hán dịch: Tam tạng Phật-đà Da-xá và Trúc-phật-niệm", "2021-03-21", 1612],
-    [4179, "tieu-tang-thanh-van-luat-tu-phan-tap-4", "Tiểu Tạng Thanh Văn - Luật Tứ Phần Tập 4", "Luật", "Hán dịch: Tam tạng Phật-đà Da-xá và Trúc-phật-niệm", "2021-03-16", 1797],
-    [4178, "tieu-tang-thanh-van-luat-tu-phan-tap-1-danh-rieng-cho-chu-tang", "Tiểu Tạng Thanh Văn - Luật Tứ Phần Tập 1 (Dành riêng cho Chư Tăng)", "Luật", "Hán dịch: Tam tạng Phật-đà Da-xá và Trúc-phật-niệm", "2021-03-09", 1945],
-    [4177, "thuyet-giang-khoa-tu-phat-a-di-da", "Thuyết Giảng Khóa Tu Phật A Di Đà", "Bài giảng", "Bài thuyết giảng về khóa tu Tịnh độ", "2021-03-07", 3247],
-    [4169, "ban-da-san-sang-don-nhan-hanh-phuc-chua", "Bạn Đã Sẵn Sàng Đón Nhận Hạnh Phúc Chưa?", "Cơ bản", "Khenpo Tsultrim Lodro viết", "2021-01-08", 3247],
-    [4166, "khi-chanh-niem-tro-nen-tu-nhien", "Khi Chánh Niệm Trở Nên Tự Nhiên", "Thiền", "Phật giáo Nguyên Thủy", "2020-12-15", 5625],
-    [4164, "y-nghia-cuoc-song", "Ý Nghĩa Cuộc Sống", "Cơ bản", "Suy ngẫm về ý nghĩa của đời sống", "2020-12-01", 3423],
-    [4160, "mon-chay-vol-100", "Món Chay Vol 100", "Video", "Bánh ướt cuộn nấm, đậu hũ non hấp lá chuối, nấm đông cô sốt dầu hào, nấm đông cô chiên giòn, chả nấm", "2020-11-05", null],
-    [4159, "binh-giang-37-phap-tu-cua-bo-tat", "Bình Giảng 37 Pháp Tu Của Bồ Tát", "Bài giảng", "Giảng giải của Garchen Rinpoche", "2020-10-28", 3477],
-    [4158, "mot-cuoc-doi-mot-ngoi-sao", "Một Cuộc Đời, Một Ngôi Sao", "Truyện", "Tỳ Kheo Giới Đức, bút hiệu Minh Đức - Triều Tâm Ảnh", "2020-10-14", 2409],
-    [4156, "39-bai-giang-khoa-thien-mua-xuan-2007", "39 Bài Giảng Khóa Thiền Mùa Xuân 2007", "Bài giảng", "Thiền sư U Pandita Sayadaw", "2020-10-01", 2115],
-    [4155, "mon-chay-vol-99", "Món Chay Vol 99", "Video", "Nấm linh chi xào khế chua, đậu hũ sốt me cay, nấm mỡ xào cần tây, đậu hũ nấm tương hột", "2020-09-29", null],
-    [4154, "ngan-xua-huong-boi", "Ngàn Xưa Hương Bối", "Truyện", "Minh Đức Triều Tâm Ảnh", "2020-09-21", 2091],
-    [4153, "mon-chay-vol-98", "Món Chay Vol 98", "Video", "Nấm cây om xì dầu, miến măng, cháo bánh canh, măng xào nấm hương, nấm linh chi chiên giòn", "2020-09-21", null],
-    [4150, "mon-chay-vol-97", "Món Chay Vol 97", "Video", "Măng trúc chiên giòn xóc muối ớt, dưa hấu xào nấm bào ngư, gỏi dưa hấu, mít kho coca, bông cải xanh", "2020-08-31", null],
-    [4149, "chi-dan-luc-lam-chung", "Chỉ Dẫn Lúc Lâm Chung", "Tịnh độ", "Hướng dẫn cho người sắp lâm chung, của Garchen Rinpoche", "2020-08-26", 3985],
-    [4148, "kinh-vu-lan-bao-hieu", "Kinh Vu Lan - Báo Hiếu", "Kinh tụng", "Thầy Bổn Hiện tụng", "2020-08-21", 3958],
-    [4147, "mon-chay-vol-96", "Món Chay Vol 96", "Video", "Canh đậu hũ tàu hũ ky, xôi bao nấm chiên giòn, kim chi ớt, cà tím chiên lá quế, cải mầm trộn salad", "2020-08-14", null],
-    [4145, "loi-dao-su-quyen-3", "Lời Đạo Sư Quyển 3", "Cơ bản", "Quyển thứ ba của loạt giảng của Hungkar Dorje Rinpoche", "2020-08-10", 1819],
-    [4139, "mon-chay-vol-95", "Món Chay Vol 95", "Video", "", "2020-07-08", null],
-    [4137, "mon-chay-vol-94", "Món Chay Vol 94", "Video", "Nấm cây xào tàu xì, tàu hũ ky cuộn nấm mèo, nấm mèo xào tam vị, bún lạc xá, bún chả thăng long", "2020-07-08", null],
-    [4136, "tinh-do-quyet-nghi", "Tịnh Độ Quyết Nghi", "Tịnh độ", "Toát yếu giải đáp các thắc mắc về Tịnh độ, từ Hòa thượng Thích Thiền Tâm", "2020-06-29", 2164],
-    [4135, "mon-chay-vol-93", "Món Chay Vol 93", "Video", "Đậu hũ chiên giòn sốt nấm rơm, nấm mai tuyết xào cải thìa, lẩu tiêu xanh, nấm cây sốt tương ớt", "2020-06-22", null],
-    [4134, "mon-chay-vol-92", "Món Chay Vol 92", "Video", "Cuốn nấm bào ngư, phở chay, nấm linh chi xào ớt chuông, cà tím cuộn nấm, nấm đông cô kho dầu hào", "2020-06-16", null],
-    [4132, "mon-chay-vol-91", "Món Chay Vol 91", "Video", "Nấm mỡ sốt cà ri, nấm đông cô xào bạch quả, nấm bạch tuyết xào tam sắc, nấm kim châm xào khoai cao", "2020-05-22", null],
-    [4130, "mon-chay-vol-90", "Món Chay Vol 90", "Video", "Gỏi rau rừng, bún gỏi già chay, gỏi hoa thiên lý, phở khô, salad rau củ", "2020-05-08", null],
-    [4127, "mon-chay-vol-89", "Món Chay Vol 89", "Video", "Sữa khoai môn, cơm trái dừa, bánh khoai mỡ thì là, khoai môn nấu chao, nấm linh chi xào tiêu đen", "2020-04-27", null],
-    [4125, "mon-chay-vol-88", "Món Chay Vol 88", "Video", "Cơm chiên dương châu, mì lưỡng sắc, bún huế, cơm chiên cà tím, nấm bạch tuyết cuốn", "2020-04-10", null],
-    [4124, "trang-vang-thuyen-khong", "Trăng Vàng Thuyền Không", "Khác", "Thích Giác Toàn chuyển thơ từ Kinh Pháp Bảo Đàn", "2020-04-09", 2127],
-    [4123, "tam-va-ta", "Tâm Và Ta", "Cơ bản", "Bài giảng của TT Thích Trí Siêu về tâm và bản thân", "2020-04-02", 3266],
-    [4122, "mon-chay-vol-87", "Món Chay Vol 87", "Video", "Đậu hũ chiên sả ớt, chả giò chuối, đậu đũa xào nấm, sữa bắp, mướp hương hấp nấm linh chi", "2020-03-31", null],
-    [4121, "mon-chay-vol-86", "Món Chay Vol 86", "Video", "Đậu hũ áp chảo sốt tương ngọt, đậu hũ non chiên xù xí muội, nấm cây áp chảo sốt dầu hào, hủ tíu sa tế", "2020-03-17", null],
-    [4120, "loi-dao-su-quyen-2-giao-huan-khau-truyen-cua-duc-bon-su", "Lời Đạo Sư Quyển 2 - Giáo Huấn Khẩu Truyền Của Đức Bổn Sư", "Cơ bản", "Hungkar Dorje Rinpoche", "2020-03-11", 2193],
-    [4119, "mon-chay-vol-85", "Món Chay Vol 85", "Video", "Canh chua bông so đũa, đậu hũ hấp xí muội, khổ qua xào nấm mèo, samosas khoai tây, mướp hương xào", "2020-03-11", null],
-    [4114, "vo-uu", "Vô Ưu", "Cơ bản", "Luang Por Liem, bản dịch của Diệu Liên và Lý Thu Linh", "2020-02-11", 2726],
-    [4111, "phat-hoc-duc-duc", "Phật Học Đức Dục", "Cơ bản", "Do Thượng tọa Thích Minh Thành trình bày", "2020-01-22", 2493],
-    [4110, "ran-sat-sanh", "Răn Sát Sanh", "Truyện", "Tỳ kheo ni Hải Triều Âm sưu tầm", "2020-01-09", 2489],
-    [4106, "trich-giang-kinh-a-ham-trich-nhat-la-bo-de", "Trích Giảng Kinh A Hàm (Trích Nhặt Lá Bồ Đề)", "Bài giảng", "Hòa thượng Thích Thanh Từ", "2019-12-12", 2505],
-    [4103, "lo-trinh-tam-va-sac-phap", "Lộ Trình Tâm Và Sắc Pháp", "Cơ bản", "Bhaddanta Rewata Dhamma viết, Pháp Triều dịch", "2019-11-13", 3301],
-    [4101, "duyen-he-trong-doi-song-binh-nhat", "Duyên Hệ Trong Đời Sống Bình Nhật", "Cơ bản", "U Hla Myint, Pháp Triều dịch", "2019-10-28", 3801],
-    [4097, "thi-ke-ve-tam", "Thi Kệ Về Tâm", "Khác", "Pháp sư Thánh Nghiêm, Thích Đồng Thọ dịch", "2019-09-29", 2653],
-    [4071, "tri-quang-toan-tap-luoc-giai-kinh-hoa-nghiem-quyen-3", "Trí Quảng Toàn Tập - Lược Giải Kinh Hoa Nghiêm Quyển 3", "Bài giảng", "Hòa thượng Thích Trí Quảng", "2019-05-08", 2285],
-    [4065, "10-bai-giang-kinh-bat-dai-nhan-giac", "10 Bài Giảng Kinh Bát Đại Nhân Giác", "Bài giảng", "Hòa thượng Thích Tin Vân, dịch giả Thích Minh Quang", "2019-04-09", 3193],
-    [4061, "vang-sanh-tinh-do-luan-giang-yeu", "Vãng Sanh Tịnh Độ Luận Giảng Yếu", "Tịnh độ", "Bản giảng yếu luận về vãng sanh của Đại sư Thái Hư, Hồng Nhơn dịch", "2019-03-12", 2970],
-    [4053, "chuyen-cua-thien", "Chuyện Cửa Thiền", "Truyện", "Thiền sư Giới Đức - Minh Đức Triều Tâm Ảnh", "2019-01-21", 3198],
-    [4046, "so-tay-nguoi-cu-si", "Sổ Tay Người Cư Sĩ", "Cơ bản", "Sách nói của tác giả Minh Huệ", "2018-12-10", null],
-    [4033, "luoc-thuat-hanh-trang-hoa-thuong-quang-kham", "Lược Thuật Hành Trạng Hòa Thượng Quảng Khâm", "Cơ bản", "Sách nói, do Ni chúng Tự Viện Vĩnh Minh (Lâm Đồng) dịch", "2018-09-09", null],
-    [4026, "pra-acharn-mun-bhuridatta-thera", "Pra Acharn Mun Bhuridatta Thera", "Cơ bản", "Sách nói của Phra Acharn Mahā Boowa Ñāṇasampanno", "2018-07-09", null],
-    [4018, "dung-coi-thuong-phien-nao", "Đừng Coi Thường Phiền Não", "Thiền", "Sách nói của thiền sư Ashin Jefaniya", "2018-05-18", null],
-    [4006, "chuyen-vang-sanh-tap-3", "Chuyện Vãng Sanh Tập 3", "Tịnh độ", "Sách nói, tập 3 các câu chuyện vãng sanh", "2018-02-07", 3545],
-    [4004, "mi-tien-van-dap-kinh-milinda-panha", "Mi Tiên Vấn Ðáp (Kinh Milinda Panha)", "Kinh", "Sách nói, hòa thượng Giới Nghiêm dịch", "2018-01-02", null],
-    [4002, "bat-chanh-dao-con-duong-den-hanh-phuc", "Bát Chánh Đạo - Con Đường Đến Hạnh Phúc", "Cơ bản", "Sách nói của thiền sư Bhante Henepola Gunaratana", "2017-11-28", null],
-    [3998, "bac-thang-giac-ngo", "Bậc Thang Giác Ngộ", "Cơ bản", "Sách nói, luận của Đại sư Tsong Kha Pa", "2017-11-20", null],
-    [3983, "phat-tai-tam", "Phật Tại Tâm", "Thiền", "Sách nói của thiền sư Ajahn Chah", "2017-09-21", null],
-    [3982, "minh-sat-tu-tap", "Minh Sát Tu Tập", "Thiền", "Sách nói của tác giả Vipassanā Bhavana", "2017-09-18", null],
-    [3978, "tu-dieu-de-tu-vo-luong-tam", "Tứ Diệu Đế - Tứ Vô Lượng Tâm", "Cơ bản", "Sách nói của Minh Đức Triều Tâm Ảnh", "2017-08-28", null],
-    [3973, "truyen-ngan-phat-giao-vol-5", "Truyện Ngắn Phật Giáo Vol 5", "Truyện", "Sách nói của tác giả Phật tử Hoàng Dũng Hùng", "2017-08-07", 3805],
-    [3967, "giai-nhan-ao-phuong-bao-ung-tap-6", "Giai Nhân Áo Phượng Báo Ứng Tập 6", "Truyện", "Sách nói, Hạnh Đoan sưu tầm và biên dịch", "2017-07-10", 6024],
-    [3963, "hai-thuc-tai", "Hai Thực Tại", "Cơ bản", "Sách nói của thiền sư Sayadaw U Jokita", "2017-06-26", null],
-    [3941, "lao-hoa-thuong-dieu-lien-ke-chuyen-phat-giao-quyen-1", "Lão Hòa Thượng Diệu Liên Kể Chuyện Phật Giáo Quyển 1", "Truyện", "", "2017-03-06", 6080],
-    [3939, "giang-giai-nguyen-thu-muoi-tam", "Giảng Giải Nguyện Thứ Mười Tám", "Cơ bản", "Giảng giải của Pháp Sư Huệ Tịnh", "2017-02-20", null],
-    [3935, "thanh-tinh-dao-tap-2", "Thanh Tịnh Đạo Tập 2", "Luận", "Sách nói, Thanh Tịnh Đạo của Buddhaghosa", "2017-01-16", 6900],
-    [3934, "thanh-tinh-dao-tap-1", "Thanh Tịnh Đạo Tập 1", "Luận", "Sách nói, Thanh Tịnh Đạo của Buddhaghosa", "2017-01-08", 11786],
-    [3933, "gop-nhat-tinh-hoa-tinh-do", "Góp Nhặt Tinh Hoa Tịnh Độ", "Tịnh độ", "Sách nói của Hòa thượng Thích Giác Thông", "2017-01-04", 5145],
-    [3929, "xuan-nhan-gian", "Xuân Nhân Gian", "Khác", "Sách nói của nhiều tác giả, gồm Thích Thiện Đạo và Thích Pháp Bảo", "2016-12-05", 3060],
-    [3925, "doi-ban-tay-de-ngua", "Đôi Bàn Tay Để Ngửa", "Thiền", "Sách nói, Hoang Phong biên khảo và chuyển ngữ", "2016-11-07", null],
-    [3924, "mon-chay-vol-48", "Món Chay Vol 48", "Video", "Kim chi cà pháo, kim chi cà tím, miến trộn, cơm ngũ sắc, súp bắp hạt sen", "2016-11-03", null],
-    [3915, "nguoi-xua-hoc-dao-lam-nguoi-hieu-hanh", "Người Xưa Học Đạo Làm Người - Hiếu Hạnh", "Bài giảng", "Sách nói, tác giả Thích Nhật Quang", "2016-10-03", 3659],
-    [3912, "tu-an-cua-me", "Từ Ân Của Mẹ", "Khác", "Sách nói của Hòa thượng Thích Nhật Quang", "2016-09-26", 3743],
-    [3902, "dai-y-ba-kinh-mot-luan-tinh-do", "Đại Ý Ba Kinh Một Luận Tịnh Độ", "Tịnh độ", "Sách nói của pháp sư Huệ Tịnh", "2016-08-08", 5656],
-    [3900, "nhung-nu-cuoi-thien", "Những Nụ Cười Thiền", "Bài giảng", "Sách nói, tác giả Thomas Cleary", "2016-07-25", 4273],
-    [3899, "nhung-loi-phat-day", "Những Lời Phật Dạy", "Kinh", "Sách nói, trích lục các bài giảng trong Kinh điển Pāli", "2016-07-15", null],
-    [3896, "mon-chay-vol-38", "Món Chay Vol 38", "Video", "Đậu hũ hấp lá chuối, nấm xào tam vị, bánh bắp chay, đậu đũa xào tiêu xanh, cà ry cà tím", "2016-07-08", null],
-    [3895, "tu-tuong-kinh-dia-tang", "Tư Tưởng Kinh Địa Tạng", "Khác", "Sách nói của Hòa thượng Thích Chơn Thiện", "2016-07-04", 3636],
-    [3893, "an-tinh-menh-mong", "Ân Tình Mênh Mông", "Khác", "Sách nói của Thích Thiện Đạo và Thích Nữ Viên Thắng", "2016-06-27", 3483],
-    [3889, "phat-noi-kinh-cong-duc-ruong-phuoc", "Phật Nói Kinh Công Đức Ruộng Phước", "Khác", "Kinh Công Đức Ruộng Phước", "2016-06-13", 4986],
-    [3888, "ai-mua-xe-rac", "Ai mua xe rác", "Truyện", "Sách nói của hòa thượng Ajahn Brahm", "2016-06-06", 8991],
-    [3886, "tu-trong-cong-viec", "Tu Trong Công Việc", "Khác", "Sách nói của Hòa thượng Thích Thánh Nghiêm", "2016-05-23", 6205],
-    [3883, "chi-xuat-tran", "Chí Xuất Trần", "Khác", "Sách nói của Hòa thượng Thích Thông Phương", "2016-05-05", 3791],
-    [3881, "tri-tue-hoan-hy", "Trí Tuệ Hoan Hỷ", "Triết", "Sách nói", "2016-04-23", 4776],
-    [3877, "10-duc-tinh-can-co-cua-nguoi-xuat-gia", "10 Đức Tính Cần Có Của Người Xuất Gia", "Bài giảng", "Sách nói", "2016-04-10", 4525],
-    [3869, "thiet-lap-tinh-do", "Thiết Lập Tịnh Độ", "Tịnh độ", "Sách nói", "2016-03-13", 3709],
-    [3867, "loi-dao-su", "Lời Đạo Sư", "Bài giảng", "Sách nói", "2016-03-07", 4595],
-    [3863, "luan-giang-van-dap-ve-tien-trinh-tu-chung-va-thanh-dao-cua-duc-phat", "Luận Giảng Vấn Đáp Về Tiến Trình Tu Chứng Và Thành Đạo Của Đức Phật", "Luận", "Sách nói", "2016-02-15", 5384],
-    [3857, "ban-nguyen-niem-phat", "Bản Nguyện Niệm Phật", "Tịnh độ", "Sách nói", "2016-01-15", 22130],
-    [3853, "48-toa-dam-ho-niem-chu-y", "48 Tọa Đàm Hộ Niệm Chú Ý", "Tịnh độ", "Sách nói, bàn về những điểm cần lưu ý khi hộ niệm", "2015-12-15", 4867],
-    [3847, "truyen-ngan-phat-giao-vol-4", "Truyện Ngắn Phật Giáo Vol 4", "Truyện", "Tuyển tập truyện ngắn Phật giáo, phần 4", "2015-11-23", 4907],
-    [3845, "chuyen-vang-sanh-o-viet-nam-tap-2", "Chuyện vãng sanh ở Việt Nam - Tập 2", "Tịnh độ", "Các câu chuyện vãng sanh do nhóm Liên hữu miền nam đất việt thực hiện", "2015-11-05", 5581],
-    [3843, "long-hieu-thao-cua-vua-thuan", "Lòng Hiếu Thảo Của Vua Thuấn", "Video", "Tấm lòng hiếu thảo hiếm có trong trời đất", "2015-10-29", null],
-    [3842, "nhung-truyen-niem-phat-cam-ung-mat-thay-tai-nghe", "Những truyện niệm Phật cảm ứng mắt thấy tai nghe", "Tịnh độ", "Các câu chuyện về sự cảm ứng khi niệm Phật", "2015-10-29", 6604],
-    [3841, "tho-xuong", "Thọ Xương", "Video", "Phim hoạt hình về tấm gương hiếu thảo", "2015-10-29", null],
-    [3837, "cuoc-doi-dao-nghiep-ht-tuyen-hoa-giai-doan-o-hong-kong", "Cuộc Đời Đạo Nghiệp HT Tuyên Hóa - Giai Đoạn Ở Hồng Kông", "Khác", "Tiểu sử một vị cao tăng hiện đại, giai đoạn ở Hồng Kông", "2015-10-09", 7080],
-    [3834, "mon-chay-vol-10", "Món Chay Vol 10", "Video", "Ram bắp, đậu hũ chiên lá dứa, đậu hũ ky khô nướng mè, xá xíu chay, mắm thái chay", "2015-10-07", null],
-    [3833, "mon-chay-vol-09", "Món Chay Vol 09", "Video", "Đậu hũ xào cần tây, đậu hũ tìm, mì căn xào nấm rơm, súp đông cô chua cay, mì căn xào lăn", "2015-10-07", null],
-    [3572, "kinh-dai-thua-vo-luong-tho", "Kinh Đại Thừa Vô Lượng Thọ", "Kinh", "Phật Thuyết Đại Thừa Vô Lượng Thọ Trang Nghiêm Thanh Tịnh Bình Đẳng Giác", "2015-07-28", null],
-    [3569, "duong-di-cua-phat", "Đường Đi Của Phật", "Tịnh độ", "Tuyển giáo huấn của các đạo sư thuộc nhiều dòng truyền thừa", "2015-07-10", 4500],
-    [3567, "dao-ca-milarepa", "Đạo Ca Milarepa", "Triết", "Cuộc đời và lời dạy của bậc Thánh Sư Thi Sĩ vĩ đại nhất trong lịch sử Phật giáo", "2015-07-04", 11336],
-    [3565, "mon-chay-vol-01", "Món Chay Vol 01", "Video", "Gỏi mít, mít kho, nấm chiên, súp rong biển, dưa muối", "2015-06-26", null],
-    [3562, "dieu-tri-benh-tan-goc", "Điều Trị Bệnh Tận Gốc", "Tịnh độ", "Bàn về năng lực chữa lành của tâm", "2015-06-19", 6678],
-    [3561, "chuyen-vang-sanh-o-viet-nam", "Chuyện vãng sanh ở Việt Nam", "Tịnh độ", "Những mẩu chuyện về người niệm Phật vãng sanh tại Việt Nam", "2015-06-19", 7241],
-    [3822, "vien-ngoc-nhu-y", "Viên Ngọc Như Ý", "Khác", "Sách nói", "2015-05-13", 4939],
-    [3806, "truyen-ngan-pg-vol-3-nhung-mua-xuan-doi-nguoi", "Truyện ngắn Phật giáo Vol 3 - Những mùa xuân đời người", "Truyện", "Sách nói", "2015-05-13", 4236],
-    [3756, "milarepa-con-nguoi-sieu-viet", "Milarepa - Con người siêu việt", "Truyện", "Sách nói", "2015-05-13", 11753],
-    [3731, "giang-giai-de-tu-qui-tap-31-het", "Giảng Giải Đệ Tử Qui tập 31-hết", "Bài giảng", "Phim ảnh", "2015-05-13", 2819],
-    [3721, "giang-giai-de-tu-qui-tap-21-30", "Giảng Giải Đệ Tử Qui tập 21-30", "Bài giảng", "Phim ảnh", "2015-05-13", 2640],
-    [3719, "giang-giai-de-tu-qui-tap-11-20", "Giảng Giải Đệ Tử Qui tập 11-20", "Bài giảng", "Phim ảnh", "2015-05-13", 2849],
-    [3718, "giang-giai-de-tu-qui-tap-01-10", "Giảng Giải Đệ Tử Qui tập 01-10", "Bài giảng", "Phim ảnh", "2015-05-13", 3084],
-    [3660, "su-tich-phat-thich-ca-theo-kinh-bi-hoa-phan-1", "Sự tích Phật Thích Ca - theo kinh Bi Hoa - phần 1", "Video", "Phim ảnh về sự tích Phật Thích Ca theo kinh Bi Hoa", "2015-05-13", null],
-    [3652, "kinh-phap-cu-thi-du", "Kinh Pháp Cú Thí Dụ", "Truyện", "Sách nói", "2015-05-13", 18054],
-    [3558, "101-doa-sen", "101 Đóa Sen", "Triết", "Sách nói", "2014-01-03", 6295],
-    [3504, "hanh-trinh-toi-giac-ngo-va-giai-thoat", "Hành Trình Tới Giác Ngộ Và Giải Thoát", "Thiền", "Sách nói", "2014-01-03", null],
-    [3502, "kho-tang-tam-cua-cac-bac-giac-ngo", "Kho Tàng Tâm Của Các Bậc Giác Ngộ", "Luận", "Sách nói", "2014-01-03", 5768],
-    [3498, "duc-phat-thuyet-giang-ve-tanh-khong-va-vo-nga", "Đức Phật Thuyết Giảng Về Tánh Không Và Vô Ngã", "Triết", "Sách nói", "2014-01-03", 6483],
-    [3493, "giang-giai-kinh-dieu-phap-lien-hoa-tap-1", "Giảng Giải Kinh Diệu Pháp Liên Hoa Tập 1", "Cơ bản", "Sách nói, phần một", "2014-01-03", null],
-    [2888, "tron-doi-tri-an", "Trọn Đời Tri Ân", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3784],
-    [2733, "tuyen-trach-bon-nguyen-niem-phat-tap", "Tuyển Trạch Bổn Nguyện Niệm Phật Tập", "Tịnh độ", "Sách nói", "2014-01-03", 5840],
-    [2728, "ms-251-300-nam-muoi-bai-giang-ht-thich-tri-quang-nam-2004-2008", "MS 251-300 - Năm Mươi Bài Giảng HT Thích Trí Quảng năm 2004-2008", "Bài giảng", "Sách nói, Hòa thượng Thích Trí Quảng", "2014-01-03", 2908],
-    [2727, "ms-201-250-nam-muoi-bai-giang-ht-thich-tri-quang-nam-1995-2004", "MS 201-250 - Năm Mươi Bài Giảng HT Thích Trí Quảng năm 1995-2004", "Bài giảng", "Sách nói, Hòa thượng Thích Trí Quảng", "2014-01-03", 2809],
-    [2726, "ms-301-350-nam-muoi-bai-giang-ht-thich-tri-quang-nam-2003-2007", "MS 301-350 - Năm Mươi Bài Giảng HT Thích Trí Quảng năm 2003-2007", "Bài giảng", "Sách nói, Hòa thượng Thích Trí Quảng", "2014-01-03", 2851],
-    [2723, "thien-can-phuoc-duc-nhan-duyen", "Thiện Căn Phước Đức Nhân Duyên", "Tịnh độ", "Sách nói", "2014-01-03", 5346],
-    [2716, "tu-chanh-niem-den-giac-ngo", "Từ Chánh Niệm Đến Giác Ngộ", "Thiền", "Sách nói, cẩm nang của người tu thiền", "2014-01-03", null],
-    [2710, "quan-am-ban-ca-tap-1-4", "Quan Âm Bán Cá tập 1 - 4", "Video", "Phim Phật giáo", "2014-01-03", null],
-    [2703, "tich-truyen-phap-cu-tap-1", "Tích Truyện Pháp Cú tập 1", "Truyện", "", "2014-01-03", null],
-    [2701, "ho-niem-huong-dan-khai-thi", "Hộ Niệm - Hướng Dẫn Khai Thị", "Tịnh độ", "Sách nói", "2014-01-03", 4649],
-    [2699, "bai-hoc-ngan-vang", "Bài Học Ngàn Vàng", "Truyện", "Sách nói", "2014-01-03", null],
-    [2694, "tam-luan-toan-tap", "Tam Luận Toàn Tập", "Luận", "Sách nói", "2014-01-03", 4313],
-    [2688, "tuyen-ca-co-thanh-ngan", "Tuyển Ca Cổ - Thanh Ngân", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 5179],
-    [2686, "ms-01-50-nam-muoi-bai-giang-ht-thich-tri-quang-nam-2011", "MS 01-50 - Năm Mươi Bài Giảng HT Thích Trí Quảng năm 2011", "Bài giảng", "Sách nói, Hòa thượng Thích Trí Quảng", "2014-01-03", 3045],
-    [2685, "dai-gioi-dan-hanh-tru-pl-2555", "Đại Giới Đàn Hành Trụ - PL 2555", "Bài giảng", "Sách nói", "2014-01-03", 2585],
-    [2680, "tac-pham-nhu-sanh-tap-2", "Tác Phẩm Như Sanh Tập 2", "Truyện", "Các câu truyện kể của Bác Hai Như Sanh", "2014-01-03", null],
-    [2671, "can-ban-thien-minh-sat", "Căn Bản Thiền Minh Sát", "Thiền", "Sách nói", "2014-01-03", null],
-    [2662, "tinh-do-tam-kinh", "Tịnh Độ Tam Kinh", "Tịnh độ", "Sách nói", "2014-01-03", 4219],
-    [2658, "nhat-tam-niem-phat-quyet-dinh-vang-sinh", "Nhất Tâm Niệm Phật Quyết Định Vãng Sinh", "Tịnh độ", "Sách nói", "2014-01-03", 5173],
-    [2657, "luan-phat-thua-tong-yeu", "Luận Phật Thừa Tông Yếu", "Luận", "Sách nói", "2014-01-03", 4470],
-    [2656, "luan-dai-thua-tram-phap-minh-mon", "Luận Đại Thừa Trăm Pháp Minh Môn", "Luận", "Sách nói", "2014-01-03", 4650],
-    [2653, "chan-that-niem-phat-cuc-lac-hien-tien", "Chân Thật Niệm Phật Cực Lạc Hiện Tiền", "Tịnh độ", "Sách nói", "2014-01-03", 4967],
-    [2339, "ngu-luc", "Ngữ Lục", "Triết", "Sách nói", "2014-01-03", 4874],
-    [2336, "chu-dong-cai-chet-de-tai-sinh-trong-mot-kiep-song-tot-dep-hon", "Chủ Động Cái Chết Để Tái Sinh Trong Một Kiếp Sống Tốt Đẹp Hơn", "Triết", "Sách nói", "2014-01-03", 9054],
-    [2335, "cam-nang-cho-cuoc-song", "Cẩm Nang Cho Cuộc Sống", "Triết", "Sách nói", "2014-01-03", 5149],
-    [2316, "giang-giai-kinh-phat-thuyet-a-di-da", "Giảng Giải Kinh Phật Thuyết A Di Đà", "Tịnh độ", "Sách nói", "2014-01-03", null],
-    [2313, "tu-tai-ba-la-mat", "Tự Tại Ba La Mật", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3841],
-    [2312, "tram-huong", "Trầm Hương", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 5049],
-    [2311, "duyen-am-nhac-nhan-gian-vol1-d6", "Duyên Âm Nhạc Nhân Gian Vol1 D6", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3187],
-    [2310, "duyen-am-nhac-nhan-gian-vol1-d5", "Duyên Âm Nhạc Nhân Gian Vol1 D5", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3095],
-    [2309, "duyen-am-nhac-nhan-gian-vol1-d4", "Duyên Âm Nhạc Nhân Gian Vol1 D4", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3099],
-    [2308, "duyen-am-nhac-nhan-gian-vol1-d3", "Duyên Âm Nhạc Nhân Gian Vol1 D3", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3127],
-    [2307, "duyen-am-nhac-nhan-gian-vol1-d2", "Duyên Âm Nhạc Nhân Gian Vol1 D2", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 2634],
-    [2306, "duyen-am-nhac-nhan-gian-vol1-d1", "Duyên Âm Nhạc Nhân Gian Vol1 D1", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 2970],
-    [2304, "lien-hoa", "Liên Hoa", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 4090],
-    [2303, "dung-tam-xuong-phat-dien", "Dụng Tâm Xướng Phật Điển", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3307],
-    [2302, "dang-huong", "Dâng Hương", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 2957],
-    [2301, "mong-dong-thien-su", "Mộng Đông Thiền Sư", "Thiền", "Sách nói", "2014-01-03", null],
-    [2298, "niem-phat-ho-niem-vang-sinh-van-dap", "Niệm Phật hộ niệm vãng sinh vấn đáp", "Tịnh độ", "Sách nói", "2014-01-03", null],
-    [2198, "mat-troi-cua-con", "Mặt Trời Của Con", "Nhạc", "Sách nói", "2014-01-03", 2995],
-    [2182, "tu-bi-ca", "Từ Bi Ca", "Khác", "Sách nói, tác phẩm của Đạt Lai Lạt Ma và Albert Einstein", "2014-01-03", 3686],
-    [2181, "thuyen-ve-ben-giac", "Thuyền Về Bến Giác", "Nhạc", "Sách nói", "2014-01-03", 3347],
-    [2173, "truong-ca-kinh-a-di-da", "Trường Ca Kinh A Di Đà", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 5246],
-    [2172, "niem-an-vui", "Niềm An Vui", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 4014],
-    [2171, "the-fragrant-pharmacy-spirit-music-05", "The Fragrant Pharmacy Spirit Music - 05", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3337],
-    [2170, "the-fragrant-pharmacy-spirit-music-04", "The Fragrant Pharmacy Spirit Music - 04", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3044],
-    [2069, "to-su-dat-ma", "Tổ Sư Đạt Ma", "Video", "Phim Phật giáo", "2014-01-03", null],
-    [2048, "dai-bi-chu", "Đại Bi Chú", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", null],
-    [2047, "bat-nha-tam-kinh", "Bát Nhã Tâm Kinh", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", null],
-    [2044, "niem-phat-nhac-01", "Niệm Phật Nhạc 01", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", null],
-    [2039, "tieng-chuong-hoang-phap", "Tiếng Chuông Hoằng Pháp", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", null],
-    [2024, "nam-mo-di-lac-bo-tat", "Nam Mô Di Lặc Bồ Tát", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", null],
-    [1659, "tam-tinh", "Tâm Tình", "Truyện", "Sách nói", "2014-01-03", null],
-    [1656, "neo-ve-cua-y", "Nẻo Về Của Ý", "Truyện", "Sách nói", "2014-01-03", null],
-    [1655, "luoc-truyen-phat-thich-ca", "Lược Truyện Phật Thích Ca", "Truyện", "Sách nói", "2014-01-03", null],
-    [1653, "hu-hu-luc", "Hư Hư Lục", "Truyện", "Sách nói", "2014-01-03", null],
-    [1651, "duong-xua-may-trang", "Đường Xưa Mây Trắng", "Truyện", "Audio của HT. Thích Nhất Hạnh", "2014-01-03", null],
-    [1642, "phap-ngu-cua-thien-su-hu-van", "Pháp Ngữ của Thiền Sư Hư Vân", "Thiền", "Sách nói", "2014-01-03", null],
-    [1636, "suoi-nguon-tam-linh", "Suối Nguồn Tâm Linh", "Thiền", "Sách nói", "2014-01-03", null],
-    [1619, "nhap-hanh-bo-tat", "Nhập Hạnh Bồ Tát", "Triết", "Sách nói", "2014-01-03", 6036],
-    [1618, "vu-tru-quan-phat-giao", "Vũ Trụ Quan Phật Giáo", "Triết", "Sách nói", "2014-01-03", 4528],
-    [1617, "tat-ca-deu-la-le-duong-nhien", "Tất Cả Đều Là Lẽ Đương Nhiên", "Triết", "Sách nói", "2014-01-03", 4830],
-    [1616, "de-tu-qui", "Đệ Tử Qui", "Triết", "Sách nói", "2014-01-03", 4584],
-    [1615, "chon-ly_khat-si", "Chơn Lý - Khất Sĩ", "Triết", "Sách nói", "2014-01-03", 3744],
-    [1614, "nhung-loi-khuyen-tam-huyet-cua-duc-dat-lai-lat-ma", "Những Lời Khuyên Tâm Huyết của Đức Đạt Lai Lạt Ma", "Triết", "Sách nói", "2014-01-03", 5013],
-    [1613, "kinh-thu-lang-nghiem-50-hien-tuong-am-ma", "Kinh Thủ Lăng Nghiêm 50 Hiện Tượng Ấm Ma", "Triết", "Sách nói", "2014-01-03", 10694],
-    [1612, "tu-tuong-phat-giao-quyen-3", "Tư Tưởng Phật Giáo Quyển 3", "Triết", "Sách nói", "2014-01-03", 3156],
-    [1611, "tu-tuong-phat-giao-quyen-2", "Tư Tưởng Phật Giáo Quyển 2", "Triết", "Sách nói", "2014-01-03", 3320],
-    [1610, "tu-tuong-phat-giao-quyen-1", "Tư Tưởng Phật Giáo Quyển 1", "Triết", "Sách nói", "2014-01-03", 3456],
-    [1606, "khuyen-nguoi-niem-phat-tap-2", "Khuyên Người Niệm Phật Tập 2", "Tịnh độ", "Sách nói", "2014-01-03", null],
-    [1597, "an-quang-dai-su-gia-ngon-luc", "Ấn Quang Đại Sư Gia Ngôn Lục", "Tịnh độ", "Sách nói", "2014-01-03", null],
-    [1549, "trai-tim-mat-troi", "Trái Tim Mặt Trời", "Truyện", "", "2014-01-03", null],
-    [1541, "phat-hoc-pho-thong", "Phật Học Phổ Thông", "Cơ bản", "Sách nói", "2014-01-03", null],
-    [1514, "bao-tang-luan", "Bảo Tạng Luận", "Luận", "Sách nói", "2014-01-03", 4602],
-    [1512, "luan-dai-tri-do-tap-05", "Luận Đại Trí Độ tập 05", "Luận", "Sách nói", "2014-01-03", 4138],
-    [1511, "luan-dai-tri-do-tap-04", "Luận Đại Trí Độ tập 04", "Luận", "Sách nói", "2014-01-03", 4158],
-    [1510, "luan-dai-tri-do-tap-03", "Luận Đại Trí Độ tập 03", "Luận", "Sách nói", "2014-01-03", 4002],
-    [1509, "luan-dai-tri-do-tap-02", "Luận Đại Trí Độ tập 02", "Luận", "Sách nói", "2014-01-03", 4673],
-    [1508, "luan-dai-tri-do-tap-01", "Luận Đại Trí Độ tập 01", "Luận", "Sách nói", "2014-01-03", 7031],
-    [1507, "thanh-duy-thuc-luan-giang-giai", "Thành Duy Thức Luận Giảng Giải", "Luận", "Sách nói", "2014-01-03", 6881],
-    [1506, "luan-dai-thua-khoi-tin", "Luận Đại Thừa Khởi Tín", "Luận", "Sách nói", "2014-01-03", 5204],
-    [1505, "dai-thua-tuyet-doi-luan", "Đại Thừa Tuyệt Đối Luận", "Luận", "Sách nói", "2014-01-03", 4583],
-    [1493, "tuyen-tap-tung-niem-thay-thien-phuoc", "Tuyển Tập Tụng Niệm Thầy Thiện Phước", "Kinh tụng", "Sách nói", "2014-01-03", 4063],
-    [1491, "kinh-tam-dieu-tu-tam", "Kinh Tám Điều Từ Tâm", "Kinh tụng", "Sách nói", "2014-01-03", 4226],
-    [1490, "tuyen-tap-tung-niem-ht-thich-tri-quang", "Tuyển Tập Tụng Niệm - HT Thích Trí Quảng", "Kinh tụng", "Sách nói", "2014-01-03", 6748],
-    [1489, "kinh-duoc-su-sam-phap", "Kinh Dược Sư Sám Pháp", "Kinh tụng", "Sách nói", "2014-01-03", 6885],
-    [1488, "kinh-pho-mon", "Kinh Phổ Môn", "Kinh tụng", "Sách nói", "2014-01-03", 12010],
-    [1487, "kinh-lang-nghiem-cong-phu-khuya", "Kinh Lăng Nghiêm - Công Phu Khuya", "Kinh tụng", "Sách nói", "2014-01-03", 11424],
-    [1486, "niem-luc-tu-nam-mo-a-di-da-phat", "Niệm Lục Tự Nam Mô A Di Đà Phật", "Kinh tụng", "Sách nói", "2014-01-03", 22097],
-    [1485, "kinh-duoc-su", "Kinh Dược Sư", "Kinh tụng", "Sách nói", "2014-01-03", 28942],
-    [1484, "48-dai-nguyen-cua-duc-phat-a-di-da", "48 Đại Nguyện Của Đức Phật A Di Đà", "Kinh tụng", "Sách nói", "2014-01-03", 6787],
-    [1483, "kinh-vu-lan-bon", "Kinh Vu Lan Bồn", "Kinh tụng", "Sách nói", "2014-01-03", 14337],
-    [1482, "kinh-a-di-da", "Kinh A Di Đà", "Kinh tụng", "Sách nói", "2014-01-03", 33245],
-    [1481, "kinh-vo-luong-tho", "Kinh Vô Lượng Thọ", "Kinh tụng", "Sách nói", "2014-01-03", 15753],
-    [1480, "kinh-dieu-phap-lien-hoa", "Kinh Diệu Pháp Liên Hoa", "Kinh tụng", "Sách nói", "2014-01-03", 8155],
-    [1479, "kinh-tu-bi-thuy-sam", "Kinh Từ Bi Thủy Sám", "Kinh tụng", "Sách nói", "2014-01-03", 15076],
-    [1478, "kinh-dia-tang-bo-tat-bon-nguyen", "Kinh Địa Tạng Bồ Tát Bổn Nguyện", "Kinh tụng", "Sách nói", "2014-01-03", 108184],
-    [1477, "kinh-quan-the-am-dai-bi-tam-da-la-ni", "Kinh Quán Thế Âm Đại Bi Tâm Đà La Ni", "Kinh", "Sách nói", "2014-01-03", null],
-    [1443, "kinh-vo-luong-tho-trang-nghiem-thanh-tinh-binh-dang-giac", "Kinh Vô Lượng Thọ Trang Nghiêm Thanh Tịnh Bình Đẳng Giác", "Kinh", "Sách nói", "2014-01-03", null],
-    [1439, "kinh-quan-vo-luong-tho", "Kinh Quán Vô Lượng Thọ", "Kinh", "Sách nói", "2014-01-03", null],
-    [1436, "kinh-phap-bao-dan", "Kinh Pháp Bảo Đàn", "Kinh tụng", "Sách nói", "2014-01-03", 6866],
-    [1401, "kinh-dieu-phap-lien-hoa_-tieng-hoa", "Kinh Diệu Pháp Liên Hoa (tiếng Hoa)", "Kinh", "Sách nói", "2014-01-03", null],
-    [1400, "chu-kinh-tap-yeu", "Chư Kinh Tập Yếu", "Kinh", "Sách nói", "2014-01-03", null],
-    [3557, "tuyen-tap-truyen-ngan-phat-giao-vol-2", "Tuyển Tập Truyện Ngắn Phật Giáo Vol.2", "Truyện", "Sách nói", "2013-12-12", 4949],
-    [3503, "long-thanh-dang-thay", "Lòng Thành Dâng Thầy", "Truyện", "Sách nói", "2013-10-15", 3259],
-    [3499, "tuyen-tap-truyen-ngan-phat-giao-vol-1", "Tuyển Tập Truyện Ngắn Phật Giáo Vol.1", "Truyện", "Sách nói", "2013-08-19", 6311],
-    [3338, "tich-truyen-phap-cu-tap-3", "Tích Truyện Pháp Cú tập 3", "Truyện", "Sách nói", "2013-06-19", 6055],
-    [3318, "tich-truyen-phap-cu-tap-2", "Tích Truyện Pháp Cú tập 2", "Truyện", "Sách nói", "2013-04-20", 6844],
-    [3269, "tac-pham-nhu-sanh-tap-3", "Tác Phẩm Như Sanh - Tập 3", "Truyện", "Truyện ngắn Phật giáo Như Sanh", "2013-02-19", 3855]
-  ];
-  var NEWS = [
-    ["ket-thuc-tang-90-may-phat-phap-can-ban-dieu-phap-am.5088", "[Kết thúc] Tặng 90 máy Phật Pháp Căn Bản - Diệu Pháp Âm", "2020-11-13"],
-    ["tang-90-the-nho-videos-500-mon-an-chay.5087", "Tặng 90 thẻ nhớ videos 500 món ăn chay", "2020-11-13"],
-    ["cuoc-doi-duc-phat-thich-ca-mau-ni-phan-3-het.5086", "Cuộc Đời Đức Phật Thích Ca Mâu Ni (phần 3 - hết)", "2020-06-11"],
-    ["cuoc-doi-duc-phat-thich-ca-mau-ni-phan-2.5085", "Cuộc Đời Đức Phật Thích Ca Mâu Ni (phần 2)", "2020-06-11"],
-    ["cuoc-doi-duc-phat-thich-ca-mau-ni-phan-1.5084", "Cuộc Đời Đức Phật Thích Ca Mâu Ni (phần 1)", "2020-05-14"]
-  ];
-  var VIEWS = ["thu-vien", "yeu-thich", "tin-tuc", "di-chua", "gioi-thieu"];
-  var state = { cat: "", q: "", sort: "new" };
-  var favs = [];
-  var FKEY = "dpa-favs";
-
-  try { favs = JSON.parse(localStorage.getItem(FKEY) || "[]"); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
-  function saveFavs() { try { localStorage.setItem(FKEY, JSON.stringify(favs)); } catch (e) {} }
-
-  function $(id) { return document.getElementById(id); }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function norm(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase(); }
-  function fmtDate(iso) { var p = iso.split("-"); return +p[2] + "/" + +p[1] + "/" + p[0]; }
-  function fmtNum(n) { return n.toLocaleString("vi-VN"); }
-  function catInfo(name) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === name) return CATS[i]; return null; }
-
-  function rowHtml(w) {
-    var on = favs.indexOf(w[0]) > -1;
-    var initial = (w[3] || w[2]).charAt(0).toUpperCase();
-    var meta = (w[3] ? '<span class="cat">' + esc(w[3]) + "</span>" : "") +
-      "<span>Cập nhật " + fmtDate(w[5]) + "</span>" +
-      (w[6] != null ? "<span>" + fmtNum(w[6]) + " lượt tải</span>" : "");
-    return '<li class="row"><div class="tile" aria-hidden="true">' + esc(initial) + '</div>' +
-      '<div class="body"><a href="' + BASE + "dpa/" + w[1] + "." + w[0] + '/" target="_blank" rel="noopener">' + esc(w[2]) + "</a>" +
-      "<p>" + esc(w[4]) + '</p><div class="meta">' + meta + "</div></div>" +
-      '<button class="fav" type="button" data-id="' + w[0] + '" aria-pressed="' + on + '" aria-label="' + (on ? "Bỏ yêu thích: " : "Yêu thích: ") + esc(w[2]) + '">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button></li>';
-  }
-
-  function sorted(arr, mode) {
-    var a = arr.slice();
-    if (mode === "dl") a.sort(function (x, y) { return (y[6] == null ? -1 : y[6]) - (x[6] == null ? -1 : x[6]) || (y[5] > x[5] ? 1 : -1); });
-    else if (mode === "az") a.sort(function (x, y) { return x[2].localeCompare(y[2], "vi"); });
-    else a.sort(function (x, y) { return y[5] > x[5] ? 1 : y[5] < x[5] ? -1 : y[0] - x[0]; });
-    return a;
-  }
-
-  function renderChips() {
-    var h = '<button class="chip" type="button" data-c="" aria-pressed="' + (state.cat === "") + '">Tất cả <small>994</small></button>';
-    CATS.forEach(function (c) {
-      h += '<button class="chip" type="button" data-c="' + esc(c[0]) + '" aria-pressed="' + (state.cat === c[0]) + '">' + esc(c[0]) + " <small>" + c[1] + "</small></button>";
-    });
-    $("chips").innerHTML = h;
-  }
-
-  function renderList() {
-    var q = norm(state.q.trim());
-    var items = W.filter(function (w) {
-      if (state.cat && w[3] !== state.cat) return false;
-      return !q || norm(w[2] + " " + w[4]).indexOf(q) > -1;
-    });
-    items = sorted(items, state.sort);
-    $("count").textContent = items.length + " tác phẩm hiển thị";
-    var info = state.cat ? catInfo(state.cat) : null;
-    if (!items.length) {
-      $("list").innerHTML = '<li class="empty">Không có tác phẩm khớp trong danh sách mẫu. ' +
-        '<a href="' + (info ? BASE + "dpa/categories/" + info[2] + "/" : BASE + "search/?type=resource") + '" target="_blank" rel="noopener">Tìm trên dieuphapam.net</a>.</li>';
-    } else {
-      $("list").innerHTML = items.map(rowHtml).join("");
-    }
-    $("srcnote").innerHTML = info
-      ? 'Mục ' + esc(info[0]) + " có " + info[1] + ' tác phẩm, ứng dụng đang có ' + W.filter(function (w) { return w[3] === info[0]; }).length + '. <a href="' + BASE + "dpa/categories/" + info[2] + '/" target="_blank" rel="noopener">Xem toàn bộ trên trang gốc</a>.'
-      : 'Ứng dụng đang có ' + W.length + ' trong 994 tác phẩm của thư viện. <a href="' + BASE + '" target="_blank" rel="noopener">Xem toàn bộ trên trang gốc</a>.';
-  }
-
-  function renderFavs() {
-    var items = sorted(W.filter(function (w) { return favs.indexOf(w[0]) > -1; }), "new");
-    $("favlist").innerHTML = items.length ? items.map(rowHtml).join("") :
-      '<li class="empty">Chưa có tác phẩm nào. Nhấn biểu tượng trái tim ở mục Thư viện để lưu lại.</li>';
-    $("favbadge").textContent = items.length ? "(" + items.length + ")" : "";
-  }
-
-  function renderNews() {
-    $("news").innerHTML = NEWS.map(function (n) {
-      return '<li><a href="' + BASE + "topics/" + n[0] + '/" target="_blank" rel="noopener">' + esc(n[1]) + '</a><div class="meta"><span>Đăng ' + fmtDate(n[2]) + "</span><span>dieuphapam</span></div></li>";
-    }).join("");
-  }
-
-  function route() {
-    var v = location.hash.replace("#", "");
-    if (VIEWS.indexOf(v) < 0) v = "thu-vien";
-    VIEWS.forEach(function (n) { $("v-" + n).hidden = n !== v; });
-    document.querySelectorAll("nav.tabs a").forEach(function (a) {
-      if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
-    if (v === "yeu-thich") renderFavs();
-    if (v === "di-chua" && !$("dichua").getAttribute("src")) $("dichua").src = "https://hoangson179vnpt-hue.github.io/di-chua-online/";
-    window.scrollTo(0, 0);
-  }
-
-  $("q").addEventListener("input", function (e) { state.q = e.target.value; renderList(); });
-  $("chips").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    state.cat = b.dataset.c; renderChips(); renderList();
-  });
-  $("sort").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    state.sort = b.dataset.s;
-    document.querySelectorAll("#sort button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-    renderList();
-  });
-  document.addEventListener("click", function (e) {
-    var f = e.target.closest(".fav");
-    if (f) {
-      var id = +f.dataset.id, i = favs.indexOf(id);
-      if (i > -1) favs.splice(i, 1); else favs.push(id);
-      saveFavs(); renderList(); renderFavs();
-      return;
-    }
-    var c = e.target.closest(".copy");
-    if (c) {
-      var el = $(c.dataset.copy), txt = el.textContent;
-      var done = function () { c.textContent = "Đã chép"; setTimeout(function () { c.textContent = "Chép"; }, 1500); };
-      var fallback = function () {
-        var r = document.createRange(); r.selectNodeContents(el);
-        var s = getSelection(); s.removeAllRanges(); s.addRange(r); c.textContent = "Đã chọn";
-      };
-      try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (err) { fallback(); }
-    }
-  });
-  window.addEventListener("hashchange", route);
-
-  renderChips(); renderList(); renderNews(); renderFavs(); route();
-})();
-</script>
-
-</body></html>
+<main id="stage">
+  <!-- Nửa trên: bàn thờ -->
+  <section id="altar">
+    <img id="altarImg" alt="Tượng Phật A Di Đà trên toà sen vàng, lư hương và hoa sen" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wgARCAKAArwDASIAAhEBAxEB/8QAGwAAAgMBAQEAAAAAAAAAAAAAAwQBAgUABgf/xAAZAQADAQEBAAAAAAAAAAAAAAABAgMABAX/2gAMAwEAAhADEAAAAcEuWTl7WCLPgizdXCeUd03hxu5Kde8rSL1lX6tCFaEpoKRrXFscomgc92ADaiFyoyunmsbcwg8CFm5lNTclMvLJNkK3td1Ce5FKjBrqyrV2JNnD0AsBK6gSFlNMTZGD2ovHhWbuqc0wTQ1quoR8q2cz2F2UjdUDrgaqyyJzP2hlNkgQn0CLzw9j9HBxUZGyBCeHmDphpPOZW7z9NwQglHQD5g2yB6bIpPs7K5Rk7wg3WccyUMrViliIEYhXuoEE5IspAQljqaagEZiI4G8xZdarigLMy3NuVXnADPS465JQkqck2DLTIyltSypnstFVc5bXgHJDsjY4g9YLOmQ4FOVRqvQioGZdWC5d1a1m0iVDSd1zrcZ1TaFUhjOY44MFuRVZhUhivVBWZJVl661w113JxSAeKRaaydSL5+tF0pKenm7cUjwOJoWzDkSVt08/aA5jYfDGynq2rt3C4hulTqw5q4MvzUI155ZHdtlcy7M49xtm2SRG0kli4TxLnWJRubBa7RnlNS40S3C4abRYaTiIZwO9MRTNQ5ZXIQTH1rnYiG2g1UwNpWVepxVS7WfQHV7PCG0oyxuupGVzB4ix1fPOaGmuDVQYTWyrA1IGymJeyOqdFlgVJ8AKzK9HlspOE57iBu522gZE8HSW1sqmzTCf6YwrcQJAsUwMHmQeoaqNWxpDBk5BpiMdQUfW6ITapA3WvZWqWt1LFxMSe15bk4j21kHRWqJ1amxrctylCxh0QmNln7g7veNjb6MJHT4SuNsc3BaBB2gWthhA3sx6Zw3B1CgTgqgRGpWYqHowFQlGWpg8ds0y9rn6EhvUZQhajNQBDZc01KVlPFrjVpSwagnkmTU67/NfUzKJpqs5ui4SOEDibQy4yzXoVCeGtpgLc6VGK+K7aWsVVdtnyZWtu6efrTIPWmymxRkVzXoWTceTzeXA6UGYqUAjWvHzSSZadCVsy94syPYFyxToEVvQja9Z4DY5T6aho5WoE3IyXFElWAywFwk9ZClc4Ly/TNahRUQQjCoo63h1HF+IEakYbAR6PL05omc6yPETMrtJsrlVaPK0kQBT5qidTB0Q0YixRjSO1cot2Hdwjteqg80q3qU5xaBnBHSR7EowcEx1FN81tSsCTHHTeCA2vxZv1rkm4jFMjVPZqDX1VDzkARpJloUvPr8R07zXpvA3CKznobt5O/tBjeKt7WMfGE9Bgkez2vIevgoqHDztKbNJuswG6uTK18/HHE+n0Mqu3WyK0ZC6hEYVEHFqOsR0kU28R9GmZZlbOtwaTfHYiuNA0ukMJ9ttLK1JgU2KGMlyNqk4vJ0caolx6rhcXznh0UNT8xpNyAQTNVacdM3l0WjYkXhW4lbqSFGSbsNomjTQYzWoPpt5rnOmmqYF+cF5MtJ6ZrObxaqT88+ieIsbtLux6ocFAxULtYpZWtnEX9t5X1d+UdC05gKLzJ04MGVm6UqUSRKk9xqHB0oIJxWmGhaOo63qy0meIFMWYRHdt6NXLb573o2sHipLHDfFeZavmtJmFDQCoNgT5eWiMqcvkU50vUBWFMuDqt5BGljVi8LdEulp6VaYntidPK17yRG4kkk/H48nhiDRYrVHopIHFaRGyM5NL9aiEmJ6J28b7PAaqUtX5+nN1eAyxnvN45yWwBTf0eXqdPJStqyQUX7noqB5adYPVkLip6mebpAZB0gQWROq1Diqi42B1QNollDaJIiJ7akxxBtLHvN9EyzMbimDDClu6lKHRkKVYq2y5OSyg7QaVscunSNTVzGVXQ8tIunlvHTVIt0gzPXBi0XB68FRrdW6tJqnRotVhGlsJIs82g7zZoDYKQC0BknrDl0PYdrSIm2Lo2NTh8XoSq+Jsk+M2NZrVB6Esd3+dWvU5WiK2i4gmDOsnEcDMVaRNwgKLoC4GhWRWjAqJShhMo4KNgPrQRSpKkVi0ERPVIf1fNHlTa6M3n6LgdZpsiuwrWedR2hU1xFnV1/P05NlkeBJ8rM0czt5O7urHr04YsxCuSaSDew5GNasqxChMjEIvys4RIyM2RY8mZcQZkddY8CADgICxHdSZLVJSdlmO6Bg11EubsRKAKWcoAi59Vp+kTk6vVx1ranM9bU6bCDN51mrSmGcqypWoxXBZepUFVMMcMOpcbrWJhlrEVItEQd3RJFadJXu7tra2PrRsSzR+bpDn62TWaw2BUWhyNoZZ28uJWGEYopnyTu4hcWGA5MLAkdytfpkGLTw17jlWNFSAktWEY9wlViHoeTGaUNI6LCOkkU6kEGaIA7yg0L0VweWIOE67a9NBNdVULO0Vk+OtM+jv567c+0MLQnACrhh2g6PyLudiJfgWpCxaVUA2A0UIWQ0UfWG6TXqnRW3EVi0bVmJwFPEYC4lhg7GXyPu2WJydTSW+Ez80F9W6tHzzo2qyu7FlfLe28sy5bC89vKes3V6CYARfunG1olTaerjYlJGuURFJ5peb3vSwJTBIhMde8y22kxLaIDcecEqZOrqKh5K2maksupv1SvXiiV63HVQ0c+bo9e0ngy8gaxsHT03rWFppBOmbwqSlguNgVFXGStFrW42wxFG6RW0MKdUm1ItG1J7iBHC2MAlJBrSsumloh1eDrhNzNYBTuGyNmXOH1EvQ5UdmLa/l6L1bi6+bRVNEqXpwsZmLMJtEg27o2uSkqSWrZTclCq1r15de4ygkbXLFjMAImO4jn5CDFqB0m+YZUaO0m0ODL0JXuCQWVWxoQ0FlZHnBwdexTOqKrAGO2HN0gB0qEnlTipgRI6L1JhgOhhOOpFWEhvRgO8SVrE9jSLRgWKWU3rMgplpastI+ducfUIt3RvPLnWsrjKLGf1SNK85T836TzV5SIsdHPNp5WNWKq9b1swme4G1okG1hX2IQRkNb1tgxako5SBMhsYN0ZggCLmMXWxhtDSUeyJWWYV3GFFjN+6p661eoSSwr4XkfSWq7CUqAXNFWaVbplxtzH0i3LHCwGORtopejAdJrRa1tzjqsA2FBqsAVbW2HF6kUi9cCzWEalLy6Bm1SpvQ+b9JzdLL+bCNkhKt0Iw0u8tG5p0WR876DDvAVui/PY6vAvUUYR4vQhMzMK1hkoVsSlgbzNQTdHLjz0oxuDdSY4LoTGAwuEkaEbSLWDNDuElnAVEyaZ0GySWsd0WE0JAIAZnRmF3cFs7WyXOqC9MoaspEtiOq4oEo3AugdBMddgKLy6j6O2jiy6p1JwIYJwIqEGRe4RYHFXikz0419J5z0ULs1sNK5ybi9pnfztFHNNqxpm4e5i9HLSLzaIb1sVqwE4epRlV7RPK00LXCSCjYlq3GJbrqbVvVTYtZU3tQqkzALzKT6vplGdcZV2UI0J0UXfA02g6KAFtLPfysZLRGXPWenOuu1nZn1SFUntD7TzUWYVrgJS6rUuGggRaOB3pZx1ehh1qwyM8iQ4lbk2VqzAKIjh2gZRleqWhWevAbt7D3IXNNDTrlrtK2Q7yTiMxHXi+Rj6uR1ckwVesp7uI5pVsPS9bq9p6VM0sLCb0sVIwBtW7osDeYhSWkFBg4izYrNVpadvFKhdqVZcvBhTs0owqyMRLIyuiJzSPmuBpJIxlVtn0PVqLMAYDNFVoZhbYzNqEWasq67IaAMWG4ra1jqUJziAFXK069GUzSbmwhNK5qLlHtAjLlCdXiC9QqtG1h7MbOdasboKuq3kV1N5HvetoPi5z+d18nCvS0Y7pIhtVsPQsFVp60KwxNLFetW+1yCKrMkWKpZDaV0caVMEgiMbRzxJugGjN5PW01AWy+a0jujXZX0miSLE6+UUGocmq+pydKoX0ltXjcSJqAlaqmRcmLelUXGYVFDxROKlBdx1LixGI4XWkWlls2FggYDwGSG5XZZfSWZAQecBWvRWtrZOrG2gMg4dCiT6N5H0E31bu6IUxkW1OzjpUwqSFPSwh9LRVhWmoe17mUgC2LKte84jYAyprNbDH6CIxLhKM1PHmyyWljKdKF2EbZjPYE2APhQKjOCV9IyLl+aGgUsjIRHwgfDkyVJJzdYW5NSS5AJPhx0s6jeXpUHVbVZQhKOgFeKuBd1mBFzh2qWzTqnZlYiLUKCsN9M4YzAKsDAQqYV4Vq6ec7G2hHdz9AUn0eiZnlWUa9SDi+Emwt28VgnA8+7pI5xRsOYgCgzIzhmgXdC4perjRgDKMPuIDxIuuJfjIeaCxMlxtoMyuw1UhSzyilR2mfm16q8+ZFUxyXFoTS3cMU8UZSXV5S0sjKFymhfTxwa9Q2JsdLYCugpRVRMgoAxaXwbRbawTLEGmoqK7FRlax1szC1bkDU0EyoKlEVIZQqsR/J0Z11a3pydQ1HE7zZMoyrMV6It5kLAO/gkZKMsd1iLPKnD27qKx6zwM6KRcAyWdlCMDVqkGdDab2mbaeXRM5VHekVyc2omCXogaGsMpV+FOSDZVSqFNWmKUtc+XC722cz2hTLifiiKOhAM4vUyYVHSBcurasnpRvIbOLX6wU4lqZethMLrMLsCVsZwQDKzL0DIDArycXPdoyI2ipEdMDV0Em503h2rx9gl2V7JLFCoxxkHI+XEYfpefWpBlevQmPNDKrXiJV70OFS3dJkq6rawIKGKpDboxcMBuJym0YDH3fNmUeljFuoaeQFJtEOa6D1AkxsyCgxpqq2c6FWXYR5TDU5GpdtaSIYtIVDF1YYaamcas9I/niHbGBC2ZwEXzNAYVdVgGiyx0WxNcY6oGRHAGytokg40OqTF0cALMrYd3X2q2BpH2rdPB2rLsCspiiMjFEQUz5eC19Hz6iKNl4lGTuvXla5R8rmrJgV3LtFFbVUVmacRGrEkBOWswZNdrhXPK3coEzfS0tLNSLNaFaQKsVUpnuw+Rq/XbPsblapxkdMZmTJeCAcyJlZoQrR2u2fGghjGe084yAatWK5GlVc4OnoiuO9qAEsc6qECU4fMtuinVtirYPYwO1cLKlsyLXm4NWRFlTfrbuLsUEcdlMddtDKrSibzlL09DgkJgMtrjI2OUR1c8jsDdkDYxxOIDIcA6sWV2QTXpKFxJ28WRfClKrdQmObXcRRdI+briYL5ZM2nRSmV7sg2Onh+iyGVhvBrm9AoMiCAMokvpuqrn5RWYa481oFgZ8jDm1GtQAx1dn07EAWJNOia/RFBSJA6kMEBz9knqTMs0uStabbKL6iRCw+EVPUJVMnAVG9JepPP7l1nE7Ara7iiqGjmrvP9avfw8uyNhfZS9GbL0a0hbyAvX+aEQPocq7me0B0HSbI9L0cU1cWJzuQTOfJ9VRGcGrrsTfQHNjLMYpC10XU7LFkBVyt0JHrdFjBrkM0ecC76gGcB1cdD5MhpkeKrwQiJ1koudVurOqsAE8+bLPXYpnyFZGrruM4TilApEr9C2GYbALFXqIcicMLrO6+fLJqoC+ZkeoxNLJPQgjW1LK3qSCN53aJV5euh5VtVDmaOZtiWD6b0ebK7Za3RjOURnHV1fKuSX0PntXBswI9AsSoFoRkNhI03KfObG1QLvRZW6rEa9n7+PlJoZeijaKJ05CplpozwBjG1SZYwjEDfzB6c/bXonIDnIds4vR7YNyIjaaSnPmJUtmi9ZOYOkaYXUIG5JoLvoMzos5MG9Gmiu4p1JNS0ZX+ASqIdsGWyu7gaYDOWBHnGiqjr2ZAXoVK286P0OCOf0zSrPm9F0dBdtDahgA5mhntpOg33Ft3HZCnyzuOqA9mynO0JzV2qwi6FT8567z1ERJFp65lLDail3eWooXNOvTTSTZbOitlLULkgsptqEZh6OVcYmTqoCMCCVAe75EpSAhX0YATuyFSOxTYZ8sidkhPBLywU0ZqUuEusPWLQY8uJF+YFQ4L8JNIKpBdsizQzqv6LJ9CzcJlFHqhV8Plk16MMnUAJjqZ/JpiwOmdw2ZscSsoML7Q0MbGEtDP6KaJlz2j5cvJLzerp5vYFtV/z+giRiOAYE0sik9uXS0q1zMr1WA65zqRYrq2T2eGueI9TQqtbYMXyJojj+fMy6DPMc1CkVV+LHTRdBiisFHnuHVh3i5b1TkX4ypbbVcrRsl1HRA1pyz5uceeZ9VaQDaS+bag0rK1k92lHxlau5DpRNgXdImmn6KjJ2IitXclRiXOrrokq28sBddciOPndWXbfn9ASom6kdDP04WhQ0c6FQZG5dwy59+Yy3NtN6smf0M9T0vnRzZriW0OI20vO7T8QrbD2kFuOevkqs0XPeDpzcQ9lTmZVV1VmTIW9MtLNMQFtw3SUeyEuUcDJFGzbKTjo2gyowG2i0DCDdFYJ68MwRKXGqm1a8sWhZ5rUt15MGjQcJExXakX4Zg4GokHaTITBQ2FOxSaeUqV3cFs4NiNB6bCytGQPMq7OHuFxwG/u3PIyuenFcNmL5+tr+bdSpmLUh0Vtc01RxN+rT8rf03luzl19XylS3pMgbazzO0Mukn9ry7M6+snzPoOa2ZO1M18+xsBZlS4zlHOu/nSptogIBTM1FqhC9Z6E6zMTdejxds2+kNsqR6pXmbaLLmZm4qDjPnsxF1r45tW5UokasRTQztNlz1dJVTnV0gqUZbocsM1Sk6FCc9HJpWBV0ct5je+QCs3l9ZlUxu1Sog5VwKtu4QgXlewdJ501c5FaenQw7Ghqz6pF89ujLy9JaOgSpzJWy1U7IZC5092coQaGdZOsOzzv1DrtF7KZ5LM1SYDaB0U0fXy6dQo7CusxVFYcmIKbFQ1qKhms2dRmpOL1qScGzQ9mlNRwrRA650N5V1LrChmWiqYsdKc/UIlVzPB5hMh1JIJGNQ4mVMRlyKzbgYIs6pk1a85swq5mBk+ixqKTRz6FdcSDEdXlRPPQXoAhTpH1SiYlhLKuhOk62SOD+ld83s8fVtZ51CRiJbVwTbN358sQVKrKblLRCQkMT6ANVKKV0/PRPU5plzYuG5mR0I0HsjTjQ40Vwz3KcyHTLzqODSd1u19s87MOvIyop2H/Nu7emQr2GP1Cq9tbNOyqgOLbQr1SFwLQCYqfbbVQFZVhdwMpmpiKCxgN5XlZkiXI2n2U0rNKOZOE8sW0izBw03MGCtlU1xTMT3M+yZdGYKpvzKYzWJryrSuzeTVqQc71sKzG6LuLhmUrPp8GgNJuVAnhvojf0GS0wp5n2XluWyvG59PFLNxHlqTapmokmQpuZ6Ww6HD2J0cZgLjRtbSxNBl0MfbzSqVyVR+YSZU6rGLrDZ0NJ4vAKtg0m2ohaDacMnrxYRxykELS5Fc19Y4VB2RuoeuIZIAgkyUFrRDpcb1W0ZM/Kpai9WRGxFUUta1Fr6XD30JcjRU6YZINJVHLC4IVs2pDp6DTy9Hzu0ZaEBpBIKCydPOfYc9Ho8XaaRyHnFV7T2dHJZG4tujXyK3pfNozd7ElUmllEi3uS+edrz2yTrcfTisX0rPlqepwSid6j6ELpJm2ZytZOs4Aa0nHQoxmXUmVaQaakyIN7kGUdAhrBKMEHKE6FpQg9msrYyiLxw9uhtFGjuhhY3ehg+SHaRk7G1itqu4LPB08+chA0vyx6VVJhf0NZ6gGAOhlmsi02s4TRyCDwIUFWag+hdQ0vM7pJ0BVgvXbZamp5+oStW3byGOK2JZVd6udl66032cwbUnQ89r5SO1FRq16Voy6Oll7XNYAGSSqubRUm0rMPgeXr6PE6or8zNVFr55HVpXRGwy51KoVeLyO/mmomCSXBl6OBGSIMxy8lJdAFeWdV87TGrLKtjBWliQV5JsTOfpNL8dlYtoZsOzoqrObp5NZKkFTok6rxFKu7g7dE0XFQOthwzRM8BECDrFHGoKWqNuMZ+xwdg3DRMZymmGhyzXCxxrUnt4ilVPtctetPbtlug2Z5WT5mcQOLa7Alal2RgP6wWeS2XLqq2cWKVMBvirhIa1guNBR9SwShTinxXmRzze9iHACMd5HMhfLuaPm9jntpZfZyk66o+iTxkChtTWyX0ZhcdRqwwKdKVi51NI1+YrDZorZj/Q+QvV9tGNrKUlhEPPTJMsw2BoZ7DL6jJl6iBgHOsIDOukBFI1m1b46wiPcXWFjiKvS2qAPz+qrQ5VHqdfKi13ML3oxaXayj4MKv5kK4o3hncJyUfPu28Fpn+prCnlaai90WMqR9owvWT6Zc16TsLnrsLOey6z6d9Ihqi4pPcBTkRdh2ZAw44Z5S+zTbzYd5Ra4pW1G17Vo4zx7gqok7mbaOlohmbVFRMgjOfSimpVd1ISWAVTb4pN5muwtWa0FIShY9nTUunpMFVdJOs1RFBtyx7QqKrPKW9POb5Ol8ZzKorJDzUxXw2RIJ1uvmJJ02VksLA6rKdQdAFxzp2Xo5W1JBFpN3TkFuoI2PALgney9WTlztRCdBkpeiPTnziypcZXazKrIzJE7FWWFYRn38a821uypG0y5glOqgAbglB1cPAWJtbQxSPqvpc6NQEZNhdXDtDPdm5s3VyABTUXRJmVJINAYOLAuIdbzdiVCMLdgVWtXUa/FIFUbeFbLMo59zJJx9W2EEoSv/P+6Y+xX8tynYyY68yDtLKSwe20D5XA6cZkq2jnWtstc92C9z3BUjSHgjc/Bl3wEB1Mg9psQVybDIS2wLFgjNRbRcEtQpA4uIhqyNhtImVdGe5IWzwBCZTXAckw4EDbUx3gXhHHh1LzsAvVBA6tCs9kFGyg5nnRQhbELSx2KdHaMFXh0Getmcp0hJVdGBi4600kbtTLlW9A75CkKe8zvKVYR1e6pX6JG61e26YnaLVuNHTOMWiQYtFgZrNgazbtoiZ2i08D1plTaJsrDuThqTcgIuPZDmWZzrzsts5bLWGFnQx0Cja+15h/mo7mSlj1Kg6YlnpxEbmAwXFWUevF4EHFrsKprEC69NqVLUitL8wrBLg0oQe1J7mERM4RW9do7uIiLdtXugieidujow7o4j//xAAtEAACAgIBBAEFAQEBAAIDAQABAgADERIhBBATMSIUICMyQTNCBSQwNENEFf/aAAgBAQABBQKopnzOEQZPVUMlnVjBubPcDM9T3MQdsxjqudkQThZvkhNi4IWufHIwq4FRXNhUhV/7ZfhQdG5ZaUxBUqzzIksvYwktAMjEQTEpHOJUPyY+REsHx1lg4xGXEBYRLSsFu01j1jNahUOHtC6GxfIXwy7sh0FrnCoTyqgPqSeIrATHxCYawiD9R2PMI7EZ+yl+AM10o3juceV7VMDqsCZCVs8V3rZ7POt1m5PuAZnrsB3/AI20A2VUwVQYt+TGoys4mdkrXBvBNvTNGr2jZ3IBBTxxDqjIpZRDeElrs8AiAGFcFfZXlB8mT5IMHWVr+QpzrzYsC8vAsbkpWWLqghxEsKwWh46REAXqciVqZYh0qDGVaot7F7KR+NEwW4Fg2nilRyr8r4+XMRSPsI7e+9f71sPG/UHTBeKjY8bSnVQjKHu+QpJEow86ga3AZnqCBcT+5j8ImZ/WKrAeRZ431+XOa6yG31quZtKLBK+CLsvam8DfM1rqNpWAsvszBFmIJrsNZjgCFYq86SpPmyTT5WLyFjCEcaaj9EbmBcxu1DAywQ1qzNUKhh2OfGqP5D6dmICZRG+U8eXZpUNYW3JcQ8LjMbZTjVZ7mue2NhOiTdnI258jDRLWqsoV21q0y6VmH9fAFjv43/Y+oBmBAgPtjMgRhmH4xfjLAc1ZAasvBrAp2tfadQGWVNuqIwi+UP4lWxa9BpYzgTTxpY+8WazEHIAlc1iLFoYwVDXFYhK5RuS3IKwiszw/FqSDr8tSxu5msYawiBMRzK7cQpstle8qRknhESgs/wAg2lmb7IoYVciY5xuFwqWiA4n8PyX/AJ2zFaCOuwnuKxrbpnWx+oqVSwNkatBVhIKUBekagusr6jVXO7+gIihA7xcQryaxis8g5JUNLM2BfkGW5Cy+RQ1qsx2VUmBBpM14ArmEmuJ5a6o9psOOyzEAgXMVJ4eMqkZi3bHZfZ9zEPERyJ8GjV6q6TXUNAsc9sRLikDq0xmFRMVifjmVmMxlzHfMPlshDVJVXY6W5DthQFChTh2AyK1gXEJitLU7e50jrXe93Hzc+FNfBKrHzbYHWqsM9yisqMdqlxHaH9UbMUfHq9d6jLRq1TZSqs61/B7t7U+IUAtMahrp5DN2mzTdoLGhZnmJiLNYBFgWU1TiubTE4mTNZjgYWGazHJJnEAm5zqtkuQ58csMxMQ8zExmbsgNjmeRpu03aCwxbszXacqdWseweEV1mw2od7SSaxiWkynGj8RmOxPFbS1Mdj76SryH4iyy9TVtcZSnkt61NbE/bqMkSsRmxCMgTQiV423Ujp1+SqS2Qp8thLscDd4ibS24Vx3Zz9wgg4msAxNYq5lVQw7Zi9sGAQLNZ1HWKg+oDz6kBOk6rzNiFYwzMYHvsp2lyax1muIVmIRDD96OViOtilSkc2Ta+O5aJyfHu94lWFj8jSPzPUB2DLgxHOCvzqoRaCibUWR9rG1rWq/8AyAyf0HGu53zmWjYAGVV8lsBRMQBZxETY9Tdr9ogmO4iwcEKGCKc11gBmLQHI/aYiicCe5/6HUoiFy0qfqi7P1LQOAeh6hLa8kTgxhMYHqeojCW1axlhBhWND2xMfcDg02K666sdZ8TMTAzkEWBhLCTFDEHICtmfqxGymVDII8pDFS2NkrQh0epFcuepQgVrqXBgyAAqA2MZVdzWqTmaiFyZlydDnUiUqQmc/cIIJrAIBBEERI7EmDkgZn6z329DqXZ7wDhdlgX5YOP8AzbCl38PocQjM9T0QYvyj14lkPoiETEP/ANFbFXvQixKixKEHDCK81xFdQqgb2W5byNGHA2ZhkRl5UbVpc4iVqXdaSyeSyKVw1JWO1jMotMa7qUgu5d1Z9vmQtJTkIMC3doE+GTU3TnlwqDzkL3AmO4gggirAsrTMZsT3NcxRmfrPcxCdV6vqzYSz+TkkNaxy6L8hTkidF12IeZiEzGQeZiA4jfkR1jLGAhhhhh7YhH2N1JsbCidQcBFZjcwlDmMMF8VRasIHDGt11S8qTZfYCLM0hzEqCNYWvmjzpnadR/uhcj+0sol2mfGGN1QA6ddW6qzdNeepPybGtOFDIHdRqvUqfH9ggggXM0MEEVYBEEQYRoYs9DEHb/0rfnsXn4wh8ZhFXkQJPx+M6QM0/wDLszWe39YDD89q/wBrUCyyMMwrG7azA+49lT8DLtE+EGNX/Xp23SxdqUsLU2VcipCAMCoVhbgJmOzEdHsk3uWILAGDueVUlmKVO0JIJsbyBw0sDJEBEqbU21uZtlVBUjVi1qB77zd9wgWBTBkQcwKpgrMUStZZ72iARV7CY7daSb6KfO9fSUgDpqp9HRr9JTg9NVLejqMdDW//AJLHzwwwQrg4wcw/Kt1j5jKZqIQZiGcQn7D2q6jSup0ZyAjXKTLf1o+MsOrYKENvDaBFY6qxMcOIu2dTF8ixxzukFiTyICLKzGarLvVK6/JWa1RvfbXYVEZ406vCdN9n87iAxWitBiKFioIqRUxGWHMA4PHbHfqtPJ0C60fVCL1iwtlTYERuri3gn/0xP/KCnqe2OzchoJWI9YEfWM6RrISYYfuPr7Cy2dLhBGKrAeOyUh5XX4bN64bEMLjDGcdtEgrWeJY1IE8JytRJLGhmsWwFWKgohcFmVU0+paMxcwd/5BBAYIIIMxcxTEM2/GWmYuMnmYg7/wDonL9Mv/xq9ZaExQJblrAECvqZ/wCgPx/+ScP2MxP4dZvFfm7O1gmIYex7Y+z+fZXYyQdRs1lSGZ8Y0zGWV2ipVD3jXUeOvA6Wsw9NTPpqp46oPBMUzFMUos2E6e0iXnzXpriwqq65j2LQhJPcfeB2zAYMQYiiKhiqY36Rfa9h9nVrrX0o/wDj2dMryvoEWIMMyBy//nrslISf+gPxdEubOx7D2Z/eZbzHQxkIhWFRPjDjtmHv/Purc1u7LbFJrZ+Y35BQ4qjPsdFmiTSqYqn4Z5FEFwyLRPKIbOK+Q9TOviFZVNw1zZPcfaewgxOJ8Yvjg8cHjg8cXWIVlmuDrFxFxjiDH2dbX81/zWFotyBvIpfMaXf59AmB9gxk+/6I/wCrx8RtYcT4z4w6w4hh7fz7xxKnNttlesWgR0Km7Bm3BYR3BjOsLqZhpq8CWT5iAwfE1MjV2UHapygdtn7Y+3HbHbEAgEwIIoirExFIlnoxYnrEH2dUuUH6gx3CxrqWK21BlbIjyldavsA5M/vMckB3MNhjMYxMOYZiEdsTHbH2479DYK+ovud5VuBayKMiFphzNXmGmGmWilojOJ50mA0sqBVW1PUW/haxm+3MzM9xDB2HdfQgigxBDjTMBiE5+2//ACJw39WNQTFoIZuIvtW2K/r2PZfZbjPIxLdY4jLCIYYYe5h/+k9lusWNcPBksVpInwWG1cHeHefKaQViV1Q1XiP8SDsvU/EFifsz2yJkTInEyO4MHcazKwPN2ikxIOav76IjDBg79R+nj8tlyaMGInmM8hM9yqrySsair/PsTMz/AJMEQfK05Z4SYWM3m0yJxDD9mRMiZEyJkdj9mxnTgaM0TMItw9ZyUmk2gzK7CkbrGsR3Qi6oCdSd6/sEPYfYPQ9/3uBBBBAYuZQIwhMBzBysHdlDhjX00u+TMpE2mYMymzxBVqvnqHsezQmCV4jiOIYYZiEHt/ODD2P2Ht/PtUHFaID5QjWdU7BnJJImRBc8F10r625J9VVZMI8BZT1bA2fYPZ7D7B247iA91ixWiNLJiJFPJ7DsHGOrYvZnMwI1WZ4iJiH9OjsKEuuIe3qGezG+KM0LwwiHsTyfR9QzMb7D/wDR0r5TDOfxLPq6klnU2WE2vPK8BWVmdLow6qpHuuoNTPcfD7OsCwjE1GB7MH3rD3EAgAEBggiRCNWzGgizWWWBY1mEe2AbsJgQqJqIVhTMcaRLpXcQRcDMRjCZiV+7MNHEMMJmYcQrGEPqHue5+zWBZrMRGKFrWMHT5HRooTrddyRiKi7KodqunSXUX1wswaxiWgOZ6nJJ4A9mD7Mif2CYmOwMzAJmCAwGVmMM9vRa5ElnUFo79mMp9/df7n93MS91i3hhMZj/ABVjN43MYQwwwkwEmY7H2YOPsP2AEgcT2D26Nh5dnlXR2OHprrRguvEW0KVuTNNtEtvDyxwen6xAOysVPOE+MPIHswfYPfcTnuIIMTOeyCKYjxhidVZ4xkmYMC7N+pOxlPv7r/3xMQjDCP76e1Sv6wvmMMxhiZhaHmMvYzBhz3MxP79gn9/UHmcqP7OjVEqZjFtQS+6ok2JN0igStMxKaCr0DJ3pPV2BxB7/AK3vHGRqYPsHYdhB2AnAmcwRZjE2zBwAYHVBeNnVJ/3UNatfjySg+cPoK4bEHqWDLMPljjqBi4AZuHzDeNlt8qkwmbR1h7bQ8xlnMPYwj7xONR6Qcc4HsyizFYSy2UU1M11SYKcYECxFyVr1oPkyzLa7Z27DlV+MfmD2fY7jv7mOw7A8QQCIYZXzGPK8TrHleQvTgTjNvxrcfjqTJI+cb9SULn6ckdscWr8j+nWD56I1ODjqFnRvhmhmezQ92MAjQwj/AOgdlbWGE6qPZnTZNobLKLEs6pIwhWcYrYat/inC9QITzDEmu0xoCQYff2AQQCeiOwg9Y7DmeoOZtiLMy472ov4OnXgcdO1oLMMU9OVAb9/t9zEu/dv06u0tZtaaMbW28pXxZmND2I+xpnv/ADExCIex7CDABXZcaxoJ/a21esYl3F/Unh+JmKYgljfEZ0vP4oI0rhbU8vMYPYdhCYJmD2T3HrsvHcQQ8IPf/wDNTw234dM17g11vl8/PPfPbMLZbPwu4q6VwbPJrKz+e0fMCDlcwwzMPPYwwdv4x5xjuex7CDk/KuA5NoxP5F9jiXn8j81mGD1VyW/X/jqf8exgJWKocbHGNe47fwQd/wC9v5B8RmLB2E6g/FYvNCn8o/Sm0rLf862xM/kzMwQ5hab4AOBt/wDHs5qsp3pXJPTfK8tmwL8+mPDTMYQ9swiH0O39xPc9Rs9z2E1JnLRhpDk9vXZZbP8AluYYvMqAwf1/46r/AC+5Pt/5Xsom2Ps/mcdhAJmCLLeb0GWp5rP7/wBIwhOenBj8OqsYqQDMOubKgA1kHxT/APmYj6VLN61/bpv9CPzgcr8eoMMzG+w+uxabbRBLUmIRxG7f1uO+YJjsn6v6/jdhKofR/Xq/8ex+xPX2fyKIMdh3PodhMwQdlO19CSj1aMWt75n/AOmNsxNjYU4NZZ4dKZbYzslORkvc3+BzY3T/ABUSj9FG913xSwY6iGGZhHf+Z7ERQM5E5EODCOIy4hn9fvjt7gWJ+pPxH62e8jtR6fktOs/yzAeWg7r67Dt/P6TB2EA7fyDmZ7DseFqSVVAVoMDqeS81+YHwRZavzevDVpyGONGeJ0wWdTZk1Vai7ipSQazlVAC08JSAvT2EmOu1inKtDD2Pb+Y7tx2VjPcPoYluMMOz9zAOIZV/l/Elno4z/KeAfZ99b+k1h+xf1HYdv4GwT7XsnYGZ74gg9CKU3OfL5MHqAUsY/H+fsQBptPkVZWwoxK9VgfAvuJlVez2H4X/uBiur/L/ivArZxplmlJMpMaN3/hn8mI3HYmKYrfIngxo3qP6me38xiGUf5YglnoiCJwYffXGE5mfj9g/Udh2b9fsQ9zMzMzwIJUm56lSpVzKmmVasZEfmIvFZh/YMVhPkgSIsZZ4ZYZ7Y/J+o+NWMdN/yBsSp6hm8dS/80/u3Y/YPUEeZ7CJ+3G1yxuB2f19mZmdN/kZ6lndexnWDM9Q+yMfZ/wAiYgWERvX2KZ/FjesTEEEETiIy3La9eRa8a5glVgKuMOiYiY3trw+MmuvMHA7fsGTVCNEqr2bqeS41qC5jDMb412aFW5Fqiot2MMxDB+uOzdxF96TaWDu36wdhD26X/M9n7f1ex99Zy0xG+z/kdgez+v7B2HrMziZgwe2MwQQcSyw4XCykeSMbASiEckVvsx/bLRBl8mHkKkKT1P2lo+ROqvzLh+OpSEQQohFldYUqRK33q/h7nt/MwmGHtjmsfLyTEImIUhrOvjM0MCzGDgz3Ol/Q9n/Uz+qO/VcvNuTz9mPivsmDsw4x9n/IHEPb+LAJiWHCW27vWqvFOrJctk1xOJ4tbLYsrC68TZgyuY1uJtsFEYLG9p+1gYwczQ4PjqV2yfHpC4FqkGETEMPbPHY/rrMQJDwfi0UTXtzCTgOZt2GMEwYx0v6mf2z1B2Hr+dX/AKTEPvsIDxiYirNRm0YgxNJjt/z2MA7LFglq/jxrFMcAmk6RLiWewEFbMMhZdDEZlPxMIE3AmwaYGGOIDw2TEHx+RgwssfAtcmAqBY5c2Tph8CIe2IfQ9dm/UcdlXaGozTEDYgbllzGE9jGO2cQL2YcdL+s/tnrEX3B26pvzczMPvsOyQcdh7bBB6dhDPYxP+exi9gIsWewVNhSnUhQpCZmgrnkLOLSiLifETaNbifU5LXNhL2x9Vg+fneEhpqmBcY20X5A0tgglcZmuZXgVvGmMz+tB67H9eyHkuRDZMgzAiGOMHGRmGExTiDGDOl7GPMiCCfydSfz5mOO49mL7JzBB6Bjfq4meJ/zBDBBAO1fyss4KsmR6G+TnBpn4641u9m0zA02Bh6aowUYj1rB04eIiVBmmZvHbZk6og1tHZRC2ww2LKg6pLRqSOxEMX12/mZnge25ReVUckQTOCw4Mx3z26U5Jhhhzle5nUf7YnsY7oOde39gh95yg4JTMxjuvtoIJXSSj3KCOoaDqGYj5N9PtPpmnicQ7TMOpCokK2bOGU1ncl60m1MF1Yn1OYbcSpTYPBPpiYnR1ghVWM4ENs8pMy0ASbhDZeHiMpllbLCODFHY9j7g/Y8VL6BjQQys8WDVs4nuAQ8duj/0MPo+uJX7j8Qy4flMXiE9hEOCxn8g7KPkoMbMUmNGxODFBjCYmdY/UOwQZK9LlT08+CgJmfNZ5nE+pnnUwtWZYKlUMDHVQ+irAmYdIa8Eoup6ZLmC4nqbw2zYmLUzzxIs+E0dpagWeFjPpWw41KXthpjMUQ+y3PsDslcfBmcz+kdsT1LhntmKeTycTpv8ARvXY+19LDD7s/f7P4v7GLD2EyMVnkjIPMxPU0i+89rj+QqpoRsSjqdp9VoXs8q+K2qbrOIYdZuBCCxUuAo3azDsg1GQxYAVlsTbneFoW51mxE5MXUTzBI3WNZKVCx7qhLuo1Wx9mwBVV7xjsZifwGKuTe2p9wcdv4FzHGAOScAkcmDv0/wDqexh95GEhh9sOcTHcRBy0Xt/J/wBCbQxVOW17D36lQ2JGZnkQGCwWTFtcW1rI9bEhSrRmGxZmijEY5IyiqPm/Cejb8ajzPU3mpddcRsrN8TyHAsaeLM3RA1rPF/EHbeepnhFJd+39M/iQ8SzmA85E/oXjcKbPkqaoLSST6gmIFlK/kE/sMxF7NNpn7AOEjRYMdiIB8gIteY5Gc5jDsns+67dGr5n+giHMKSu0qNVMrFk8VjQ9O08SiETx7HQJHldZhEUc9R+a0UhS1bWW66pS89jXaeM4KNNMDRZ4yYdagSWYmcsVTEb4Rjt2KzHYDEZsxTmFNDWpJ+KxjtM8u0zmNnOYwwR2BlTfkX03szEA4glkxOJjviLP6PQ9xckJVMBQ7nAOJmHmaxP2b9kA2r/0Wn8mgdx0+ZXSI3TEFF0gYQOIPlNHM0ALWYldDa/FBn4kZOdIg1D3YSpy1euVQYYLG4grzNrFnnJjNxYzQU2uU6dVBpaw1IN7FzYebFZj2YmLOI68FTAkRxnUQodn47H0PZ7fuNSDjtVjcem9t6g7CW+u23cRDzjY6jVVnqU8mz9rTgMckLOO2REwTrycrd1K62BldA677DZuITb5FYrN1aHaDKj3CGaYWqeZWhwRb1AFysLBXgFwBPEXltTeOizRWsQxLibnUmLGmSZifzyO72aoius3EdtEVSAitkw8xvUB4gKkLWIx1YuNSQ08YnihRlJ4mRNhPKZtAYpwy+mjDsJ/z/1d+n2iV+ycHPCtMZnTrqbNdbvlXM4A9/3WIPkDyy7rUC9fidW8WwWhAXwIz5NbsSxArbYxXsI2tx4towYGsRPFrdoxKmIDt4WaVVuGsMbBngwLKdp+ZV/NM2tKy6y0jUuZX4yzIkNdM0IlKkWN5Wi8L/T7PY8E8iIxErYWQpma6zfk2YCMGl6cnviZgOYs/j+ovrHxx8r/APOcQ+pQu1n0X5baqxZ9IhLoQ5UqRKDy+PHviYraGozxMDqcqIKjl0YTfA6axZaMWawASmsEWdMFmOQ0QZiVLLFEVyhbRi0JOBzFSCvnJEY5jHsl2oSzELbRQI2I5hPFFe6L0wxaghrzP1FWpqLiH2EyXqYFsYnBhMPqJwaWO1nLFJoWdemClEUNZ0n5uoTS3uIk/jjjXMEEP7dR/mex9Ihc01WVWrlUrEQcac9YQeo/lZ1YNCFaYxNiArsSvymuIl71vfZtWRkngsxZliTlIbSY37LF4gfn3HEMJyfcURIMYbEcRhMReQoMEzieo0/tTFV8vDwxp07YezOdiq+ULSWUxx8cctwwwRFGSK5ZZiBsit/mK8Q+njEmu2my6xkIn85nMr9CEcCDsffV/wCWe30zGN0rKBcaGrvQw2opRgVyFHU21jsJ07ZlgKsthgZTBplddgGlqYbcRdTLq8EexEWa5D/El0wmGm2IG5V47jU5MWxxAxmRjaM5gsheZjm1IGewK2pNmAzzaeyzICGBicwx4/un92Xj4wvx06btdmCH9vUzEwi2Pw0WUWICCpDkBS6uzXKJ5jaa+nZp4WxzMyj9BG/SCH3/AHrP8ZVqaQAIK8y6jyXLSC1JNbdP1fjjdTVatNe3UWUoWPSayupkl8xmYwF91q5Zx4mWzzVuPlWMTK4sXDiUsZ5eCTP2inEZ+B7zGaAyuWQt8g0J7E4itEbMJwHabEzPOZtHXafqFPyYnBMPJ6fXNmDLJTUbDdbiV/owYNrk/wAUYlbZJr2g6YMBSKx1NebRZVRLus2JssQ117PTQFuYcso2c/iGJ0/+YPyP6LXtElmoHOOt/wAuksRkKDWscIY2ZV0jEnp8TweNa8TjNc4adSNa32yOIDF5IOJf8qgSDjYbce5rtMSsRV2mk0jrrBAJgTTLLXiYmI9GYq4mBOIVyRSYeIATDXNBNVwyzEqQmeKBPm8YTWBNZtiH5Q/FWHAxV0xOT/cxv1QHPSjdcAGwxcKLBufErxKTLqHlZOeJaMwKMXutS0H8THDKV8RbmrLG0DZkBmWrnh2dWOi9SolNhur6JXV7bCLkw08eVdVrWu7nyLtWAJayherLErGxFPOZWcroCmxzrlV9qAZ4fJHrZIHxFaFljatCmGrXaBUEGpO0I7bz4Z/E0XwiMa5vmEExeIWzDpNQxdMRFzFYCeUYZ8TbMSktPGFj4hEPxFeXe9MS989j7MXkU58lREbEaxN7rpUu1fj0V/XkO/Wb4UtTQerWF/h8kgRrHxgfEgbGVYBfkvwtjfOn1bWDF6dgnSWeGzbaMPkkE6hGeebwWC5Sy9VU6FFM9w05lqlCn7Jrnx1la7NWuqiZEZOPLrF6pxLOtdwrnIdcE1wmAZgQGeEzYLFsWC2LlpkCNq0KkQJx5KlnlBi9RBcsypjIDPGdtOSgWJqTsoZ2zFsIP1r4bqHMU7TgFgWNSazY2u4qWWLq7fsvzlXTfBQIAm+9VdbXpkXmyzplZezzXnfDdZfvD05emqtRXdrFfVq8tWPjNpVzLGzHwikDao4j2KBf1Ad32FiW3LZsxXpOoXzdTe1Spe/UuvSbz6XDNndG3Sr9Pc6imzKeweUOhC13LeLKQoyguZI9ism0BlfMtrx2WFovEV8RmDDEU8elZoOYV1isQjtA0LcqTmsAQvmCP6tbgxSSQkbiZm8F5ADlyyuprrexbStQb4n+t7qosaAfDEtcJCPkemLM/SYQ2P0x6bqWtHVdUqObjiyy02JsX6W7VlYGWHjAypVkpsaHbK41wyuj/G/KFOrCw3F49SQ1FjZRln+Fmfh57FH/AJ5HkJwP2GmUI8NS/FfPXOoK2xBz9PwKCo3auebNb3BgOYVE0hXE2xN8zWYynMzNoHIA5FK8kZlqnWrbKHmxockqjEtUVi1kKrcLyr5ELwZYlTMhZvM5grJGsGMej5gI1pUZZ3aiNSFVl+VBWpj1CgNm1DbZhE/GfjC5M/8ASIgteBiJUOUp/L4iIlab+Q1s3UgxfXkGuHssaIA4sTxg2ifUNlnQqOmpaosREJddAFuoy3/6ujuRLdRv/axz/LmwXu8jn8V3lFsNZW2hHWYrEs0c/Tvg9ORNFWNZRFvqWeSsz8c+MDIIXWeRYbVnmE8wiW5hsEL8WW4idQM7Yhtgun1GJ54bcxbQCtow+cbmCzE8gg1M/DNqwfOkNtRm9c0VovTMZ4cRNFjIpSytyUoa23da5YASnVWBqn+Q5hXE/qorv1vUqbTytVEUDL2axWwzUUeGvQSzqDFsErrRh+spOTbUtja11Cx0Zj7qtasp1K4oIcW9Zo9zPeXRkrzhUvtQdOzWRerr2ZwZg+XxWxkYRExG6o1rRddrchg90KuH6iwMx8iNkQZMOZiYmJrFHOuSVyUr+WwEavnaW/KayrbCxUOWE1msSrJcgKHIp0Ro9JyVInM5mDP5kxcseEWixjLgszzV8D1PUWap1B1u0gDGKrglcSkhA3V1eS9tFs6i1o3K1oWrqZqDT1e9l7BI3UKQ9xsPudM9db+KuwU1JWSJQmI0ZEaIiq99YNTDEZzgXWKtTIYF5vIFRzDyS2Csq6ca47cmW6qnVB9hZcVuJVIhhrBmdQ5yF4mCWIBmsCieKBBNFzqFClNvHXkeOWV1tPCk8QELZPjnKL+0IxFAMs+JVQTqDMJsxWZ4OJgQznJ9Uj8WhJQaSxvJ2RdlY3CqoMFrrUpDMfC6nasczcl4v6181kZhYZNrsFZjAATVWqJonkWtUNYONZ045vURlEVWZ+oouM8Tyysp2USuxhCxdA2BVUs0EKIgF12y9RyOrrn1gz1XUGwrYytVfiv6nc85DGZeeVgWaFplwNng2xRWSbSoPuJW21qjWqg2sKdJa7LYL4DDfiDGN1LX24NTLgDdjVrHwWIxGY6DyA8mVDaXVlYWMJaZYTaFhFJEDHZjiBoOpVEvu3rVyDTa+R1Rn1VcPUZlthMFaFSoj1oCxBiuURnYjEOMVozgVOJV014r8Xy1GKuK7P3pY5d2l3UhYbbMl3iXEE21wzM9WD9K1+dTsItzMTkmvImK2DKUYDMZWwiFILm8OAw5yOITmWLP56jNFjcSm0ibBia4F5GPB04UK7OXf5TRgTuSqqY5xLH2LDK0bFtdZ7W9cN7E1OMjNbBR1LT/AJU4Jbafz2K/14jcytWYlUpj9QfC+zlS2Ii7uRWsZecFYbyIzlg4wT+g5cHMUDNVuse8tA9krutWVdQHFVjRs7Uy9yqeNzK+mseP0WoAVZ1LnKVljoswkUJEFU+mpsh6VIUaWIVGeGsM8rRHwwsOV6lwPqczyHBsWZBlgOADG2I+ZnzgSyV0spNY2Y4BZjKPlX0yNVNg4ubUHbOWle4ZuRfUnnanR6xgdRnFdmsfcsCYZVzLKswjWNtls4O0+UO0GYn67LFsh6hoerGX6jZfPC2W3eeR9fYSvaaMsXpVg6ehI/iEOmMKZ4ljJqaLDhgrT6LZbOmtqfSyUPkMTtTzP6Z0/wC/XdQ73U2YN6fMYEJDRcSpcyqkamrRb72uK2FQLayp4hwYwGAMwVMYvRnxtUyge9xC82mZsZtFyxyqhGRplVjW/HyTyGUWubKH0tvU7b5n8oBsdjkuvj6m5mS0ags5wTNzNptFf4b7q+VOcDJJLTebzabQPibCa811Ey2n4OhmpgAwusQKzNdWI1m603eOCnKNUmpCGHUHcJCFcUJhrHLH/wA65trm3t9AA7E80cxcxpXcFew7WTyh5asWUITYFZrbVwvUWM3TY71nEIGVQEBQAlWIoVlelVdkWMozoJqJqs0E1Er0Vwoa5qgA0IgUTAiYEFivG9vWA+gE6QYs/wD3WL/83qv9+oYIKv8A8bifGfGKOQmQKlw9fE4momqmarNBNRNBEr5VE36dEy6qkuqHiKg1vWIicux2yZzOZ0zN4a02RkZbbR+R/wBqFxHsws6RwnUBwbfUDfKVsQoPyYYl/wDl38mVVYh0CWEKlgwSltTIUPEwIi5mgeLxUvNb17KFIF6/lIyX/ZXw+2bO7Toti9twwV2JE4E5MUlZ8jK2LdN1P+pJnSn8w/2t2+t6kfn63/QZ+imMwJiUgZzk4xFs2a5cM0TI7Fe1hyXbEq+TIozSvFi/O5H0IK1PjH8cTiCLWXINddTWx7CQxjCWPkfyD3VP+TgjWUqGAU7seOp/x7GVounxEpXhHXyeIsu+HvrqtW6s02SnIS7O64FIb8ar8lA0uYeXI2cHeqh820OpzNhDzEU56f4S5eQ2Dg4fiKeOc4xOjOWsUvR8kHTnPUncdRbt9d1K/n67/Vjjol/IyppGbinGWGsZyZ6BOSKzlhkhsQ2AwcxKXsj9MZWNbQ3zpliLLfjGYGqxSEVvhb8ZtKVa16qUrm+Z4XCWWIpZQVJDG1AQO39q9A8oMko0rxhjl3yZ1fFXasfNyTYGCCxg7o6eMX2VpSptS5vFP/RryhlP+LldRaqr5lwvV04HUqa7LhZZkROJU8LDPUKFsOYoGUYZLZm4sV6mWJxHXETmHlpSVW3Hy1lP/wCZYV+ptB+tuZvqerTa+9fwVLgjmMoiKQzDCOOSCV2xMjRbPk2zTWVqpKarLHEJBddMpequ3U14s6yrRrUKFw0P+fU/rP8AzqvxVHzGxGSPZY9YKoPNh8i5UYlrFwZ/av8AMSkfEsqmurhlAYlgOrYGkdliDU2OwVj8d819NsBVajiw+cdVZnpZUG0ZtjhYmcozFyX8bBjUtV1i11Pr6inMursd2DKc909o+wKCFSIRNcTmZIjH892Vep/zXZ+oZw/Vt/8AmdXjz9XiVDCEzxkysHPU2HCExnwGAPfYxdjEquWxuJ7jVsB47gozjL+NncwHJAWcYtOSDOnc/TdKx2suAlgUPa+sDVhVvKi4YNnIn9rYChS7StRDVK7emjIjmyohep/Ydq/RMXIFbJFQA2li6Fts/n64kEexfrNzks0VzmrbJtuWtLmm+TW6zqF3SsgTZdbVWxfjPjPjMiI4U+RGhsCzNTR6psohupjdTQa7eooZkNWxWq51prQu9IussqNl11LP5atU1JfEaxATho+iwsrTKz4zCzCzplVRuCWMqrC2lhjfVnt+RssZLCdtjnLTZjHsV+3/AJ/JcZWwIUB88srRpdUio3CBtqreO9OxQViVqqRvDmvoLNbKrKyLXWH8ymAQHERcjxjdGr3r6jLXMCKk0dx4J1jh7YoGCMErkBPjVWAeqoTVKGWeiinHUMUFasYVIgzgqRMfYrYgYGEAi5ngHB7DEXWJVW0bREfTJxDPcCgL0+zNoJsI89TmZhmMxAdQCYytKrc3MDH9ikvB06+GyoRkmuAq8v6nTtqaRhHrJdaFVbb1IXBUr+R+JafnANjt413clKr7Z/8A598pqtVbXtzjaPZoO2cNbYc2bEVWLXFxEsLwUpTKn+DHLRf1f9s/jrxoKwz9XaRYtqCXdQhevqKhHvpaZxPIoKkEvgx+OwioXnnwxuomSVvS3C5MMxAhiVsTTRcY/T3ZelxChmsVRGUrOnqtWWPgC5AaGa5/6zYJ9iVDSORPIkLZgsrQ2dTVPMm5trlV5V7AZZjLn4r7f1K21ZiWauzzVNa9cJSwEtleIpMzzmK2CrhpjVazYxHkMp6pZa1RhGR1efL3BAC2TIHZLGrFdgSda66dh6b9izZUNNbGrKtPUzPJ8VvaL1TEMyuygMxOzBzBknblksrt/JczDwyu2tlNNvUSzpqkniXJ6VlidNtF6E4r6FY3QYLdCwh6YiGnE8a5fpkEU2VS62jx1+S0BnrahfnoM4GQdEOTMoU2SG9VjWZhs2mczOZiAsEOZs2Qfk3rt0rotaPLW8gDaxrIbMhj8R36IHZhiV2dOkbqKNumoRhdXo7fCXfOvwzwieJZquFCCK1UVqIgoMatMdR09rz6a6fT2zwWQ9PZBRdFrcN0gIPU1Ka36Rg5otmozquWAi1O0HT2yqizZqbJ4HE6iqzxN5BK6LES5hFtmYbQCl5i7ZS3Aa61a67GaGzVjZaz22YNlm0+GFZA/k2ezUyj5DqunY1DZlFbFfE8NdhFlVmWpsnhcDWMiiajIoaJ0rFujqrAuLFLkZh4rItNkNFmPp7YemuEqoeBFEIqwzVRmqMbSYBUVrNBPFwpAStfI/TU5a3pkD0N08uCmXUi1BVaG2hUREJmmDgmahTWsVcWOuruoUsWVLLWeBjMn7M9wBjp1zb1NY2b4tkxC2wdpu8v2aulVsewX1zIM2US6/YsF0VcCx8xbMFeosyjtC7A3WNqLU0xgvmM+6g+JVYWFD8jVbap/HblgPI02bNhOcmZMoqBfqVqywXOxmYDMzMzMzMrsKwbE4GOlXZsfKxJpGSMmCQ0VRG90dO1zVKyRa8Qhc19LLUZYTHtzQuVH85A25UkqSYlxSLaxnke1aiMXFN3XkzmczmYPcAmczpTYDd5FLJtMTBg2nM1aWjhGfxZxBZqWbZtvx+ThWCHcRLCoHim6E2YabPZNisZjA2sZ4f22+Vru4CkLgzXIxie5jECmVvZL2uwzMWKH7ee9furXW1/lZaxC2nN1pi5MJwisQxfYc5OdUs+GzGVUl43TNmupRNXw6PDSGnU1CkN7DGakwbTRnNdFhidK+SrrCwCv6bM1bOhnjM0aatNTChmBquBKV2a0vrk5fEIMUTHbXMtR1g7FpvF4gM+DN4oyYUo+DWQcATOs2JgYQEtMwGIvJEx3xKly9jYnTO2vVbbMQYo5er5aGYM1aFGmpmDBkRP0/0AqfH0lsehxDWQNTqq4jZxUCGRA0QREtJdHCmvnabzeeQzyGeUzztPO087zzvPqHn1Nk+oeC9p9S0+pafVPB1TT6tp9Y8+usyessn1bz6pp9W0HWNPq59Ws+rSDrEn1iz66fXmP1jXLYSB+pLh5rMTfB2mZmLmGZM3M2isRBMiFoIq2Wj65p9e0+uMPWz6wY+sE+qE+rn1Zn1bz6x59XZPq7IOrsh6u2fVvk9U0+pafUtD1JnnM8zTzNPO08xnmM8xnmM8xnnM8pm83m/cdtZgQATAmJiYmJiaTUTUTUTUTQTQTUTXnQQIDAgmiwVieMTxCeKeOeOeKBSC+7m1VmoIDGatNDBXBUJX09cqo6bR6KDHoqE8Sw1CeIzWxR7OsrbnFlb6CeITxzxTxzxCeMQVrjRc6LnQQqM+MTUTVcATExMTE1mJiaiaiYmJiY4wJiYmJiZmZmbTImZmbTM2EyJkTYTYTZYGEDATZZsJsJsJkTcTYQMomy4DgTdc7rN0mUxuk3SZSWJmPna7VhtiDZ1OZzAGgptidH1JjdJeC1T5NTiYMVGMbZYrMTaR4w+U+MykDpC653E2E3E3E3E3WbjG3YcTYTYQmZGMiZmRNhMiZmZn7MzMzC0zMz//xAAoEQACAgICAgICAwEBAQEAAAAAAQIRECESMQNBIFEiMhMwYXFCFIH/2gAIAQMBAT8BUjtHleEqEsW2Ri32Sb9Y/VHe0RYv9EvRpHJsoSKwxoaK+jo0yh/RK7L4qyr2PRFvpkk1pF7rDQ43jxu0NnJlDW7PI09CVCjRZWxypG6tHE/VG7tFv0P7xf18NI5ol5HXR/I66OaO8UUcvRQkK6Otse+yvZJuixRoUhxHGzxtVRFNWUJIf4oS9kVWzlslVWX+Nn7dCVqyh0uznE5o5IcmyhHQ230UsSFhpCk4/sdjwpNHOJzifyRO+jiOOqQ9Df4kUiMiSvZ1s7KRRLoiSa9kkbK9HFnFkp8dLCKwihviU7t4cjYrbpD06ZsUvWOtoW9ooYysJ0RlyOLKfZVnSorQmSWYm/eKS9iv7I7L3SIOxtR+CwkdC3tnRY2MhOUHolNydsQmJ4tp4aw8rQmpEnToUldEv9Kf2Un7GbfQ3XQ/yRYmPi9FV+JL9RdlJE3vKRQkUT26w9jZEXjcj+I/hH43EfYiOh7PG9bGNDXw8b2JXtD0VcdlJqmXH0WbE6RRRRJIrEpr18UJ4mmR5WN4ZD2JaK9lE1+JPTEWLYk+WGP5RnF9nRQoopYoo4m7PZKSW2Sny+KwlicmiD0TY8eB7aK0UNDVqjzO5ixFje1h5awsxnQna0f6VZRRxKFHQ2qPJNS6+NYSzIiyeYaksLj7HXrD2xYQ+1ljXzhNLssadFHHFMqjy3y+N4RYnlalQ8MTqVkJtv8AwpMpIlNxbvo7YsdEXcstljxfx8V2UUxpCv7FtnKuyTcnZRX9U9OxEj9uheCzSSRZyNNUfwfQ049kUN0ePrLH8kimQlxZf0ex39iEpWeW3ETrD7+K+LFrQo8uxJLoslmPeXGuhW38nhZisWeO+JTGUQPLKlWHsb/rceQ3SGzlqxu8xYmJ6WFr5sWbwujxu4j7HiK0efsZ63/bJ6FV7HG40VooaKZAqtIX1/a+seEa6HhHm/bCYpWLDF/TWPQ5JCl95R/6/pjnlQ3jw+yQ8I837Zj3lli+U5cEf+sqmkSQuMNvs9W8JEnWyvk8LMu8+HsY8+b9h4hlvf8ARKNkf9xWx2ickQ4LbF+Wxi6Gi+SH8Xi8y7z4uxjz5P2HiOX38+NjpI1Rtop3Z5JNaQ2XZ45emLbsvQxUP4v4yz4v2w8z/ZjxHL7wvlRxa6IyZFqia2NKXo4qIk+zpEpFN94fxksLLz4/2wxYm/yY8Ry+8L4rosTvs48jgyqLifiafRxZwro5NM5Dd/F/Bjwjx/sPCxLvMes+8L4Npdlr0c5emXP6Of2iPkvo/k0WJxHP6OUjjJn4o5pCkmJr4PHvMsejx/ssrDWVn38aGrFCJxvsooqytn+kULxlJHZRwQ4e2RjxH18V3l5gvyWGLGx4XWffwStlHBo0NH5ov/SUqWzlrWKfUTolpnI/IVj0cbK0dPEsXsWH1hEe8PLHhdYYsLEe8chMmcDjXZwXs8b3Q4WfquxJtbFxo4tnCkR2WWWPvDx7Fi9YQvh6wyEU1sk0kOhrCwuhdC7ssqV2sTUn0RXpkY0MlOiDWH44jj6RFD/wjyvZYkS/warPTK2RSa2Rp+icEoiFlkv1Z44cx+Hxolygc7FZwPYkI48SsURi/ZRR/GuyXQkcDghqhKxQSxQ0Ue6x2MeirZ/GOznRC5bI+GB5PHwPQnQ/2J3VELX7IlOxRXkolGP0Jx6JfZ2reYiQ9CnF6HyRGbfY5JHNHJs5ND8gp/4KTfY5OzkJocpXpCT7H5I9C2NEvsZISpWiL9jcXojGI48NkZKJLf6iv2JHciMib2XTuCF5CUuQ9r8TjJdoelZJ2I0kJ6OR+PdDLrFsZ2LRV9lI6FITLLFxXo5Dlo00PoTosqT6F+K/IU62PypDfJ/kiJNlU9idEppCU59MWlaPMuS/Ejs8caVMk/SH+ImJCkuj/maY0UUMiPLR080OsaJTVkuhsWyMvs8iuNIlr2eBUvyO1sanBimnouxpPTJ+NvonF+J2mf8A0Mc5SHoj5GiM/wDMRq9n/oZQ8UcSsqi0WaNEkisawusp76Jd4l5GT8jfQhTcT/6GRjLyPbIeNpURpHF87JeZIbhJk0l1mLRePRHQ2WXhHZoboSKGjiaNFFDWUy2Jjy39jazBJvZcE9EfKnohFqTGrH4IpWR4xdE1c9nFCSHGP0JMeFf0XXodFFDZo0NIXeHit41hUa+yl9iRo/8AwbfrFFNnCI0jivZCLU9D4yYvCqEsSesJ32SZFlWUJaEixO0NLFDFhFYSso9lZWKOilZLSExqxrQkPQ2RaY5ekIWEyf64ehstoixi6L2S8UiEaRw9lYcVXxXxqitY0jYlZx9nkg2heKZofQiTxdi3hdDexSPK/wAcPoZsW0MsvZHkU2J+iZxZQ4CTWUWe9Y4mxL/TicWKLIWtDZTQ+RY3aEO0f8NixB6HLZE/7h0PsTEqGPorYluhNLRzH5Bu82hrQ2Jid4chPCrK0zmcxtMa2cSqQiVPR/iFvWNH/B2RceX+nkX40UymOMhRkJMaY0KJWyinhMsmziejRQ5SQpTxSK0cdEOjQ2b+h2UyimbopklI4SEpYojpD48qElfZ5Irsdj0bSG2hSZKTZyORyORFkutY5Ei9F5WLLxesWWR/0bLaORyORGTZKTLdWbaFsUnRBKj32OaZ/KiTixqL9mvs/H7E19j4s4x+zjH7OK+xKIqNDpnFHEkVfR12cjkixyQhkSikJRLX2NoqJxj9nFfZxj9iUV7LiUvspfZr7IuKP5V6F5Eiy0aNGjRo0aKiaPxPxPxKiUikS0TVMaQmvrD/AOD/AOFexJVZHopH4lRPxPxNFI1nRrOjRo//xAArEQACAgEEAQQCAwADAQEAAAAAAQIRIQMQEjFBEyAiUTJhBEJxFFKBYpH/2gAIAQIBAT8BcEZTs0ls2N7ykkRS87P5M6wyQ/0NrsuUmcIrLLxgcsDlglLBGRGWCMsHJVkVPKLa7FLyL7I1RXLBdCHXaIvzumJ7aipkYvtnGKwNilUaIRp2NnKyi8CWTF5OQ/k8mKpmPIneBujj5Y3ZZdHIyKKbyxL9iujlR+RZdHB9oUr8jki1Z3hCx0WRSva7GhSEzUTvkSlyoVDlJCqbraTvBxwK7orJ12N0zl9iz0enI4McZCglksY2Oi29orI0UWzH9SMvsj9iY4J5FCR6cj02P9nL/wDCMry+hZKyOxxIvwNWqLUXSFNnTyQdyGJfQmOlkt9lo5JIhDnlnQyxjHKi7L2ohBN0LTjFEtJSQ40Nbd9il4FIiIvZqyUeH+CaLSwW0d5LKExumUTtCSbtbZY66olgrFs1MZMzWPYxjZJnWNkhI0tOslIo1dPyhoe3aISIsQt3kzFUyOVY1iyP6E19GUIdLsir7ZH4ysQxclk7+RH8sj6yJ3ggmo52Y2chyJTIv+whCRCOR6qjg9c9f9C1VImholthSIsTExb6ifgcqwxZLqWC2naKfkRgatj4nxFX2Rcr/RY3gjpyvPsYyUUSiM1HClxQtoo6aG/kyxSNN/NHZNFbOuBCKIpCF7fTlHoTTWDkSlJ99bXEUonJnJlqujFUQt4RCHH2tjZKRJjyyeJUR7ERNVdMUs2XfYpNHKnZpKoEzydH9WQkyLYmIT9soW7JYeRtdHLGBSZbORyPUV0cGpYNPT45ftb2bGSJIl2R7ERZLMH7LtnSJs87f1ZFISQmJiL9s9O3aFFydsUlZyOW0mcrNL8fbWzKHEaRJD/FPeJ+UaJxpfstobbIRuOOyTpEt3+KIiQoooW1e3V6Of0RkixtfQ3EUb6IpRVFl+9jGiP0Ij9H49j/AJFdEblllHElaPXflF8uhnbow5CiIRH3WWiceaor/sJxYq+hxZNn8drkNXsuva92MZLPyMleWUafW+p0WUimdIjQkIWy9sntRqyXMi7Ip7Sk0aK5O3ssCXvoYz9C7wJZoo80QjRIiapLDH3RRWTiR3Wy9lbM1fjLAmxIaNSJ/H6Eece1j3Y9kJfIfRGVTTIsbLHJNmpmVmL6H5Yxbrdez/Bd7a5pxtFbaho/js0ca3Q/ZQxjLL2iJEv0VgaEf1E7EIr2vfjYltreDS2ZI0fx3e6KHu9mKPqOkf1sTwWW1LJyVibn0sH6FZZFXgToQhbrZ7rrfVIbyNL8RbPZi9l7MbLpEmvBeBFoj2T1NSXxOiLH3ZHJ0xC9i2rdb6vREQxmn+Itnuvfg/wk8iqmJmnFPsUG3SHCUcMmksoUhdCeyELde1b6v4kRD6GQ/Fbv2vdjMbSan+ROHH8dodYRGUtNjnPUJdVW0Vy/wiorraqyLItrIv2rfU/EQh7Q/FC2ftlu2Nl5OLux2hX2c0XY0xWdFocXIUXVsVl/ZFoR42j7FuzU/Ejs9o9bv2saLwM4X+yil5TK03/Znpf9ZDi49mV4PUZ6jIxTVnGI5xR6kpdHyfkcX/YUaEy8CIi9i31PxYhDeNlu/dezOmSlOqsbyOlv4P0MWqx6jEn52UmlSFJ9H5O2RFsjpD902uLLEM8mBbPfxu8IlKonJJj1InqLpjkXB9Jj5fVGnFvo85ORyXklJ+S/BXgwvIpI5qJ6iSFK8i62jt4HstmSo8iJEexC9rOh4LwTwirw/BxRQoIv9mH0XRUexUi02KS6otWYs89jV4GkcUJJEetoie2TBWzGeSPRIh3sngs7GJ7MaJ4dGWcR2KS40xkGk8jdPkhvk7LojFyNSLRFluPkTzZ5H0SknVCyOOaE3EjLkJCO0XS2bOSHt5Exs0/yRQiSUcmU8CtjR4GyUqHPlkk8EJGosbYOJT6FgXyKHEXxPyZT8nExRWSKJ9iMxIsjk8CJYKb7IxVnFHRLsQyHdo5OjmyhL9D+CI6y6G7KHXROXHA19kpcRytDtEZ0xlSI/s4v+o9OZxaMsyZOuxybFZzpWJ8uzwQ+eBIgXXZLVSIvmjhQljBzZydYNTD2UXJ0aen6fZyifKyc+PYtVp5HHn2h6deDTnHpGCayTu6ZlLIo/Yo0qQ4qxaRhEopkdOLRSisDtlXgUKFFM9N3g1IYPSFFdDhfZwZPo0rbwQEiU10cHJ2ceHger4RCVmRyVE4ep0NcXTNOfFnJyIxTyPI68kkvIppEWicaeGKU/wDw1p10cm8sjwRf0fIwRk0f+GSKaySQonpj02RtdlWhpjj9i/SFz+j/AEk4ClJZiaU7OcuiEflUiVeTmuiKWyx2SiuxScScuTJOnghqKOTS1VqIcJPob4kHyWTU0+SpE60/J/yH9H/JcsHBcCDtCVPJB1tyFIsujNmX0JPbIhNnLa3tOVsr5YJnprif8niqH/Ib8EH6is0tLj2TfFC+QtNrs1dVQ8GpNSdov7H1RDTkyKnFEG32MdInGdnHGci0dOZHS04PBNplLZJd7M6MiVlloixzMls5FsT3lhHY66IUsD04T7Q9LTiKOMMjCRhrad1gcZyRqackXcUh9nrMUJuNtkXUMCbZPAuT6Zc4iKRLivJxT8nAWCxKyh2JsZQmXYnj2PeSs4nGKIcWUhui5suS7ZF2NvwSknHJOM4xtMeq9pGmk8FHDj0QiyccCwyxySZKTHZyaYnjayKHsyTYmN02KXQn8EXu9r2bfGzlb2jJiecjZ+RGJJNChbtklaon3tI0vyWyyxI4pk0rpEXY38hxZ6sY9ksyZPUksI09W3xeyk7GdM8jHKmN5E2ReEhF2Xk8CbZg1dXh0LUk8Mg6kPUi7oUWR7JUjTSWGUVRLG2p2KyVpmjUpbRbuhGOh/FiVHF3ZTonxstxOdvIpcZWaeqpHJEdQbTHtRixpIXg5GBv9HI5I1NRRRKfN2OVPApOXggkUJUx/YqbP9KRLbUqLP2c3Z313srsTdDXkk7yIXZydDlYnOT6Epcromp/RGfEvbKIvIojiSikRjH7FD9jXjZvbo1NTl0JSfSJJt4Q3KPgjJo5MvIyFxyftjxk8jsb49o5US+zRw7OaOSYpRJakCUoXdilH7OSJaiRHVoWpH7GkcY9kofsSoh+jmfKy5jmxU+2Pj4ZyZyl4FJ3k5K6J9ksigvs4xfkSiOUfseoLUVFqzlH7Izh9nqQHKJZyRqZlZfxvwOjT5LAqFkw2JKXaOESEEiiiiiawQdd7cRCjk45GmxwJQFEUBROJTvbiUal1SNOykyiiiUVdkYRGkpUYToeBpWanKTMHoMX8aS8kISisiteDP0fIcGRjJFyLn9HKX0fIlFsUWhXFdHOX0cn9EOj/T/DgOD+xQYoMaEia8lyLl9EuTVUcLVEdNo+Vly+i5FyHyZxkj5fRn6KZKMpD/jN+R6EvvfJkyZMmTJ8jJk+R8i5DcjlLyQyQlyQmxp/Y1nMiC/+hf6X4G3dEjJ8i5HyPkZLZnfJn2Z2/8QAPhAAAgECAwYEBAQGAQMEAwAAAAERAiEQEjEDIjJBUWEgcYGREzAzoSNAQrFSYnKCksHhBEPRNHPw8aLC4v/aAAgBAQAGPwK9cLsOmVcXYjvqU+QqenypWpfDNUa4ODd1NTXcfIk/lIauXiR5jJdSNaU6ZiNmr9eZvOWQv/xN1QXc/IqwWCWNmXRe5uP0J4auqH8R89epOhKiBP8AYVDWlhTojNqug0/SDUfXkS/Y6Id/fDeIJ+VHQqqtFQ1Ty1JpWn8RrhqPK1buWkXYlcPKfFf2L4amhDw1mp/YVC/SWLlkXQ4+xpJTZtoy6GV2ZxFNbpmeRny36FyF7E8umEfJq+RGF7o6ltCMu7+xFNauXfsy7uOmJRDVsKs3XQbFJY1IfIh8tDU3UX+SinZteTMi059zdRMmppfK4NkqqJpjVFTi3Jks+HXG816Fa1h+C+M4dy6EupFdJu6ENm8RHInoQOogn2YqK1mG2r9GX4v2N7Q/DtT4Z8E+B4vG5m5vHth+JbubvITduqJpi43UzXTUc6mbsZlzL+pMyTyGkSx6WIcouSsJxt4K/wCk3dCOrE3wmelQxXOOPQlV0V2tTdQQVKzGlTdE431xiogyrXmTzJfMTZfkNaMmSIvOoocohp+x9Mp/D3eZejaOnyMyqqfRZSeA6vqyazsRjGEYQaG9Uc2cJoh7qL0nM3WjTCCOSwjCXhFWhmRzT7Dpd0+aG63m9Cd6heQ52baF+G0iIfqfsZWrkvUbWhYkdPRG5hcthKM1OMoipC+xkpuZHXs15XOI3m4M2z2jfmXK5tPE+Y6uuMvXwZq2U9Bvvha5TJNWjEtkpq1ZkqokVOVehYv+5qvY1X+JxU/c4l74WvUb2nTGMZLGaqxuInHlg7nI0eDudH1LYS/Fl1pLPDka0mq/xNaSzNNOhOVOruRlgiN5KCZFhqQtDeJRYthmpxWfhdmZVdYS9q56JFsxwz6CdVCofsVJjjTGcJicL9dSKXJ5E06Mh6kcyK1MPqVVtxR0KMkqPuW0P9s64ampqal6n4LeDsRTr1N7nj0xv4Op0x6F8IWF/Bu1M1NTiZrhf7lrPuXHnqzJm7pyL+dxdCVoSxSIfK+CZBK0wk3l3L8MmTZ00tvsSpIdqEUPM8nQqdHJ2g3ueEvRYw+Z5F3yMrVyyIcU9JOdXkhRs7dOpu7Bz1Zn2vpSZqtP3IWvQmp/J7FsJWE1kcsLEvHU2lK1ptMlFLrrqj7lEbWrdehVTXFL1WGmPfCKiFjfC/ye3Qh/8rDd36e/Ip3LU9iclSfY/h/qNVlp6DNXh5a+CMFlt3OtRMw+pVvcyM1FyXGT7FU6s9cPLQbfItvGhuzYzdjPtUlSZaJpp+7LIucjkX4VdkU8X7fMsW1wzP2JL/8A3j0RZYfDzPMuSKnRsZVXN3uUuya6nwnce46eVjKm81K54XtjcsRVw+C2vy5WpD/+hpnI5FidH1RNb05jsUpGXoWL4ftgh1bOh52ZM8NauZRxIX40TrNI99Q/4Tiy+Zleus9TvyNLLQaa1wsj+bkxupxSbzmr9iavY3ftglmZxMq2msLQl6/IuW8MvQklkvDvjczZaNm31NpTVto/Y3Np6kPaq/QqXxN1X6mVqiKld+Cfth2P9mWr0LliMb/JUGrONoi8nI3rmageZTb2GzdN4+5phYtyp+5kTibE7baadRtVpLlJlat5nwto8sHxVhYiq/3N6kS5ELQqqdPaDP7Gar0LEJx1MrFPIqddWt13KqaUt5R8u/gy0nTCC3vi6uhVlzrt0NnvbOmVrqV0/GoVFJnzUWcDdW0pVTRx0zPCKVS7WVL0FRVOXSI8MEYTzXz5rN2vda9xtamb7ltSWZqdDtVoZktRzoX9CaKbkfuy41McynazBloplUnCNqixNPMyZrdMLm7N+pvcjd1JqUkRetmSnlZCoo8jefqbm9L+w6mvJCU6soqfVpfPnCFh38GRNrLr3L1Zdmx8WbqUxTUv4rlnVTQVZsz6EZas/UpyupeZv3XJj2d5V58E+O/zNlfVFyqmld7k10w5N16jpZUv4bip5FhJaxqZRzVvE06YRmcDy05mZbW7k8zM9SyuS9Tdj3Lm6vMhWLKTecv9iX6HxFwrQSyv1L0jvFPccK0i5U0qEvlXWFi6whaI/wDJ0Jfhear4iXMtalHBPmP8Om5l+GhLIrHAiyhmSrQyqu3Tr4bnXDywt810VUyuXYafNWbIbTJoTgUTPMofM3dDNs/VExA4u+pJY1XoaGg4LJnEcZ9Vex9Sj1pLfCfoP6atyRU69Fo/BfoRVoP9TZs6c287/N0ws8Jw64R4a8tLVPInqblFVXc36K6SaLk1s3dlWyKqXQ+5Qymz7eGcWuuNqSy+ds4c1cyZ56FWXmdi2DcWMtaVNK1NNj7EJ7FeVBateiL7STiNT6jPqs+sz6zPqSh7ztoX3au4lQtLsp0gvVfkKOSuyqqq0ady1KRNTl/k9PHVXRzKUzkciCORaCLeRRHUvrVbwu+KH+R3WJVJJdTdufsbruXfmKLVFVVD01LuqBfi1z0PqP1qIzL/ADOJe5of90/7prtS1e19j6m0/wAR3bN9zaxZqOxFN2+ZZX6sqo1qqpLv5umOuNKxfiq6yUNmkF7liqmrRkpkwpKP6ih9F8n0x1OL56qXIz2l6olGdDzQOn2Iqn0P+7/iX+N7F6ducG29zg2v+RKrUi/EUHEiM3sRcr6iyOL6G8t7vaSYdPKBxb8nzOYsXr4n7ixiblnfwN+nj0NBWw0NDQ0/IJV8+ho/Us5E6uIpipaXOP7n1KS+0pONHEjQ0FC1L0l0SjLTTFfMzZXX/NMwap0U3cjfV/ktTXCm+HMfinpjc/8A2LE4IpXhQ8V5flU35Dpr3vIps4elVXIy0XfcvqaFqfBwnAJ/CqjyN/dfdFoaOh3Ka9naqYaLv8pphTc0LEeJi747uhNWLYvL5Ghrhp+UtUU5t/aPn0IpLl2kQpqfY+nWfTPpnEzWo+rUi22pqXSo/E2MfzUkU1SUtal/yGpqaGiNcXhHyKUNeGOxDKfkIeOv5XNzNfY/D2K86rm/t8valF9pUzWo1qOfsfq9ji9yKqVPVE06k7O1XbmJvWl/mYx8vDDO5PXwurUz8+ZHhjpi3+Zp2dOnNl9OvUqypuRy6V6HEz9R+o4TQvDXdG/saJ602Pw679KiK9SF+ZzdSCPFm5Fi+GqxqXUv5E8vBPgS/Ms3eXM36nU+iPw/+no9bnD9jhXscK9sLtG8qWhqmhQP4blLqd1oy/g1/IXLIvjGEnch4RS95kJ3erwnHn4LEM74T4Oy/NTSKinToZm5jkStmvYqadMYpdTLlFv5Z0gmRVbSnUa5Tphb8nfxZl649Xh+2Hf5t7NkncjC/wCZ3+SN2yZLrUGZNVdiY1ws6jmL8NyudLLbT0qEpXoKpc/Bcf5aOR+xlWuCxl/IWC8yMVS+Il68i5b81nqUtsl6dyatpV5UlpOfvhw/YU0252Jr2dPpY/CqfkyKlH7MopXLxd/kX+VLIWmO/oSnIkh9lI6+Z0v4GKa2x+uLwkYpGSZsYqLflJH0xXVEuy6sivPX2mDd2FNK9zh+xof8iV/cpja1px1kUZX9hqvdb5F8bMv+X7ipJkdX8JtaqdIHSucITXV4L1wZ8Xo9RvVv+XHzPQ9yeqJbuipVaopfVDpLfl7F8Y5CS3n9jLTlp8kJOvaPzY8Y7iv+nkW6Dq6X8dvycInBifWo2i/+aFb7pG6QupcUd/ke+Co2dOZpQVNJJJwzbeUlP9In3/OfYXYqKG3HQYsUXK/LwPDt+WbGbPzKv6jaL+Y+JTz1FPORRpNz1fj8hvzF5CzWZtKaf4jbeTRSv5Svtf8ALR8jUXXFQeuD9CrwWJMq/LKnq8KfQr/9w2qFTyN7XM8H/U/DA6vZD6yf3MXoZlapVajnV1IrKO6f7m0/pHS/ysrljfwryNS2CKoFg/zlK6YJfy/7Nr7m0gRS++H9zxsRMmapjq0X6SlerP7mUI+GvNs/vKn2ZSulJtX2GvnWwXzPQWEY1FsPX85I2L+qBrqhdxELk8M3OS20fkJtyn1Mrcrthey6Geu1OFJvOUtEVeQvMq72NpXyGhfNt89eQsbrD1wpF5/Ngj5rO5Uuw1zd0UbRHkeQ7Eiy6SMvDIosQrmbaX7GSkb6JmzXYbXJYT0R71FVT5i7sT/JKPlU+Qz0FivPCkp8/m2+dSq9C3Mp8hV0u2qI5aouep/MNdNCl+5zRY0k0jDMx5fJYVv0JKvYcuNET+laLqZkOXTEXH5/kl8lD8KwRR+ahCZmSv1IY6K7MyPloWG+5leFLNNDRnQ6lzJT6kLRHkJc6r4LzL8KIp4V9jLTdQPox/PuW+Wvk0fm6viq1P6i1kbmzfsL4lFvItdCNqu+GUjVDhkPFxh3ZcrfoJFEdD4dOnMhRSu5EipUWIU5ufz74W/JMp8vzVyKLR9ieZrcy1ExFXVGV+jK1zhCeEp6eKMIWvMS6sfmOpavQilx/Mzel+Yt2k/Dq9DLtV/x+RsXXhvjY9fkMXl+avoW4ULM8r6ncy7Repzg/UfERK0J54WeGhpj/sY6uhSktbiWHKqosTXK7Cngn2Ksuk2/NeovkemF/ma/MZZyKCVN+WFkrClbz6GqS7F37lnYsrHQ1wsaotcdVWvJFhU+5a5yI0OpOr7iztzhL5/OusZLeC/gq8KwWD+Q/DPL50Uq5/s34ylm2+iJ2nsZvYmr0XUmu7N1RjqWIZrjctbyMjd/3GZa/Rlro00IN4UfMjC+MPQthHgvg/BdeGr8yqbepuw0Qqsr7HH9i/w2vIs48kb1Um9vPyPLwXJpbpLbX7G9tJOGF1ZC8EGTaU5jgfqiXTHkbinzN5UHDrzRlIn5k+KV434LDw9MK/P51y3yM2iN1T5mhDsi+zo84OR/zhphvUJnP3LQ0REj1UGWpOT/AJNylThdk6I4jj+xLmp92clju0m80ia66n+xya5F6SC6/IQ/G/LwyPGrz/LSQm4wzHQWZwy1RqanCjRHHT7GZ1FlFPUVNLuy7u2TKNLmfKrcyTNXNvHvVL9y1NVXmWpVPob7N5enQ0wy13pLafIkuW8S8Xp4ZEPCrz/JT4PIzSlC98EuZlqRvUyjNQ904jiRrT7l616G5S33ZmqqRmqqsZpuxqnkVNlXJlW8rlxf042ubxZI3qsOhl2Skz7RzX+xa7FOvTCbXI8dzKvkX5E+FeDQQh4PxT822PuKeaxy7R35VGpE3NLilE5ILUlqUTtPYmfQqrepKFSSPHduPNhrT7l6S1OE1s3b9kf6M2015Il64eZs+7+QqvBfCUS9fGvEhj8U/IsXIp5eG5C1KiOeF8IehNNiFUmX2dPoXS9WcXsbqIcmVXrf2Mq0Q8adnSJa3uyupvd6FMaFSg3WS5pZpPkcTR9Rl8z8yyyrqyVerqyXhY3uRs41VyfHD+dT4ULB/Nl6fJzeg0P7Hc1RlbeY6nDUaHP3N2mr1OSLtsigvZvmaerI1WG7eob/AFPVjnRFJGHQurdUblRzZdnNlkzQmrffRDbhLoi6IQ+cEcvDbC5ld0buEeLv4KfP5FXzEiF8ntqZ6dDMnFRNShnEUw85u28xTdm5T7ln7IneZJy9CWXqJmwo0JW0SRuZS/7m9p0Q6dk8ovjVUz7m79jI/Q3rUo01JRe/mfTRalLzIskfUlkNkbO7Jmaipv1L6fIlCw0ws8dPCsF4qvmPCVywjxR7GWqmWtBpaeZfar2JzKopTpqR08i9bgvddtSSFUzWfMmHT+xDLmnqbtC88FhxwRUaG7oX9GRPqzWo1Ys05exxexq2b9I1l3f5jiI2e0XmS1KWnmfDy6u8kfJy1akFy2Mr5M+Gry8KTKIvs2TSt4VV46Do1guo8PRlr+DQtqLN+wqVZ8ug81mWeEJ26ch+G2CsPG/jn9WFy3gnGJGaln9sLp+OS+mFhU9TMvRE1K/Ur5bNXGl8yrwQimuql5ebQ1g8Ksuiti+aZu464Xk1mnoZklfG7nw28a7/ACZ8cYXx9MU6eIc3fjvoRTgsx3WKRVVTTu9X4V4VhVjqv/BS5v8AqHs6tOTOISnUsXY6dlSvOMXThvXNMLE5R+Zlyfc6YrCDSTSqS3t4J6FiIU+RvUJ+RbHXDSWTaPI0XsRWiPBzZup4vBYxGh5KTTG2HcjGNrSjdawap5almkfDTcc2NVWQ5i3I0wp8h+BYPzwoVSXYmZ8i+hRPQr38sGuamneFmQ0qM3oREJcmTEuMJaF4JoSfmWmljor4uTxhjwueWN/FwosS/XxbxbwpPQsQLwXN3BIybK1P7llNTHn1xl4SjuKVoU5L5iGoIpVj8NxnVymqu8u4/LQlanRFUerwo8hrCSxKZLPUy7RJ+hFKhLC48vE+fQfxeXQqU6op2jve5Vk1Zmi8Yurm7EtOPDRVzTgnmVddcY5/Iv44+ZOC8HfGzvgv4qi+KLI7rFtk1MmmSnM9D8PRizaxr1Jwy1aMjZUr2KX2J5Gpw/cp5k/Ynmj4VW+j8OaWOr+HUtDK2p7QVra5s3ccadDhKqalYb6IU69BU82akuoVoXLuX8GUVa8PfxcSIzJl9pSWqpNPBNVNRap+TL1SbpZ4aHQjOi20Rxo3nhp8lU9fDBZThI6eaRFKbYnVrzIp5s0QlCVJRTspzTyJ2lO/zll7Gdadianr1Ib3T0H5FjqaQWOppYq/mVzM9f4R09XoSicYmKf3LX8yva1wnlilSX3an2KaqlfqaFTi5D1wmtNrszNs8yZFXDUSsMxbCLH/AAbyRFNUHEamuEZWaF1OFzWDquwnXaeRwP1LJF6Th8GpqXrLHCjkQX0whJsuSONObN5Op+ZC9sEupvQXRvPkKKsz76lO0XGpldUO+RPkh3ml+CeQukkq76Gzo7GklkX1Y2lmtoKZGRTMpizzfsWckF2JbNxSuaE6Jl82ZU79C9RVRW5XJmbZxWlqZFuqOWpUquGl69TeenInJwi7Y1V1QvXGVws79SGrDeZotWy9KzdVjEFqpwnlhqa4W8KdDhm9efDL1LLFEltTeqv0RpjEaHEzViz2p/cinXoS+LFVURYjCWZlQ26iU78zc4uZTTOZRqx1VpU0lCpfmWqIqfsLNToVfE0bFfDeH8NzHY+G1pqyyRCcdx5m2QVNVQvI3nmMySW9dCbp05k0opZUqnY/uL1OCvrEijUtI2+gvxHXtHwqbEV6pXLVI4mo64JqpOSzkhR7Dzm6o8diOfh7lyCxdDNDRmmE1EdC3gy+5CxnDvglUswoqOEmRVZ15YZW943mj8LVoy16PWEUOh8jS53Nn1ZlmyG+5SkPvhwbz5mbpVZFnBS6r9iKbG62sIN5rzLE5U+zMu0oyzdVUmaip+4qlexewuxtNpXVHM/uHPA7Js+IkvNYudMIdW61Bl0jmLZtT3HSiHS4L1qhnFS32ZpYu0ifi0nE2+yLKo4X7nD9zhRrSjioL1UexxU+xxfY4ma1GrJuTLNaj9Roz9fua1HFUcTOIlOw+kF2jiRrT7H6DkWX3Iyv3P1I42v7S20TLNMlovXT7m7veRLMpkVnzZxLzMqhU6EVa+D4laVupTTRpTqyuP4iiuiuYuSWRmZnqbt3IrRTF+hexOeV2IpssJqbMzG6aYkmDt0OGotbzKqHRmy9GX3exfqJG7UUuqoqo6cz6jS6ocJ7QnKb1LQqncddNKzeRlurTJLLk07R0j35L0+vyrG8QkIa6YuR9SfDlpw1g3bl/B3xVjK6oXY1b88M1VeV9B5XpECraV0ZqZRZM4PMh2T59De2rfmU7OZnn0Kmqrl6iS3Us/QVGSJ7mk+Rwts3tMJrpl8n0My59CVrgsJqUx1MypXsVKv9OMU1QS9XhVOFjLS9DLzE6+WlPgTbVMCqpe6+hs6NLWYqZlY2qsQrlUomDNBY1OL7GuHPCXmNajmQpL0v3NBchtNnPHQhYdjV+xZsvVjYsMX3wTqT70jq0XJYONYsV/EqqnzJqeotKvA1Qu5fUy1uUxroVFMYSuRDZr6kadyNnegqTppN2xKwWDHDhIzZ8xoX0wdHqizKnU+hHI6s0Q6k8jfM+pK+w89/I0qOCwkqNNGTNxKpLtunAuhyLGpepkw2WpOxqXqgvUzn7nM1WEU1IXMZDNTKSdBWTG1rhJqdTozWcGow1wuaGgomDVmuG7QWSN37jqW6b1PsXpZ+Hb+oiqt0pic54NES6TdUFMPqKWKlebIN1WIgmnaZU72M08SLlQ8Youy1bXkcT9zfuiHMeRKFUdmVovorsmdeRNlSvuS7s44L27mV4RCIeWXyjQyZaX6G4lTV0IqxnBFj/ZOEMlMYmzdL2LI3oOwnNxPuPGSJLFy71whnXxeWFiTdRDVNVfMyZaFPYndfoRl0wVJElqkyYaJ1p/Yc8VLk7PQoO1OG8XdvI3bHHV7nG35kVWqOUDw/mdjhY9FAnU2zdRlwvIt0h0UkfCo7n02l/LUfh1Q1oqkXJ5GjOFI448kTnqOYv4f6CJpXfKa0Vrui9EeTIoVhGjOE0ILG84wcYPZ1PyLuxoWRLgsSKSpUaTYa6ClXZFPmy5KZvYbxOFiMeE0eGlXkfTp/uZx0pfy0mlPpQjn7HOw3ncs4pNFHPCXoW0PxKteVKJyz/VUfRosLcpIya9CFKwy9DeQnTUZbM4GJjgsi+HmiqnNZGV6Eks7mkm8kb6RMwqbnFFPJEOGRVKnHUthKrXlcuvBoaHCcIlBlSuREDfMZoaCU2IZXT6rDVGWOQqeotlT2uVU1XZTDvlubTy8d7mhoaGhoaGhph1FZI4tn6SaGhrhdwjdlkTCL1SuhM5lqTCgskaQaSWG2dj4bfdCq8FRDvh5FT74JNXM2H7sX2KK1VKWsG11vpPg0nDney8xRTdO7FRTTs81NMtvmUVU0UVRTelCuoquPk+jH4NDQTgsaY6YSS1vFFS8ho5GhT5k90VFH9Jtn1ZoaGhoaGplx08GmKQ24qacKl8zZ/hUTLlDimmrnmp5C3LtWN1W8WypejTK6G1PQiDzwuOlOXgmxZaSR9zUai5/oZV4IeGiOGn2IdGpVs9JUEVqHjPQzTHYcdHNhKHerqKmujKotDJhrdWgtyLWJcb4yTnfwWPIfYlFi+MplXWm4ql+pGokf3C6SivzKUuSH3qLli5JCLlsLG94IFHQQop/UbVfDn/RSlStbG0yqOqKXF/0tsidO2GbDUim5TQ06o6E00o3lK8iIRoQreCnCxqNTvIm1vEtcxu0ZidplHTC7WJoSXeCHQrCpcqdB0VK6wqfIa5CXNzdipcTn5FWfoW6CcRYfccSS6fSTNE042Lk8mOS2EEkYVUPmiiNaXBelMVjhtmF0lFVX8w30Rs+7IjC+EouIeFjenCxKpN2nTvqb1iF1mTaQlD1E29CtK6dNyjKlmpu2JXt+45TsZcFTSfDp3ubY1Rs1PI37N80hUwqurJoVIqckMtxeCky4buhNNVPfeI5D7Hr4Hk0J5CiqwqW1mX6inZy33PxdeTKKXcp2veMH0zKRxpyL1Q9CFOvExTS2+b6m9qOp6QWq9+hm5tlzdOxqXw7GV+5dYSkNtErClo21HqjiKRrLfMK3NEJWzFbzW6Gyp7EqxcgjKXP/AATyw64a4JdRL9KLCb5Et+TKsylNFPZ+5Wst2KlzC6EUOb69TvJT3w2m00myMqtCuUrZr1I9JpKviNqexZwuxKlOljpq1PPGgym9bzI+JT/kX2RZtDm6Kb/qxthNMQUuugWVcVoJ28rKPLyHNv8ARl/mWFVSWhPUuQpLaf1FOn+YoRalpCzLHdokipQ/I5YakyWvhfw7Ov8AiQ1OhTfmVb1pKcrtKNf1Fe8bNfyjYoZKZcy4JMnwWgTq2dsW4JaL/dl1R/kRCk3iaRk4KhdWZVOX9hqniQoeVvmQkqpUS2Tz6n4l76jqRTjSbziehpm8z6f2LOuk3a588EtMWOdDd6CprcyN9Ti3EUOjLOkHw1CzakPWS5lS3ZLQanGfVSPqUVexDVMeWFyzhkHcurnAcBwHASqS9JoXSN2mUXSL5CneUpkp0+qFVno9h5dpTf8AlZTV8Rf4szZ6dZ0G5pcslNMhQWSZEQjdRek4C+zOA4DgOAzRdm9hVVNuSwkmnKp7C/EpV+x9RD3sIsaRGHk5Kq88U62M+ze9UymirRas3kRTHqPmje5iWMJTcuz6uXyPqVMmH6HM1IrXr4IqJZOXQsrDltFNVFU+Rmpct2uW6YThJMIU00vsfSoldC1P3O+EQTjfx9B77ZphyIlC/GoR/wCqp9JHSv8AqqR5dtR7nFR7nIiDocbjC2GpJrjexbB0YXLr3J+FRpOmhMUx2OXhZlqcybms6M372lkUsvc7PkKOR5YJEUWRYtSy8L1M1NbjzJbJZfFMsKKRLXqPLX/NmPh5ZqVpge0V8qKntesjfgRE3JbbrnkVU3U3Zepe5utQXrQkqqS9dH+RxU+5u6diMbDyi/Cb9RxKqXeTd9CWki9RrhoWoIWzp9S+yXofTNHhxFqvuKqTNU7CVNGZumb1QOlrK0OOWEvCx2IzU+5aqj/JG9VTL7nEhOUWqp9zLTfNYhqHJQ5U+Glm63YqtFXU6s4e+6NIh8Q8w8EyxukUsdy9NXuWb9ROl0+FVssrHCaOxCpp9CqnLZXdy2vh6GqLbZeSZLl4WMv/AMQpemli8exLq+xmmxu7o80W6nM5jrVmiKLU+djLtFNL5o/CVa6JoiqummnzIVTqfZFpLrTGZLM1NTmX/YW8pMvFSJbRbTyR+H+kiqV5DhWfV4RJaI52Lt5vMixyROzcOI0L39BdtLGtsJHvxPJmpr4V10G1TlYs9O8OEr2FKjKaepm8D6Cmteh/3H5D/Bq9y1VRDqt5F4IzU69T6mz9z6tH3Pq0/cjOvY4vsXf2OL7H1aSKdrs36iy5Wv6j6dRwM4BvKy+zZR+HZTKJcLzJpUVt3hkU10Vd5P8A+kXqOMttPdG7vGn3JiT6bOCotS9R7OrXNBl+GzJXSjKldmkueZaX5nBTAqm2bqkzZKWuwtEVZsskUpR/Mb6XoTS4bUSuZG05cyXMD5LoNGSlX7Dqy8InJOU4C1DL27FkTVYvWfUZ9Q6kN00+bKvjK8WkdOVPoLLs+SPp3FNI904GcDN6EvM+rQvUl7an2Nfsf8FmR8RH1afufUpOKj3KRU02k44OKp+pr92btU/3Cp0ZlqsfpZrcs/Q1wu7mgpov5k1bOxIoqd+5c1NX8hZ0v9FS6ELCzOJnExy2ZHXDejfU/EbRvMUSOrqUtqpNr3MxCMr5Kw3u0UNaPmONorXRGe9XY3qcvce636Dpt6YU0xECji0ZVPELKVUqqx+FVpaSJOZqzU1wh8zLRTdWZpHyYXMvUy5GVerHT8JXNEThKqLmpFy1UU9S1j61FPqf+pRxR/af7L2gc+hKj1JJoi3OcJUWLu5ESo1J08jeeb1HTVobmnJFvDzOeMItSn5oc0WJp9fEoo0RlbmeuFWUbyK5lzOOjP3J1/2bm6o0kVG24Xz6Fq6vYs4X8xme0nsRsqYoXJMgiJJi53N5YWn0Igv4Z5H4aFNFPsS0Tyx18Mkt3N9eRu0pLqjeqq7yyJsWH1w0R1FGvUsaMl29C1/7T620Rb/qZ/qR+ioirYewtWmWmPIUL7GhZGhu3H2N1OCEmiZbNGaP2NGaP2OF+xws0ZozmXpYlTCZkeq13j9Qn1XTGcas3Kw+eELGV7M3llXVCq2dSqWjNz1ucsvmXywuUmmPcSy4XLNWRoaGmP8Awc2cDlu1y6a82cED1LGjNGaP2OFmjNDRlxakRY010uRXhEF0RFiYkzVp/wBKNzZIs6aS/wD1NXofVr+Tr9zU4mcdRqznhpj/AMmv3ON+59Wr3OJ+5r9z/k4fuXo+59L7n0vufT+5wHCcNPsPZ0xS3zIbd+LBWhmq8XDJoamuDhwWjGSf4ehp9zhRwI+mfS+5wfc4PucH3OH7mn3Ofua1e5xVe5rV7nFV74aGhoaFsdcdDT8rc0+Vc0NPDZkqCauRCcs6MjHU4y+2Prn1y21OM40csL4cNjLOXqvmLDQtqXw/4/M64a4a+DU1NTiNTU1OL7HEanFhqcX2LV/Y4/scf2OL7EbOrN2EnqhZUmzSCVyx0ZwMtQy9OGmHMiSIky8ymnJpzJzXZat+xxfY1+xr9jUtj/wa/Y1+3h18epr8v//EACcQAQACAgICAgICAwEBAAAAAAEAESExQVFhcRCBkaGxwdHh8PEg/9oACAEBAAE/IaXFdLYgjFjzmZdrZ8Q01xQPMp2awG7vzLl11/fyixAD5hlD6Ex0VNRhS2HfUp3CAFc4glhrruAwrxCtDKmoM16qKq05MKERXNRM2tOUFi5cg9TcWDMywda1GhCTMPUe7lhzi/EDC7KwC/Q7eiUlJ25/0iH0RqOQnof3AbAzbXsy5IRsO5vMs8Q+OaSsZScyZX0D4pik2sQS83ZD1HvhlXLX23MJvqP5Jg2cgOIZFgvErSpvA/udSGMo8KABTMx/epmZuDTuAiz+aYF2fWpcGeCZCt4j2wSsZEPJr+J0BdSsDL4lkDDUVkJQZlDNQcjcSnPzZe508wAyg49JFmuAt4JqsUE5VCzw1UMotjsgmYalph/MxWK3FtaODqN6yBk5l7Xu/kHAlQAvKAvMLUqxQzxBcDDmBRJ5i2jcpK01GhGuLMCCLVyjWNS6Wp3KSjLbNgjGniWYdkuhsBXqbyyOpfzqZzC/Uw4FiP8ACEJntrOXE4f3MqaXDXwAW5mAhqKIoF9yhfG6/fxMj5+HUePi0dkC7gboLKjNIOEXuBNfwdkwLVWx0wJgTapbGHWC51nqGUSu3uIWIIFNOe5VD8EruZaYfucgHcW05+pgCDlzNMZepn3OD6hoewZSnijYMARLLfE0zeol738LjJEDEp+AtERqAgeYC3Q3OUbSr2zTgRfNogbMPZgobWKl/wDJc2ig1ZvQzwChcbbgitKL7+BpRA2BlYeeTMWYxQTvmX8xrBbXENALeSIgHozg145ls92s6jVZEAOjkuAXIqB9ys54/UYIadqwFfQt1PGqofMsOqwqtI0VuZAOHdNAh8NesKvRuW0L28wSmmNWYxHYhGZepll1diYUwPv4FCO2GKXRuTJKadwNgzClfQRKlj+ZnqNNmGKUv7pmtZ0gNU6v2SnNtEbvqIZ31xAfYU5naCYalv6Rhp2Ir3PPhMd8m4Zh7HmMKs1iKkc1jxLDh1IBoSYiMd7mKzfJDlrMHvlgygY3GtdjZ3ErJMjsiU5gmassWz1PLyPRA/EkAVtRxWIIDEMUQUC/LOIV4Yiv5QCa1WIUzHs5K3+0lOFm5lVlW1mBRGVGVlzycu5SrHMtAZ9wRRsu5Y0f0QZ8nPUxdjSeZVHmN/ZAcKOqjbPtU4Db6IbcF35n9ziZLFl4zDgU3EfAM0txFGHlSw19XmIObT2M61eYqoxxIwy0xrCD5hr4Tn4b3ymo0g8QrrMCFEBrGDqUKQ1wmJS6dxDml4lcVK51qJfCK1PBG2pUrvn4AH6JZibt4PUfQ11Oz+GfqP8A2UV9RymGn+0ZgHq1cagFgbpjSAOcZxKrJXyIMuu/SWJQEKK59IuhhN3C5N3GU4QQBZCnNu8EJdRfMUBfBKDx3LCyK+yDyHJErJGhNMX+ZfWUX2LGmzunUsCpwrQQnX6d1EGh14IYQ9hhurUM8U/UEaMLTaDiP3y4B5oL8rPsQ/xKbXf8Sw91DXeah0mFVu0RSs8JULgPMWTw1jibHkcVxEW5zApBfJHJGbGHUtN/+5gDD9w5p9xR/VBhMzX+Cku5PsymGfogJ/Az+5+DQ4mMCKy0uTLZKFfuKowGvsS5t6WKZYq4chm4eGPMAot0leZAaE7zp3HaGQL1xLcWhTksi1cr5Ilzy7iC25yMz0RneDfg9TJhfWmcP8wu0/mP+BrLiPD+KK5XpuDS8tNEimnjmWNUbMzvYAxS+d1FS71CxrcVbrmXNDGNVAsuWNdQf0RBwzcqb/JATi5IxKRUOB+yVWqlSzU7GPMSzZ68y0RDikqxYYtEVoo/X+4mVeszcpKEoWwzNrv+CVH8TFn2dRgl5gGjI/KJCkNsoBrKwxV7nHEslwd9ksLmGFhrBvBtBso1aGCiMtZ/1mPEU1foJ1L6YJboCeTDuw/80Lqn1NxHywo5hGHqPLT4jwx7qozlxyWXcNwutKyFVl1BGi6gPhNt6hiiS2B5gvJkY4M6mpdzGgPlNF6OZXYYZVX56ZjBUVepUfkYx30maOMusQqvyopb+kVl/wB5HzPcBsPrEDBfU02+CLxNJCvGiazMWlRVMISxIw2jFOe5kjbqVXa9xiILt+5mv0VDYaJVX3uUNtOpd5H6mpgOky1jVD/MS8q7OpfWGUazZMu0i1IbNR+h4eIOMs6I7GSruOYK0eDtlBHfMe7NviY40BTM6o1qMmq54mS8KUsKpxLUDydTC4p8ZO6R1qUZqjUp1qoPKRRan7xgoenR7mQL+oEJUPgnnMjOSD2gtmGVn4gE+CUODrzGwlDRLOB1pf4ll8/MU5HTKfEV4WHYEcakwC/dSk5WQNqWDhyx/wCyiYNDsmekZlppLTzLeZ3BFgpfiLWOCCN96eSVf2fC0Wn1Gcwg1Ob8Z+B8WMSVGBc0eeybah/x5Ip2OnhnfLihb4ytVjQYXGK1maajtHIPCGtjFtdkzlC+ImW45Alw7lWuoawv6liAv8QMn3Lr8Hv4AL0pEJNeS4J31I49xWTtmzPmItUe2oAvvqlb/wCYZ44upwVoZiCG+JRhb08nubNGKvTqaLhVXTYjsd6+4zVPd4WZgRv/AIxAvY97Y14HtgIM8Ilyvkb34icKnHH/AD/8HwpzPGBAlyZeIXgPU4E6QUUf/wAo5+hMvtBdsUQ5a8zlcnc/yDFaWzFGguC/FxLgIFvRlwDKsEEAMroBuITg2U78wm4C+0LlMOF7Efbk7JSx28y10LItG2XmOKm35hZOeozma0AxnyYKe34pGHvGoxjiXHJaE1PHfn/iZYD7nsykxWLrZPDcTBKPCwy+ejH31FRpKsU0alRJeTxNRLhhMW6qDYELBsz/AGII5xLoo7nnTPnn+oPYLSXI7M3qV0aOlvuHSWY4JwwMIVZYwbVQPCWC8NI3SowjQ8XmnGWLXQTmWcT+4nABYeeD8wrX9VFR36gBNeo0ABe9yxGTrmZtoXvglnKK25SKatrK/G5zKhFPCZaQv2+SzKSZ/wC4acbmdJGvEoTBfXcvqJthnqYXf8JtmBZLEUAdwLde8mvM5w5Vf8/UTXSB3t/uYZnbPER8DuUCD4BsxiYQmRzZBXtErx1NNuGsP31KaqgDWV5RAuxy6nBVDVgojdnxI6iTb6J+Ecxj8PUr4YsrwncaFmv4jPA89zLXAj3LTmx05l+D9tx2FkxRtK/7jxAWrKAiYgeiAIaeSV6iXRIbNqhHJXJLFxhGet3Clt5Ff5lt3qxHJ1w2qFKFqtwqCygbux6gVS22hwS3eK3uU2H5gen5oyi5eocPOvMCQNxvOC2Dx/nCf6jyy95+ZfllUjMHJnc8Wf8AUevRpOUDwFicQJXyAgQSxPwivW/MB0x7jIDcxMQb8yy1+0U/HBOEutS9N+YoNwi/hQXRKYFQZYXmKSlmGH3OPjRTfoiHGo3zG4mWC1PcXJ5gGZl0FYSAraAA0zOjXxY1KXc8+YDJriG1KPPENY2cs5Dsl0ywjW/BPx9fAd/ASvkVUSaROJUfLtOIu8RawoTMs6OJnRAcwGz8XcQdGLldmUyGlK/8YV49uIE6iAeajhCuA8XLc16ISlPzNyhgm4yTTOS4kjJdEevM3XZoH9QN31H1L7dnliJWRScRi8zVdS693TaK2GN5h5plSdncGgZF+o55rN1lhh6Hul6WNPRBfeLiKIyZFdRd8vQ6gbRRDOLyXHwagR3NvhR4nCZRxLEq7icZmbqNzmCx24JYw5vhl/B5hor9Sio23PKCphluEfKsjiaT6vOogTZOBqVzU7cpg/JS2L2lZka0ZHLiBuj5cpdG3poOZZWxmdCJM6TuPZ1OR4g2eomjs5uIJuGtxNCU7fiUNRLlolzccaI6iR+NPgzhs+m5oZ/3MCHQ0WMPZWY8+JzOYFX9k75w+uZey6fhItnnwzvAlMpkAxz3Op3Z2XNPXM+jRcW5N4+poKGAcZUlntKm5bibuv1OWtzcCv6an8webEPxK25ImI+LmUVVuZWKcEdNF/aNJexl9TEA1dJcMEFETd8CXDVw8xop6BfHHwQIIDzOFF3REHOV7hIWGUqOtqDg3+I5R/SIXmDUu5luEGJdohwcVGfySceIaEeUBUWCnEXWBdx0y0iW8/dS1fPERn7XuBwFW7QkEXUWadMVNCU1/aX1uXBs4Q3eYNBU5DHoWcAqPnAHMX4F3GM0+KvG2g46wI5jgxqyL7DhZgAwQELi+SWNr1vsl1mGLBTJzAx4kPO9YmCG+5zgeVwWWkY1YUwGIyzJ4h1vwyzp+GBj+xLC36IisAmlUBeOSscRrjhKMkUAGHfcIrn9R5DNq8QwZNDxKoKqxjUZ2y2Djv8AqE5/+AQhLfOdst4Tnk3apdumDimxf1DYMDzKtEv8RUB9wp3DrDqVcFAE0FhHrZbiOj6FEZ+VSyd2dU7lSxRmCuL7qoPVNVw/cG6fEsjBdb01GJce8sNEuHLUGM/zM6/qK8AITljO2E0ROAjtvyMZUf8A5GK9ssioKaCuJuGVgzNS3Hy6uNSy0WxBc78T3CCFOuYS8shG2xC9M2witf6JgTvpr9RX/Ij4vxPpNTaPSXMFpHnEtxS+amYw9zRUhsYoivJm5T8DZowz9Jt4utRLCjGP7iCiv7SojxEOvUbcpQV9VL7IGoJUPkMRTwSnUBPf4nKcwu4UTbliYz+SUbsPqaeSC12QUwhKgsHPJueSTJ9zNlT1EYAfEUtwdCmKLSy5rhLNpO48b6+FguXgFDGBxddzBQo9RbLZoLqNcW3CnHwRhrcSK+WPw4nMYn+Q4jJEc9IyDzM07hYtzfKGF9AlFFmPymsxZmWJORgyeAsjbNroYheezR/UUmXW20bmqxirdvIwf8H+IelzqLBWPwTACOqsapU8RziqlDgUfSJ8wqhkgGkhga8QsPYh5wccTaD7Yw1B8MJxCHwEPCE7jvJ55fozuwEuYncVGsY6lkTm8QnhLYeviihJHnDmW6BJTRGHU9twgNAqFxcEWwdDUv8A2lRGi/Se7B+GJqM1w7KhGpmFo3diI0Txk7zD7Ea8zHiWdRwhuPw/AlWx+d4cUF+ImpWzXRK5ALsX+JTEbcZ1HnLtvOi41r7icwyQ/wAIiXKC261+JiKS/D/Ern+B/iDKIamZ0Nhz3FYb27T9TBSnkQsD9I81MLr1GnthxKjYapwqq/Q6uVA1/cs5W2D8jWIfBNIQlanZCQ5TBp/M8b+Z7fzOq5VHMh83UWW9TKVc0/CGHM9kxcK+M53HAilBOBnZBT6EzIoBB38OmNTHmNTA3uVthlYZxBziN3UXhna4uyKT5YnT5GkOL+H4cQ/+DMVrI9XkiWaSEtccRXNuwcfcAgPOFXaqDqVKGppU5C13cSbFlXmYWk6iVv75dyhxKfhBEK0qYrQ9x5XcNX1yeSAOM0mIz65Ye5Q5VjKxK+AQGAkqEUwpC/8A4LRzmW4jsI2J2wDVxKxw6nLLqbEaNcQXUEx3CoMqDtTefBQusa3f0mYE8sxbUW2bDonqi4xqYrcRiZjmXtQWly6b/MM7gXMTyTw4uXcwMy5lDKKyz2jNfCpUblfCqnEFUpHLzLn+KONykVXUcDxFdnM5RyOcXYJN4/Eev9TzTyQ26nmBNk9zOKMWWIAgENjZgZH4MuRkdRN9GZCu6rU3enXxcv5EE2QSbTKWlVM5iFGYg0zEzJwLPHTtSZj0iHl9sHYLm1bivLCBZCHwac6FS6gi5l9cFsuEqVPMppMo6PvE4fSLHxA1GJLW4IlrZVWDUWFomY6EF0kSPGwPwpAcRJQmYKcRFfNwe4uZcuXF8MjmNMsTRjdwfUodjPYeYjGAifdgYyNb+SouwuOWY1yv3EdXuAf07h69Gaf3E4C+dP8AEySHncx8WUZuXxXwCWdQ6J4J4JfSHRBHR8UMuuoDfUo6zttAtWimgg3+ETyzyZ1mG45HMLW1EOmBsw9QeiJdwIR0fLHot8SlG6ZpJgjJasy+trKK2JI7bxFiZiE8iYE3V4msDTzARBl4uWnmfDK5qJeIpzHyPg6i4m5YcTwTwTwx6Pgs6iKxKmPgAocRwrBjlfyha59aLQuNbFyffhMH90tx+SFtfjD8H3lpW3AqB2BCpCPiVyHkYhMBqJ3KlfO0ECCBmcwIYFwXFgYcwLMvwlfAeYwj8S5lmEwlZhA7VwTUmGUMXPtQRhHOYSg9jMtSuHPKqM02SU5uB4lkvcwwyyAnBcAAMBr4XUylXqdTj4b4feZ2JR8bksR+JRjApTzFDKXpxMWiIkGInxWZtEgfCpUqVGJ0fyM6/faBFYMcBKsNAxkRgqXuj4PxwjQ/EJpfhhFHoXx/kII5lHS/uEcA4Y48F/8A1aEJpDc5g/G87lrU5hKhbChuCTLRBXU/6ItkNpwGiXcuYi75jn8iGtadQnnNy1yrp79St4Wh9RecXaa+KdgmJH4ohzztKG/t1LEmPwY3+p5fcovgNZ5joXeWIS7n8yrxPuhqO4O05z4QxEfcoxdRcV87Rhqc/wDzUeRLncTZaJf6cJAlFexaax9HysBcLSUJUtwrML5pTBmfAqDC8SLdaaruJfnPMpAYKg9v/gBAzKgRw1Am0EvFRGHEZ+KW8UpyuPontELG9kK5qoKrmx2XqEVwfxLH+YYAUo6ICOXpWM44NTKYKg3E7UFW2BwT6U0B5mV5ISDI0wnP34h9Es/omKjUKY55mfbIxKpvqMfMk8mGM+JWErgQxM2BRAUgzKnEEYanMRxLJXllMzlp/MJNXAfzFbwhMk025MWcyqBD9TN4W+41xEVmlE9V6MxNqp1utlIg19MQHjt5jKaCqCXcImGZwoFL+ZpCG4QwYjmKxN45FQEa6mCC4nNHh8evMp5i2Mo0XCB9ykDbMA1+uc19S1Ky6gVT3AquUtiypUqVKlRUDudVsmcjmY2nNTUNkCSAqDjwv3B5vLHHEbQDSUfJtLk2M0bI1fwCiOmYp8Gvgw1HcxqNSMBsIy65lPENyC1cdAsVmJ2gZHNfUItmMrN6VxEDCiZ8QhcHu4fQSyGteOqI6FXjhHNaxffxYCOyojL5ZbTSENw+BKYwiz8DzD4BfUR8sIFzlZa0ahn7IasunaOD578QRLmkUTqIrWKZipDR+5XxjuY7+KhvwTBqEdwu6hz7ljCC3g7hQ+o+KHZmMsxQ4lm5TT4Ez8cFkUOI3cdw2+DO4x18EYCinjMzYhmxbsy3iXAfhCWrADVgzMiz6CouqPuVMYR7vzPCQCV1vRHKSbsuVFEfLKnMfcAAqlp5lTX7m1eqjwrMQX1FBiNppCG4fIQUfBTcxwdGWWgTwgT+mW4kEhnlphZ07m4igtWoFgc8UJmt11OzC25peKxKB9ypXNqo8AXkazMbNa5TR6+LP1KPoRQYqvmdaXUr0fUoaTyfkiXLd7iHDfmUZyPivwp8H2iqWbgGFUZWY/DHU5xaa3MrEvSINCDAxcwLmJZNyd/qAUXpRArGrG1MIT/qn+ZiHRv7UcKlvaZBTK6nrDLGGXq3+JiEmxFba87nGZzBTyRHkiOOJwHwaEIbmjCGJapricQXVRo8xGAPlAM3zqC01iY7YXC+WYDCLTvmPOKA+2IC5ODqEglcU43EAq/5j4/UnJAGjLBbC5UyCMzXdmYf/Nw4wFOjLBlE7ArZQDWFmUN5Jnn4XgxU5xKOoIkuJLtzep0Inwnw/DHU3ll0ksawxNl8MvDb4gJiEHuSH1jen3GSJeW1/LKm4Pw86lvP8yiCBLDG65eJvUqhhmIJsZbmGrq+pZpNwRcEUrYo7yRoT7myEIQ0ygtmUshpuYZlt/KIMRQRfaYIYZQ7S0GiJ6RLOzgj3WS72GiFxph+WOXhGP8AyalxYsPhIqC1vBBarQfyn8LKSZJ4uGLlBuXFiBo/9yy/VUmGoeSOXLskWMSL4F3E5I/n8dq+dz8HU3jTe5weuYexm+Yc5nhKDz/KHQFR2qXiFpwEXleWUVNNmpVNNS4c18CdUVyrwV6l8rubfA2QFBmG9gChHbD4E0nHFUs5mVmBVfBFUCkBZggiy8Q8sVtsfiyczuVX37mH8z9TSap/catRQwJYNfwRrvVlzOHr+j4XLzCBjVxLkvB/dxCvw/ZG0OYBaWZvmKCsOf7mx5JKelWaPOL8x0JGkPJqKYfAlbimsEdwokI5IFsopGGV8ExNoCxti4XU0XMsA7lYVC7gxXuLSrzFcrc9bgP0kt++YC4r/wCjB90asPp7muLEOvT/AH8C3FcUuMhFx1KZqjuEEJzi7g7gmoCuD4GofAtKlMkbRQcsu2ZzC+CDLMV0L9sI4AH9z6BnIyzlqmFBx34jKzvMfjFkrmAOCXofb5/1L7m2vNLiZVFhZf8AGpZPFCUGSKPqWTnHuHJ7/uMjsftPsl/U8eQTCUa18LjxZguGTKVmYZFWdEcMx8NR0Tn4M2hmEXhWDWssa3F4J2ltzI/EOX4fxOPR71M2HPEBe4nRzxEWNVHizvniO3sn8aY5leZxGZNS0buWS34IY+GCcwsljBSNw18BAdJa7+PZ8uBcUpfQ+Uf6tMMOq/Bmg5D/ADCwNm4txeeZgA7uP2stgV7gG8z/AE0TwqcGl/uK6Ftr0S4EoKHUq2Zp9z/qLj5/qlkX3fEFNefoTEL5fiXA8MxafB/Fyrg/6x9eszPj0fk7lzKAzUsuVOCKEy1FxwinEqgGYIw0jdGF8RvctBce8StT+Iyq93UcjFFMf0iXxFkjosc8wlMjOmcHmfuErMRGWqG4fIfBD4pLPUQiQwcwfEV/FUNF/wDwxuXHt/EZOsWVp4GvuDyz/wAQVIUQdOO4BYMDBVKlBak1x6jLWfCo/bMymVaa1lS8XxywgnljM+W67j467YaM7WILQaDRGeWiG/vf5nF3X8//AGNQYXX8S4XND/MuHZGHMNTSmVR+GCsu2Aw2WpawsPUY1IFtJGXj4Gk4wgY+GiZVEzVc+vJNhzNzTYMwt4IipyQMkpRd95+xNfK2PZzFD4jubR+cnE1lSocgZiHSZQhuZIniVAVBHTiEOIYKiteJUt8tQtZv+kzt/IEtzA4hxiLHSzKvWwTWtDc1HZr6iooR7YQL0cTBQfEUpvkxr6EPurgdwPupQSoC02Ny8rTHKzk/LECnX9B/M+pl31Mx7WYk1dyg8YmRNPhsgo+YnU5iLFoS3uKKYIPMrXEdsk2iUTmHUwQzqCUZwa1NLGO18JUNJ3PEN1qSs38xvK5fB+pNJlqsktVkGDM1H4HxE1+FoxrIV2YqmoK4llxI4ZhmaI8vjjBggsm/xGm8+Iv0g56mkhslLMafYQbGucZgUil7iCw8h3GrZq2HFaHnUo1je3mYQYO2b8iYo1L488eIDxko8TABoxLjOh/P9S+bhoifmIJIq8nRD3FbiFq+UtxqXHdztr18AxGPyBcZCpe5gI9zJEGdSaFTGZEeCc/EJpgNEzcraKAwcsz9cwBNDPEFU6maDGWOhemO2CvASk9mNxlCvMv5qfx/Amk5mqEdwhAqLnUOyWSU18aPnB8U5SUSRhapMdP+qPW4cl8MLMJp8w4jOS/mA+y/iW0UrkZnZMDnzENe7gjKrSmHVjRDoTlG3bBXc+DvbqXV2X1Di7Wsw0bn1IPAZYYN7/4hj7rC9ZzcCG/6C9sumqv2TEIZxBVxIyrIY3mU/EeMx6ai41NoMYWppBE4ysdx38PMJbC6iEsIXvEzlvXdQ5MF/BsxL7C/c7YM31Lg8MDjBfwh8mJ2hHmm2mGjCcw+KIF2ggMD46wV8DEoTcraGgFfFHcCCQ7hoX+CckPHJLDmrplWy/8ArKHZzK0Z04gcGgvEP8BMT7pQa1CotJZjLVW7mm/0wGcMZZgHAGF6JmAyS33LI1bOGo+mszBbm6MTgJhA1t7aKmkdwQTHcXUNwzimXSMdTf47bjBpiPhNR+CoMfF3HEBYDUQEAuYV8vwwHfuNRxQRS8jMhPMcNXFC+VVQUXTctzxHaQ/+UKLZYR2zIjAqOfhcMHEcTBhmpZEm4tYnRPOCVFqgmEq5U/8AMzR78u4q3XovcpTR0rKy+gytvQ9niNRok+zEsVMQTT48xcL0/ECpA8zhczsnVMFaioUEXmK9cQJRkmDSboQgOHwO5tD32MriW9pl6FfOf8wO09skboGH+n+I6QUxIlTeO4W4StZ3A5mvj4Bc6JvPE0RlHNzHal2FvEvKj1yniZ4yAcRJti67QJRjSJZ7hYGYGDOrqGT7jqkORLVayQW0NsSqhDfwCLPgFsxI2zKzAonMCAMoM0IFSrsfEGFWZrkLmTa9huYkJz1Ecso7GBjnGDuLzyepWlB4xBkiLsSpwSuRL6lCCDwmyWWrJdDSXFYpGOAzbqmUluIC6G3kwhRadsN8U/uZxt0CAoAoLjWeHmbux+CX/wCkOw8lIoFMlEVC1dnXxaTad5SzCpHM9wj6xjrK8xJJFC9MXvEVSGWWmIvFnKzlsLEZlxKSbHMwdxa52SDn8cYNXNU1lL69JsO40CEGEc5+NpqsFbUEs7MQxr+4deZf4m2BFBknPwBcw3FgmCFkVMRxBcuvNZlQ4DzHEL6gWki2mn/Ea10jhuCaCsLoJk50nOB2Dpf7iitPCpRX4E2R0qHmgJdWBFbA8QMNkfEpwkQ2fiMZPTqjwG2U9RvygaCOqm2lmKrd9QQspW5iVgWmbNy+E7irzKlZHsjMuYq+BUKJnhGuYUYAww1hmKlBVqVWIYxiCsIRa5lnBAObxGrx8K+b44z+WC4J+1C831BRC/zKgrghymWH4n42I4CIYAbdzLzEguEPmA1RgN+Sdu5kwIOobmpNIF/Bj8EFHqbmXBGx5Tjx6nPEZtzcy7FoIEx40ZeaceBHttMAWpO9EVLH0louN1DAFOUwmRNBgtS4KAVJrL9qDuvxeP8AeNZfiUzaV6ILP+6ABf0j+1xM3AG2BHRLImCWEcZQ9Q24SrIIC46lcEdywwi3UPRMdww7w5JLBabYlkW1S5cmWi5+JW4cwWZ1M8Bbb9RKbhp6iZmI9fxOhK5R386osQ7fE4SpZg2DGa9Rhs0xpAx+AuodQ1B8QVlmJ0vtUq4+fmfUaozLLL0nB8B2l9D9SW5teY7bcIYTfMGPxolaiJM0DwxHebzFy3XQVAKPyiUdt7ZazGYSrtl1LkqYE3LgcHimGHkP9xEW/FEra/OZkSvgofuZVWqwZuDYFy2OMRGaVNsqaPhYY20nIQSciUnqE3DmNTkgPElKppmRiMFHELEcbY5vBOXxyX9wXcPMNlPxDnEcEcfXwBhczQQXzYYg38WEBiKmJpUq54lkMibn4y2xLvEOoMIcwzrLFw7ZRDRzB3T8TDZNV35lLBMDgWeFJyFx0WEYYuFP5GN433UFxAVLn9SivplUfqRw9svMFzT+Uw3oC2NtFwtKDL268xsYf4nM/GANU0wUuvQTTQOpyp9Erf2Fy0o/eEbpEcCkgfNMCsfMqbi9eZR8VhOYSLiphBqcUF18zCb0JhcVxNw2nhloSyxErrMyZmLzLvcw/wCG/ibjKhKC3MEPxDfSYMdfEHLyg8zLcsX4HMIJoZspNMeMyr1N5lhrMBNEFipQc1AMmZ0NQCSyoIiTbLwSqUeIxRxAI5iDf8I0BN+IZE/zK0v8y/y9kG7T7nOH3OJzxGWL9TEu+6ZZYgwELGCgXqAj1LlyUqaYNCzhlPsP4hoMGKdyrRqWw1nml3GYh/iDcF/KGp7FRDAK8Rn7XxlYZVV66opY2i03BXfEynK+0bpVfzRRWB5hGu+pQLYOIjRAhMyqZxi0x3M52RawRZzKbM2lle4a3j+T4dbn/Vw4+cFntNPSHMmfufPPwRpmFXMybSsTeAbZlO0KwYBVqNsSlZn4ojC4ZEAWZQawgwKuTm0tiTKWh+/Eu4k4h/61mEi3DxMWTfMVc/3AX/Wh/rDBeV+mWhHgdEcKeIcxBWdg6l6dMHcu4bq+Jw4cgalwIjQ/uXMKriVoOBGXYyAKYHCl8EMAv7l79OuIm1coWgO2O5juKU+51FXl/PGDS5pxAkOZ0VXUTlmKdzNQirzNR1SqgR0BFgxeZmLusxZFo8xVeKVsc/JUCY+piwV4lZZwh8kKIJoZkiHL3Fu8svLx38OX9UOd/DMw+c5IaQZxLG4ihJkHEQCtxe9QiY2JSH5lmzl/lFAaV/cRUCoQUub/AHMiq1+yGn0pQHJBpV67hqwUNcFOYpieyUfxRR0oaE9Gp7iURHcqFkq9ykhMu7aI1+iCptiXTar4gSp9S4xqCqk+jF6dOmF6j3mZSF/VRS/dYUzv6CP0voRUZnO5Z7RTzuF8NLUqItUqKsTljDJdzSo0lcwwa0sgMb6qcZNojVkhR5mYjNpaIxx2H+PimvcGZT7qDJm32mL7RWZky2bYkpsiZk3Dc4opeIojxLIR0jrpMEEK2mQi0VUFmpakYXtcwU7C19xtxrkgp4eYCrCNWMzdvqwrsvsyR5QeluPKXaqJ1Yc8PrKNQ9u4rMPEKZ8KMuXm78zIZfUozeJcDjmYh8vicsX0IyhspBcVDeJaBQ5jYcGnsjreROBT25rUum47n1kryPal6zic0HB/UdOqykxGAmeALisMPwIfv37hti3cUcRMYnPl+CONjpZZwyx8TL5jZcQ0xAoYNZiEATOpaE2lyiOk9/BhJxesxDPYQxHfv4KyotDG/hxMwtx4MxjKAxDUTEy6IbGGx2x4AzgYriYiZxhpxb3cFd/EqpeLiis63ASGDm5WrB5iDp9Rcobcct+kUuoId39MyDn4nkT1LBXLW6iNpKwK0lnjmBB1Do8TniY6tDDOcBsYNBxqNnHO4Dgbdy3L4Q3NPGmK7Ku6uK6p+pbbNE70/mJmlD6PzDC/EZjKA7jEOOYaLot8dQW2mvcMLAMbSsp7xN7SAZUWvgATIQ7MRAp1HcyT8W1MzxMUahrEmO5QwDFw+E4QuETuL9E4K1BTXib3hg2S0Zpr5Ub4QAQXUwK+OYjRAz/Xwl245Ub+CqmCyMbQTLowu52PJDptudTAXl6lvB5nkXrCTkPulMfiCpV5eXMmTFXdU5SazKsDnzmIpZLhBRntcytlKdNzDCjOI+anKT32zmUlkct3cI0XoEVmAeSUlNMvMpQOQP8ASNl7o+0ZKmMGUV/Y3AVZfghqWCxiLD6LgabV8NQeQPSJnvCUFjqnXHOYA0rcwLpfcHzPLqHUajgllMMILTcdoxay6lZWoRuuOqsTMVAsxe4uOD+2ZwY7JVWsaoodMV1iKYuovskyXqck/ihozU1YBScI/wATNRcxqn/4i5GgmuEbgMbmVvEGzdbhq8Rm2WgtzlFLlKxKBFhs0sFDLHtkSwJzzkQ6JwlrJkhcC1/MykQtRxUPFhwQJ8VLOr9aRe4eCUEK6hhNHWcP1QOX3xKIInELLxqeC/hDWZTeO/j4NY3shlDK6fbEty9BpmqibIjDLXwbHxELd6MsUNv5ogLT3Kcu2AlM3X+8KNmvuY/byTN6BxaeJ9DN6DkFH5hNZbq3fZhRCu7Rc0HHncu5vaZE7lroI5CGYlfgEMdZlThEGCbEml/EOEURhuM0OIdPjwmFXUrwQUi4WHqOCY+1FYNtTd8Ccs5IEdue3s8Sg9pTUxCk5DD4KdYJVrnTHZnEzRbEl3aHDFN16opyBNSTmJM+7ggqPZMjU8jcVaC+ke0D05RgVs4l1vDF4S/cwiLln8JYgrs/7iNAERxcHCGb8T2Urx+I6LbjrxGeEpB/EsoW4GjWmZlFDxNzmM4Y3+8x572rc9Sxco4DDWyRTTLn+yXV9wrxxy/1LNpb2twFhqYBSUXffU0Fe3LBhSD2Ig1aRzS9kFPcrcaKdxTBqZYQslxhfLFchDPKbPL1FIoaRhHG64S67A05viESooQh8UQdTUgDl3NHmoHKCmDE/gmPq/v4Pqb5gLdcu5mlvIoY9srXiYswKvENvLuf+BhHpHF6lJwV1A7X1HomkxMpimbuBtSnhiSvIaYJAW43EvevgWhl2yxzM2oKYld2auVvTFWQtxUjMkWS8oTuPSGQWDDt3xBnTAGHGhcSXbMRAxQY4JeCC7+ORal6HHBApfLU538FQcjFlpiTlhg4gtDmEK1F73MC8XDkmRWp7Kd4xFrCZ7wEMzU28wNarq4HCAC8eyIjcSvTBiGpszF1ZK+Ah5jogw+5i3Kl+5mkR4czf6ipvX8zKarzrzMIovcArI0OvUXld/BGaojxEIqWGpcXY8zKH+YElXY0jYE3mQcamIYhsCMOqDIMYyWxlXIdZlHKowmFoA7vEpvheyJDb8Ge5yWosAl4m9DOzFTGvntuGyrzr4Yh3FqDO8IK3OznA/1BjnKxxDkMqFuInMGq+InRY46jmB8BAFD6pGOh09wRpmrZdRDCGatVvqYF7TBCb8+2Id6ruLDfwqoK/fDW3R3EGKa7Yiaq0pg2uR6dzNw8RZzHeURzgS0ylotQwjbE3LbJgkdpLMo9xQrgjIKPIJjFjt1Gxai/4pZqnrbErFh7MvgtXqKmfrz+ZghwsOT1LnRNtn6j4N/FCmJW9PKbp0o8QNhVU+5SYLaDaTMQlHlqAsC90YYmZmyLq1V9XRFaSUfHmU9udKzLUfMYoN3DQTJ5ZfedIJkEbCTmuScIZ5ZgFVwyxmeD7vrzKZ/EeJ9pFfRNA+4lsmYGBsltue+42CVWuo7qKt6OY3cUdjEPUtJl/MREpg6LOoPB8S6yH8SXL9RmtaDjuEIpDrEE7xHUusYja+Agl5DARVm1Z8Q5hmav9QGvThYt6PK4laEWZktyvhIqWMgFeoOG8e4c3XsYtTTrBTM6Kn5vGKm4WB1EGI3o+mBpFNVtuuoLtbVhaThOwgRP1sKAcziCXLfCQ01bPDOEBx1DSVc1+ss/juGhVmi+JWg/EqHgRZK0uUAmuIrcShZoGBY1BWsSlSqhhcEalmF3ADuB1wIcBdkltIAe4PFMuLn7F8bP7hMYDDrh+kcGC+4KpdYeEuMTU1+4QusRlmG/Upr9p5Z+1EMrKs4M2G4BuOOC4iMqXWIGEIlikBu4suJmxqYy34ztCpdGWHL11L2X6jXWBqYADLuAq6FEWzFZ6r9EzylN6mkOqZJGvEG9KRG4UjuXRZYrUYNLMrK0GoZwG1PeZSDyW9ROHSQwQ3LMs7VMhKaF6qMmhgJc3S5Vk5qZ3/hNw8LxBDH76iI7oazCwNjRZxAioZdEG5oVNxUWyXxBpWWzP7gABI3zm+pKYyrqcZhlcqognAmaFrcMw3804lg0zMWAQwvAvw1uZipbSKuo7/cPMThhM+JV+kLSbNkwowWcx/vFMlS95hrbm5UxCCOpiCjuVuD42RGv50ymP7Ipwj6nVcLNz8oOBPudceicvXiDzb8yhP2xjceuc5OHbEP6DCtR4JmuXqDkHo+NdLKDatsOMmcC2PWXvqEYJa0Rh1xNutrMF3+kugaDHqczqmhECpRROx4gOSzdQrf3FHXMwSh8GVK4a4RFSXZdTDG7bcLgxv3HSL8PGDbj2gtqk2gbbQwAZC4LVCViUo2g3AOyOyShyPUNEy6ZRVvukiXeLcBDjDRBgAL2QKhhiK7KdA3HbXQVmIyPJAseZ4yiEO5a3GYbtQ1T0ZQwaLpyfcyfSw9o/ZEuMG640pK9cZfO5aYwvHwC8L2USoTgI3CbzXhlbwxrmzySz91QsyuZPEuLD1F8GLwL6aithxcRsohz3AghqzkynRLdvsjCxD7itxNrWvESQg0tywK9XKuFkODkwxaXuKEQDQVE9DxLWIBgucTVzshDjGuoqN3l6xKWB9zgz6gVtV4Ihgd6lmrT6iWEeCXwvgi59xcMdEm/bowgUFYza6iqBYNxZhw2zN2cMtGqqbgEwO3lEjNsQmOhgyDlBMjAs9TkVMzfcVex0mrcKASyYC3zikMAxAspB4nAo+ZlLWXLC2Ww79zROyXRxAC1+GtRVw2tR6jwxaPsUWOEoZhy3HVp9jM+6aeYAEaCMErAb5QqOQ4DyRpwEGkjFOWr+UuL4A3DRbAAAhRST6VNs6QcoFn1KVA8cCYQxD7rimetcP8AKW9N9jGN7BdXEqqdXZPSBSWIF6H3APRfTEzodO43zM7WkdHricwiG8plb37ihtV4nTjlRyEZ5WcBFuPbKEuRXcDMySwPPMoAgHK0SnQQbWdO5aA5IuEBAWO0f+GYxVSNXBBQeBfJmXE+Gftp4nBgz3NQjoImyt/qWt2HOXDarpYgkUvE0nQZ+4mWC7qVCHBxEvV9kpiyeS4TRYM2sYu5ynZ7zVy+X1hcoCJOsj8RmCCqwxnwgBVQS3DQaEY3sFhUrXuZNh0jas97gNlI7GVaDmoAv0I63jwsy6feVJSFW6vMs0ejzEttHuWt6f3LEUzXcKo5YoN4GyzF2TnMrR7HbC6inBcbNUrqa/BGe1MOeH5rqN07mQMTIG3bpL091r3KhHZZzEawkL5nB0wtnNcbF09QSDHSIGkyTWpkFSgSuG4Iw1mA1Q1TeYFVK9S0EcR1oVeoOIepuD8SgXfUpxV+ZbQfaHPgwbbYzi/qanMtA3+kpbWLMG+fgwJRGBwXHbiZBCq3qB9x11DBW5uo/D23xL+Cuk1DbESqNYzP2RMSaJYGXrpg2CEgG8WDOreUCNA/cTwOyBosLBDL7e3qZ235h3LSOeIMGrPUasLNiKOxVwOZlm8JdTW5VEgAOifcojMkq9S5C5UNTi0IVm8RC5GkNSr+6slZyzMbQEDfiLNviKJIBnteGjogBbsP8yporQZJvA/olXfuDlLwUtxW57gzV8QsIAw/tmSsVi94mfDX2+oJy1A8t/U4AebhVXeBmXd7zNeXlhmgmB+MZkGe6mdWfuL7V8yZfyrCMfnS1eT7nefMkcF6lARmf6uXqPfBARLdB3G3iKI5vMG+V83AsFfuE60hspN9z/sz/aoSeHcEAW3KXK7I6PwZcwP1Eot/D9RBtb4WO2ZaLVeJ2PiAJa492BFqPYz9ADBcv51KWw7kG1W70laNcSskGrjbosrslFKfwZSWsYTpnSApQUeJkXHkzTy0ME+WaOZVDscYlrW0ExFImeIwW56YlxRS15grIjEW3yu31LCOWA7it4pYdENZNEdeC8zJd4zHX2NuZclbK78ywDbjMpRlbUTkT0kPIy1aJcpVeCG70vTUZnXX7gFJlH9y9OzOMRfIdecJyzyBKLAHZqOlv1UyfkklMCtgMtlmLy+4447mWfzB4XPLzK4aS3S+5lJwutkPBDepOrUSB3BRrjzL8rPZjeWg0/iUtTmURkzHFjojSrRy2IbtQvpuBh6iUcvSWNaEmeDYxtmicEzb3Gd5sMMMu0WSgeJp7cThKtN0quy0QkaAfcaEHuK2orGPIjDBqfhQyw4rlWbjLL5sMuAUXI5gtu9EOWq4dy2o6q/CagvMUBe66RwztsMpa8YjHpnEUab5jbIO1qVEFuuEctw5yl0OsqYYx4uLxJY9/wACpT0eSmUtza8TNLlS4aacVxOBBjpKmQYxBYtdCWezhnKWPMvKBjWpQYNueYAf1O8FVDhjEVBC3wMWnbCKgV6ruEBFPgP8senMvomCorRLCG5mc4exBwPAV+5kKN+YlMzVe5fJ9L3K1ttZNROkQLEsQWppZlQB1c8QfUFCnP6wdnfxBzsCEt9S0Oz1Cmlb5iSBvzDIR1uH+blCDSsEbP4FLQKrlWoG4Jzc0qvu4sBxCl3FAW4dSpUEXcD6hbITyQl3+o/9EoXgRaHgQXgyzLVy4QrD6xuG/IQmQoGAgZlGW4XTDigAD3mZDYLjWtf4JkmRAWxdynzw6fEGgocRbTgFuuot2YdpoLxK68qZi6l2uOfmWQs0ntBe1Oekq7bWd2xuUrxG6aJkI6xjccnMoprz4imqxXEpA1iHFKuZqw4pxUv/ANoMNVdagDr7l10B0XXMaotw7Xyloa8kK/6pxQNaXKUN3lQBGDgmj/ETip8mAcvZ5/qLfCYeKplhn3M1UHhxFXVLTgeKlPaZAfpqGgPIl5kPczOSC7C+pYFU8Rku4JST7kbUbcs3HuuCNvG6lpA5YdewbY0HcQf2xXVbgqxfmUBGYtbRAJm7lCa8mBULMYNVuCluGZbw/SVxlPMwH7I8gL1cxhF9xUp/cK7BKLTcGciLHOENRYlmWTVx+H5ZT5e4Q3VnUNVeVVzK9ucxbwM1FEvY0/U4y+cJcVGH7Jyl9wrNQ8l8iPOL1EGdWalxgVqNdWYuazmKDYhRk9zSo8z/ADjBnERMuVJote4vUWVKCMAXMKe5nr/MfnHqXxeXgl82G9JmfypRrLzyRlpdwwc0p1GqGxmLzwwV1kgodeFjud9AlMOie/8AiWVzcuoBVPhcKNC6MQ7SWMRzKWbXUUyN0CsQDF9IMXB15lGhT5ILLdwPSAUH6grfXVShWefzLinzzH2V3CtRx3MQU/UsBxcMDQlTcJLNK4tmD8d9zBSDMtuKdsAHmwSwpoQlLczqPejCmszIDgmAFp3Cinq4OZYh25+pmzD3HHPBu64qJKy+Gcwtq5ozEt2QBrfiVX/sQprWe5TbnygwWNc7SxpKez54JniGGoA6SX5tVTGRU6HxXDV7eo6gj2tse79hBIUnWoUGlabMuPz4Q0kNa1XAo+7/AJgufdMhNuVmzfglKmBoI1RP7jK4fOUmAcZRoHg4YK6LDaRfYlc8nmMatWk4H45eKAW2zLqboqajPMdTVVmUEQlbRX6l9KeLYW83ubV8di/cpY0ETbSeCiHO5SWf4RptPcS4+xcbayHEFyHFXcw9+1S5GqW2H+oWo7lIj4lZEz3RV/axRqV6WqZWObKkCur1FQtjWIGxfiGOFEbjnBOBzU0RasYWFQ2prI3cXAPjB4+0tQF0TnCN90D3HoPzEG7EZsmQZZubVCqplxLwTqACld8R4+6zL+V+47qqSN04riKqVmYd3Gww6hd1BSv6gc7lhX2mGsErUcTO4ExTMpMexX+JSBC4onen/DUpcVviv9TZMDKb5S2KGvuQLGw/aXQ1XiMNH8pytQ3FicxA2dSvBAAA6G2WaPjGo2wDlA3+ilsXfmZh6R2wuAXxeyKFedMDy/XGQvWTzNUblrVOdLBrBz8XW9D5GWzDZDlj2lrviOdTDlc8EHzp+yFtZIKC1ucy3rmVC3TxGPpkOIJ3MEgUwB3h09wFuZSFoBVnCVEjUQTFsCWbA8QscMN4gkwpfv8AEv8A+ozma9woqjedwHJCsGxxMgmX4CBhq2NzynAGq6zcy+LULzEjKhSxLnwsIyS0QKUkA5Ze2vheI1AUKWR90fBe9EHeo1e4YrjzBWdHTFSaaaFIaf7TL/eV7/me2BtNuxisAelRL7BWUGmd0LTJwjyQTKso5hMHYr1McatcRiZ5gliu3U5asSF3zMv/ANSFJ90E1s3cyD9RcAIj6alneKbPEARM7l/5YDPXUqWD8QowoMxcCy5jOIfUzbcEfS0mm/iRxU+5a2updHiFIXlyDiKEUEZ8zDIKo2BZaJM1HuNDimCojctjbRIxk4M4OqlEYxqy39zHRjYWUJUXrRvEBRHJX/HUfirPEy8zxv5nUfuYIpcw+FGCKji7jCqLtmCwByXOilfBGwDJqiNlER4Jc/eJMpGAsEZkAI5JlRDBhUW4AFo3LA3pHbRwExd/grshuN4AFAj6VJnoHFjHdM9CNukeARs1GzXxmrqAkq3qAQrZd1QRgQXWRna5W+P4girj3nDLZPENa5jW0EpTxB3+jtjPgFiUuIxpClPcwQ2bYlXIw2phJWqVBZ5hfxIOWyYh3EbeoRV6KT9QEUO4ILdwhlva45zH7nG4+dhRBYOeoaT1D4WkTc1XPctwG+2qiIFNdLcxgPBLgShxZiVotSXMe0DuX8Cg2K4SpS6A0C/gfcTrIp6BRfmGEnehhjlsAL5qUeND+4yUKUJmqlDJzGo3hxUbgAFp4lZn3Mcw0lIrt4ihpnBg3O43C4q5e6nKGNQFMfcEyj9S8NkbrgmXC7nqVKdjC0b/AD8wWiLcJUJgPRXEKvCZTfMEtceIxW1xHxSWzU3J3Ut+o3WA6YSe0BZbVwoaLTzFyKDqcCoBQR6UpCVbJi+iZtkdsV4iOWZlJ1EpxFKSt2hV0lQAWAqL4e52rI9YmOxQtYidoSNkUoIPYhZsgy5VjoFMtr/MZdfxAxkcVFEMIfJGV4JelXBwqYzGmhC5ba9QVmAzifaVx1N3sh8bYg0RcuoC0aq/F9SmqV4AojUV/kmfZGzM8rKfMKN9jwzz7g5iwIT3iOkq/EVELraaqYHFSU8f+RHBXReobZdOYHKj9+452kDV8TESb4hq1Lu1I5tDSZr3FDkx3P8AogQUBTuYLJdQ7vtgD2LIm/BlTV+eZRde7g3Gupk1m/OpY0Bji5jtJ33ymTRL9ytlIaOPL9x4My1uQSpaqrHcvPawYVr6mfZzghlKRaHcpsre74ghPxG50oLCr1eWP3pWX9EojMINPzFOFi3UqAGmYU9FcwqAuQW09S7QTXZ0RCQYVUwCFGzkYBVn0LZQG9BHW11AzjBw0fcS9EM4luoLRbz1GsiDKllnbYuvc4wi0P4g24AVj3HiLxZiJw0Z4igNDh5mnwYnb8EsflZ58SorHFPMv5fSb7rpQZolZXCGhw8wtKVhDUystF6IIB4hAaHsxUz8AmmB7LhcAievPUp1rPQywOg79R6w7fGyDMWN0b0zHUttiIDCYBw7g+Uc+TGP4jceW52nbDrqVwUphlD0YwqGWvlV4IFxnxRFQGRZmYNPxCXV9LB5oMXT9pnPJqFODuJsLMu9DwHglh/ITW+dxRC7qFdW5c+TzcFKOLlsp5fuWAw2XORkXcagYVDA+LxGAwrEDgLuKun1LwSXsjr5S8LdckGaUIG9zGaFKEVVwoiq8al8ZzFbTbLMAK0Eu8SeWGMOEd8kfCwWcX6mkXmbYZVcL1Kx4OVl8eo5kuTe2X8x3Va2ZlLStkDghN0tlfVwAD/i3LDvWM729CXeArHLzDAzdPJhX2Ee4oj1vuejFzn4bniERbnuNYpli0bJ+Yeqad1Kl93LA8VyorLl+Jp8XpplQlov5YYX6blTqvHEaoVFtKImYltcJCxWqXMY7324jWMaB6qO4RtkcS4oFromZccbixCfEMY6bpGgXxig+4oJ+RzEHMMtXMoL9wt1OLAowqtRrROGPX8Jd8H4loYUNZkCvB11EXVRHBqBw0PELLFJdP8AUv3j8EEvYri5OdR2/wDBEGscMdrnwTiVriLgM6jybwYGcpZmVUY6Q2xxCVOeYClYOEXFcoWYHEtNV+J6/wARLWTqo2gtnFS5tnvBItYmdZeqRZ5xHABM9HX7+o8u5oO5p4EFUiit4MURiXUoiOR/hIJ2ackCUngYGrRbGGeoETMqwLlUyQDYsihqcjq4jsF1XPwxyghFS05VDnkvyljbm7h2/wDdy6GvpEmLLjSjQNfJ4TxMIYUj3zen+4OmbE5CV7ugJxiJLW1A1B5A/Z/5E2AFoZfcxBs9RFOEJqHIF1GhW185m+4+oNZFlbmj7BND16yWVURcA3HF4IAwuDZU6YDTiFLD5zcI6Z7pjzntgenL9RlXv5IxQqhRzvJEqy8ECV9lmycIAcKK1LW1ham42pU3hxLU+Qy6HTcLr90uVPnJKMIAtggT85TltAKQCGC11cDOyKvePX+mcPxvA/MpdPzB5JzchMhZg3XEzkD6pbiZjU3B1K6FjKlmutROBF4ZndxvBt83uBmHDAHZCa1Cq9fGohWx6/1EvCcHUGVcDm/EehNybfUIqzg8TFYruEEQwY89wgz2HxB4YY/MvMdxhtIBkvzBr3bqx7/OuYA3sTNAV2RbapVcisdIKa5JZzGaHJMaNkps4pYo5XpDMXyZTya1z/cWvLvnGsxPZX/ZlyCbZ8zmIFMkPHEwrBmRiDTmKtk7XruAwEOKS2aTxtKea3E3WPuGbLWAgMPLBzrsgsQUOpzAfM1u2Imobzj7l/G4SNOVQiE3V1AyygB1Df8AlGjDL7lwH2b/AMTiCzOCKi57uHIClWr/ABDjkDqGXj9iBp5cRA0o8THVDhyQBu9eI2VtLuYjlByOJ0o/AboLeoA0cOYhh9w2Qv1EKteIE4vqNKYvUFQvBzm9V2Nlp9zUE9MAC1hsuNISsS2t4lCwbfg7ClmPcq8asGAFVYaWXj+wQbcvm6ht1N4s08zFqlIFTrvLWF6GY3POjLF5rtmKt9TCNlmjdMVcLcQLJjq8xQDB8QFTXRNtsuoPoIHmDVRB3WZepjD0alpzHA6eobk3Hl/UskqkvuKg1YHvTOlFxHcxHwZEhgCZPJDfmAarUDCdyymDb+objxT6nm5UwZki8tV5lGNB1hHOm9BnNEAC8nmXVDpqLWz8Rf8AolqI1uuPqYEHrhcocqpgr3HUFqBLzziDG4e4TzhfQzgObsSlC8olsJrsMvsj0QGw+pTuPdPtqEA+erSizXNkuaBmfahqENSDlilSHTCMQC1e1lM1ZmbuCQ25e4XOuzNYoOKS7gEsHfRaeRQNjVGkTDUHHe5jL2L0Rq0ACiWId2X85xLM0OZaqWR4zHZhYhG74M8HEDLQOHmNTcOxqZzLXL1LlGHiXU7bj4TB+mWyLOYI2pjiXJ3VjdQXgbrccVW8Qbj23Rl4yi0OJYlKsgYjHcWTOqmevyJyiLvo9TD2aH+pnL813jE5slmWWUTjy+8xr40zZMEV6S8NUVFoeQx1qvlmK3Vkwb57KxOQFXZjMUUjVyD9epSMHrLev8JixU4xDO9uadkwiwaF3EoG1XUKUzIg1nKM0tDypFYZFu18XNVrH9tFToBhXku8FQfB9ogijsXE0Im1ARFUZ6uLsr6meuRzb8y5Tl6jMYZYLqFfgOyXcLygH1cGpDRd+rjm5W1WfqVXD7yLZXXuZGCVvgUymcVbzSKqomrmHk1qUothG2Dlf7Q6aOo/lKLMmusUdRemCVJX5Ed9X6hcMhlUZ38w1OIqO+UAQ7c0tfcwlBvH4gnuoI1mxlFvCOmDUHZU3ZxHUCgZG2BVWrSlFtOMJeDLNPN+I6ewYGzV6blKlmWdIWNX2/xHlP8A54iT/X/hKs1m8KbmFj+lLma/X/EXKP2V/UUgHtNILOBuDWauiMopMpl3gN3HmZXdRgahYDmA/wALlLHQD8RELqzB9QV4PpP7lmCeoAc3zLTr8E4cvEv3j9JRrBwRDZk3UpZ/NDKhYNz33Dm4OIVL1xTmzUwZyUASqJgZdIM4RYv16ljA2uq8S6z+7gPfTK8QcNFSuH08o7h61yJzHwhNipfGBtzqYeTDiRawVWu06gna5FheU/wJVtGVEYTXKNRjlcdy1rBA1lJLuUoliBKLdpb/AIWNQ+6wF4D6mLKPJBsI6fgiSsGObIQDTKsXNzBlRqYEaC8b5mFcMKSsSzZ/JEkO/ZB8EqAS9z+Shm+c7uBpP1aDcF+kR3+kw6fqV1AHFjAZ/T/hLtft/wASyqxSKWYNDFKdCxhyb0EZj5YIrOD6v6j9/iGJBTydMRaXLpO5bP6CI/iCFclwXFqkGUZhgaOQOee4BtqqMpkMLpH+pwAOuI+FbQkaVjBAu0v/AMkF7gsLYqZ7mZtAgksXRfSGNnwiswQq3DWT6lG/3zP/AGzLlWQuVn+NoBdFhvcbV5jDUymulvvuUwU8ja8xGCkeFBEOTZ1FJreeooW2N62TGuEcGWG1wAxXUvjMHF6/xEqzK7uWIzW9GH5jSHDOV1Eq3KuCPHMRdxD5SVZ6l4AjZyt/c+0wYjJ8B5gfbg7na/lB/wCxLfKWcooUsHhiKnMNLuWuMHZLfAjxGHylpfud88qm9h7gdjjhYmcj4Kj2o4tJQYMPEChjTzXMS/8AUwYV3XEvBbMsFoO5c0GagpbPAcKJlul5Q2X1DHKz9nHaq64EdGzCiK1aTKHKcpylclM2/BnZOz7mBhwK3MjBFEDsaTIH+iXINHnKUTwYzYUvoj7uIG6h7QP+M/5mC8wicw32w+y67jnRjV9wWWfngKAXhiPqMIPX9Ss38Q8ZZMGY0KO5T0Q5amS3iW6tOK3ZMEjx6jgADOzMLYespQRi6uqTMF0gAi8wKX/SUjotkFq9Obb/ABGGMrkqwhUlvvtim2y9xyAFv1Esct8rK2qv1uaKc3sgw2YTlKIIXedzqfuU5IrvEpncfNFVxPcIplfuYn8ZR5lD+4UQw+5l5lPaU9srymZnuX3aZkuslB+41jL/AAglGcP9wueFg3FFmoweA3cLkL9TsJeqxGQ8ixTQfSG2Cjm2Y6DCtkuUo+Mwb9lP8TX0d3I7Z6P/ALHNcdWxr/FiDv3nVRELLGLqMvvcMHyMFIw6iLlBpjewBQ9LmSD2pJrAfzPcIVlhEEB4mfH4ISTh/V8MAIuE/DP/AD5/pUrdZ8BLWR+YnLRduY/BeM/4ZRme0qbLzXh8LA4/Up/4lW9fUuqqY63smrir+KVlwZpzqLYBeo0bMMSr5dw7tyQNibeSFOzBiACU4sc+oomSeOTMu2M8kbLenU3S/AFvpEA8osW0W7zAsRTcttuCXsnk/iDvK/Eqv9IjvNMwdMHPozm0VJTOcFQwrDtEIAZuDan7JhqPSRCgUSxqBv8AVP8AzIjqYGcD4jVf6o9z8Qf4CALtOioDhJDOJhyy8QalCjhgFRZK8URvsPN8zYbxUToRa7rM4BIdj3XD9wjWvlzBhCpvrGNsnm595bz+Zc7/ADAu/wAzxfueH9z2fma8uNZnkRk3v3P/AGY0Vg9wXF/3B/7Ttv8AM8j8w8v5gcpfi2CObjBV/wA4ax/aO5L8o6MXlTzos8xQ2fSmWVXypqwkbaZo7kBV/aV4H4meAKCMAqUgnEPLC8vEyAdxzNM+BjjgvGYLEj9SzByzEoX8JS7R1s2zDF/nR2VYHJHlZxWeKmV0mJVoVTgiZVfymDf9v+Z3P9sB4/llWn8phyb9py0v2mxhjyiHL8p5B8GZDwEWpFYg3nPi4vh+Ypr954P5iOEtcNyrf8y7n9x5V+Z35ngJ4E8SeIlfUW6mfM9pSf8Aan3+p/zErOf0QEzaxPK3HoZSu4GoFlOpXqIsJU4QCPHL9EayVVbLr/xK9K9TJgxMRFZrECaLnUVj+U4aXOQJSsfxC/jvE04+ybYH6hPIMmJYrhW3LB/fZc3gmWckOZoljHes5cppA+yAyq+yXX9yGbI3aw2kjXYqZqsQum4+Z3poyzKMn+Zu5VXgZm6+55Im6jyLqed1BO4Vt3cTdx9xSh/MdAx7mDX7hcDmc1NMoixaA6gH9Klqsqu6mmEYaHH4jRr91C11HC/i0TByynbPeUpZRtMUrK8fGvco8ykASkzYle4DuAhncWbr8QD/AEl/P6jwUhVlGHI3A1bf1NBX6hQ4Z8Q5bvqHOPxMmD+JbxrqoWDv6gbdI4R5wwOlE8jKb+k3rPxLyknolmMT2hxl95bRS5zHSBBreboizmsvASgj7LHmN2AuqhZr2jO1g+THaaMwRKup7lDQXJmYKs+5kn9ojwwoa/KNCybWebhlq+pSVOQ5hjZ8mIneA9yGr1laSBbbIx3z6la2PxGvDzupjq/1GqhCNAlRKP2Sr2/plNhfqLN0VXUq5PxBdUmACEo5m13DvgF53Ntyv/iN+31G3f4mL5/Evy/iW1/qcLuvUodyt3mWf+Snn8SpP//aAAwDAQACAAMAAAAQOg7EPEsE+lpq/nmFZN9Lw2lLesKtbGCImFNL3VRM9h9tyjm5N69y/wAhaH1Q+qP5/Kfft9GW1/QAvc9fkDkR6Bu2DPEJK9ZfifcSvYUKHCn65uoyd/8Af2k/vCaWhv1U3ek3KHQ4jLA5D1yxfPZxVU4wZfV9/jl8VXYzYtKInp/xfcX59C1YWv8Acop0rzezU/24lryLsn77YodaBFnKs41r96pTo2/GIHU9HvopLLxRYw7nTKfphtkRe0ZNphKefE4Eu3ZJ2E1sn3tLS1rwUwsf6dXud4XpIbsKUb9c8l+XqH3MNhQpybq5dtDJdcNac4xrP2R9O8WgiPByFtS8HJU3rcp8A6v9LDb8Jt3MXg2ZpvAoMxigAQvpE74eWPxkim0MiTCuaSlE3eEWYEzABXCa3mj4YyMIdY7ycCxmssgb+vT1GUC2kgaDnu3nhDZJUNPRjGpTIoQr3Fk7xNE/6fAfrAWL+R8UhTE9K5dBSyEvtycn0EVcgsBC5Z/1Tz9BcStY+0Df4bhaWpW2F8BVwX/djOSiMCv4HpvxVTi1ugn46d+UGo7/AHBdIytiprbXPxTkUy3Jz6jD11QzjJo4A/8AJlOVl6jl5vnx6z0XdY3sUm+w1ilQoKZVKhZH1+W5lYnjL/zoVNqfuQnxs1ntVQOfdls+iPG+TIdPZqOddGdew2f+i3FwtB0XYqDj2y2/l6djFu7emEXLRzm4dVmnwi/xhcSUa8iBO2GnHZZRfZt6C6bI5btN/wDNWRlae5kJD3gA9psj3TbMKGUe0vjdmkygoYhiSsQzlmhDYzkObefPPFQFCShMbQplSx9UO4AiZu+MiR19yezcBBWzryvQ3R7CxRiPRYXdsY/J2S9dkkhYKdEhsYF9OkOysD/HTFuZhgwrbjfb4Hc6bJ6kIS4b35ZUrvUgOYwEZ2MFWN0rabGaPSjE/sYGOF73aBVy7T0JGO3LZOAvt8ea62PPeC1v4Pu4tzf4JlzMEgznRuzG+U6PzHNhgTkah02Qw+g7BIv/AHFPVUPnoY6r7XtEL09ZTvTOo5jd3XF9gwonKTqeEe1S4K0h722c33u/6ylITAKeM83H8B21dR+KTAofsefnuL/yH+X9mSGLjXR2VtkKaEHifjDlM507BJ6Fy0l7/aFdT9mONd/jAved1VOiaNOOojVfd6dkjMHUSD3462H95cg0Tof4BpUld2ajRiFhhQlZsEMlVPOBOI0Y4lMH3JUPNrzCiz3+rg7gGSnCUccRA0/3o4s2kkOCSjTQvgl1nf6X5sw62wsJLhdekrL4BkG4A28MyLpKLUDGsRHzkeOuuTyDiEhbZqgrqBQw7K3WHkWk6MIJnLw6r7/GI8XeL1VlYnqvAfC5taMTTqwN8vPJGsZVDER9tvQhCSgo08NUOYJQ5MyGS4LuDgrhXgbJxEEnwQkJ2GyLogJViUAYyNstjNW2f1Fq8AkgYzUZlZn44zMgm+HkXQkx4La/r4dFJTU6zVbFBPGgcCzVqS0OqMDs2uJth9N9ycZLpDu38vTbpOfbjrAQf/ctojX6fxnzz8GX7EIxLHBEWfD0nNwLtVVy46Id4a1K8aTKJ32Cs1WleORQ5Tn8f8Bcrw10uh0OFAkXjGffZ9lEkhTukCt07gj5OR8zFtI5UG1gtbqR8ZVOeE64CwIRG+C6LOHWnrQtgFpRGsz9T/pO3gKVwsUCSaZLF+jQNywyNK75iJU9Tr6d1HMaZS1SSkrabe9I7f0GqCJmtf4l/emVcwbRvA5tetSsx//EACYRAQEBAQACAgEEAgMBAAAAAAEAESExQRBRYXGBofCRscHR8eH/2gAIAQMBAT8QXMSwwsD9YNcL998JzhOkPN2B204OEAnPcbumy5AuD9y8kTPpMHAchb2wYwwZ2Fq27b2K8LtngluHqXeZYBxkJjrPDFy0tmH6Rn2QgC48lL1PNmT4sQYSvQhGZMncJnreN7sevmz0lu3wT6h28fkh+oRs7lqCcsAOM+4Y8dbNfqS8gJZ9WbL5G+rtp5AOoe7kJ0NucJ11lLBepB3OyZvu00/5hwpEJi3uoOvch/NpXeQPLc0v3kb7byrfqV5lPC3o9LLrywnU+FiWiGD0gBxx83sWn97b3R7+LyHnxC+o9JfgC/CGyg1vpx/N7vLLIRmZ5i1acYjerwEvrJcR7PsLL1aeYwb3caqq/wATA809qni8hP2sAhDr3xGMS6D5LE68LbyXWJHGMNdvC9oE3zkawD/yBwer0jks6t+a+2VXW6iBl1EMawn9BPPN6SVXLdkoGQjxdtWb4gX6PqwYbxCYkj0j5fM+QW2Y5I3mRZVzI/J4sGOhsOdsvfUoEgGZ2x6afWx3v77wStD/APboFdvYz2Bg+B34FBraX+KUGynz4volhKPvy9+ZbDnZA74hE7YaeGT2fEnwSyStJLRsQHZG728t9JHFwv8Ai4XiBHBm7BscTu3HGwnv7QBktiw/89wHZKdebAtPgJGB7PhI8i24az1y9beSwGz+cfldD1HI9nvFjjCRwuwkbCZ/F6gOoeiSU+rgiB5YByM6LJDeRqRIfFx+2B7kV36jmPWySSC/CaHbBxjorOHS0yTBRXPn1BCOeybIIb9SbB0kjAvb5OkmDIyQeYPgA1jdffE7I5vu6dO2H1d+T+bOf3/uF5ICGxEhz7giHX4jNuT5nzCD8yfcEDwtPD7vwSmBT7L0Q8QLTNPhHMPXw3lqTjZDprAknnyeXxswx6RaQFdHZS1n8fia+4x4ZOou31OAcLjAQEBA83mCCMLCduXD7k5IySVH3BMNbaklVhIhFzxIySPHJWG/AmEhYEhIWgROCAEj6Tv3P5v8wD4t8yIegeLIcbUbW1GyuPV+CF+EJCpesfV5REoGh4f5fmBCPp/m4jD7sFCNEHX1Mr6k+C93bVrdvNk9N8S2SO/7vaYU9TO/c4bEU3myxNvfxjCnLqbeIWPzbHIEtIY7YrI3kyCPRGW7sUvcvOrwCZ7ZNIe3mWUg+ozwtXkEkeZGGkNfFtmpglSHwlmZ4/vjP+YaPGWi8ueo8Ze4lSPe3hDax8DTGS9ftGBgPGTH222cJx8xDZ4DwWykk36wvfLT8Z20XY5x8TrsMBkFV5Y+yEHbCrN+VPM+DBwjzE+o5d+N+oY8TFw+LtzqH3n/ABv+7HSxDApz/Wzod/1lh23Bus+4cMgcFs43SUzt62W68Xt8e4G9uZ+nwYkTHIfiGz/VLBDTYDPpL9eI82Th2E9x8ERbBsi8/P8AFgn7f9SMvu5BHwNLQB9MIH4pun9ePnfh+GeRiWcnzbzviBrPFmcvFuSfV5ciPI6P0nSx89LT34F5FxwnPXzux8Fm6f3yEbHYOZYYX4gFIH8xxM+213ZMxffwy/CuwniVW9pmQsy14eI17ecHIReBYepDIjCIXHC8rcljnwR6PufX70/5/wC7OSd5LCkTx+95DsFJGf7/AN2AsTf0ELLJmJO2hvLFNl2fgSzLhEeXDZEjdk8fHkxExxHmDtmyREA8tHTkHM8j+fz/AH8w6awtEgDOWTIr7pK348/39YZh/eXgIdVfzHB4Pg/AfA7eGF0jxJ8gDMefq8IQwS75eOsXvEfER5uep3fnXJ/m8h4jwJ5+pcG+P+zv+5AB9RGkAawejzIv7lt/X1c6/vbC/pBEE4/DHmMvOSDsclvKyPF9ExjjE48OwXvFpKB8Ms78m5eWkpfX+/4va5+sjCzml2M5MHjvxD4WXM93tufiBWXr4YO2bJskO3ctGPwbk8BJeV5Rew9xw78eDBeoZD4F7sscWT1ktMg8kHjOXTs+42PovDUunE+iwdE4AQj1YOF5kjzHxTYOxD2XpMh5MxLknyHbOJr5+OlByyZ45LITZOyKcYb6Sfh/idMH9yx8h/e1vU/v4sGh/ewiwvu8iy5N/Dew2c11voZ+v9/4gPMgw9WJ5g7Ke5yx2BPi9Pg/ytEPieMO/Ca2ZF4x4+Ge71BjPG1kJxtWh21+SGe41J5ITw+INnHzsEcEuPuX4nfc1hXRgGEPKHtm+Zk1vRLlrPZg2TT8/A+STXv4M9XuWGD2PEdbU2dgevcwzU2c7/M+3A/T/wCwXzpu48P7/FtyLr4kc8B/dt9rOl47uf6uugP7/wDyCPqx5R7LHEnC98vSJxOn4PwDBB34HYZ8Pw37i+i7LOwHsO9boWTpLOoedbJ4lTPUMTTv4/uS09QvJ/zLdWt1Yf3vFGDTOy6BPgOwTNtehYp3/ucIQVuNJzbxJCfaxrdzk7wzayf5l7eZ5L2/ieXnZ0dGLGbkT482nI+oPqFC60WfI7DHFs9JyD3aGsIk81gzYYT+E53I74ma55tDSyIufaAS4xdVYHAd+AuGyWnSdaJhrsyTFkg6t7EuyxPtz+laE3xdp3Ipvp8fpAPboZ7tbxkzr4BpkeTdIPqBeMrORFijxHuyzMHRtobYHY02Q7m2DMwvEyPqOpd+KphIBr6k6WHC+qFIl6x631IPJd3A8/eSSZBu7Hf2RhW6BJPHmfXB+4Nm7IpO9/8AI5zCZYjXZndds+wt9EKGkBO/AwTGHt2p4vEIDVkPH+oZ2fAg9jYuCkIbg5BevP2lmj8cNdQn2bhvwIwDyWmsnl5m2LRWom5ebFpHmc1c37m9jXJjgzIhWDgRBy0TYPQHn3sauCZF0WiR37s57PqR7UD4dmZ28x8Quh22cZG8NkNyuvYHzPt19voleSUMZPSTO27PXWBmRbTFpeWXXCXQ+L6r2TshFXLI48fcVc/vF08XmBZNch4fifTviFD7+7akDff8/wDc1m+f76kOHP8AN4gG3iXd1bazcvxRKbJON2TxnmLOzJpvVw8wD4IrUtfdj7iJmw/N5eYeZbanmN6QBB9Wvcj5hPVvtYQnIZr1L4TchvNz/mTxDg2sNZHmOnT/ABL4H6WaUNkutyCOOyGETmAhsgPMZi8hrk510nR3UcnHRxkpD28YXIzIuC8+JQJA1+NPqI9ZIwhjYZ2z7TvpudXiHRGwzEeEmwMwvKEIa2cDyd+SpjdMS0IS+DH55bWon7z2vSH6jVIJ4jTw5GWML1Jwle23K9VtBq2a42eDAEC0tbZQfNntYvBZ82M82Hm6ILd8DaPYD3M+Zq7Mybx8Dot+t9U3iqxYOMpPubQOW6KyyDv3I/8AWSHgJnosP2hQz3ajaeYjhiZ5kvbK6sB7bfDY/K9BiGLecYePzYHWdZbTPMxD0w8tkU9EA9x+cO8P+UQ4/iFfJkaPM8hAnCE4ZD+BEvSWRP3nB12yfvkDrZbt3sOjyiEuvnzGF+MriASCm7/f8/8AlksB7APixMIb1LAkQB0sE8QLY1YdTxaepG+jCLmT+MgPEYS0v99wmO+f+/1/P/cI7eAck3zD2Yt83I2MJWI3h20JFTZd/p8JC2H6/EbNYpHc7AwS/H4/vmc9PUBIvNZXxIxCnH1PTk+Ce+ID2DubAe/qR4/iRfNpWui03viTA+76WbYOEQ53/wBImbuft9/r+8usm77J+5npa8jTly2ZcXhDd8T+P6QiyIgG6by1vYuuWQwZJNe7/f5kPnJjot+AkLdv4+IDvZUlnu4e/wDMpwufvJvNvtti8MpNPmPRJh1THAsXmY8t+fYsLbyAJAusUfjI808T4gT+lpgP4ZKppn48yAO+XNljWAY8SeFvE8T7sTDJP1SZ/r1dFJHNIF4jbsslCVcspqbkv1MNXP7+ZXNO/wB/Ev1NmpLp9SDee2Lb7XD3MsbmlxRsUQNYC/Db+EJ9MgcQmfrHXbDOuS3xM/T/AOyUDAek1gMjzGdsuJfQkSZdWQ4Zb4j22IeNvvMsLyDcYObvbDjds8csB4itAlZuZHTxPsJKslGt7Y4hHmX0W4nTM/1BeS4UJ24wJR9F6RyddhwLlpiZ7IaLv7/+TN63+IL3NZtrI26GAMW8H78Q2WjkfjajXAtXhDQ+VqdYGXTs8uRxyEPMJ7kfU4dsPWepdeSNfZDlkekufdhe58i3KtQGEvQfEJs3k2m45aRniNrfN+X8JD/x/wCJUxJHjkBj/CRGP8IB5/h/9v8Axpe7IlocmUB7seb/ABbg7B/N+a/VHEgSmtmGPAEk5l6E9kB5nomWDy2/uA6t02eHv8Shi30Qk/8AkulFHdsfH8L+ogJh/CLxdsDIB3/r/Vj7vyQ/EflB8Ifjd/UQ6+AfhZ+EB9RP1wy83YCxyIb3L1IPOGf38zc7qQeaEOEtpNj2/wCL7bJtfss/CReIt9owuM/Ah6ufBfg//8QAJxEBAAICAQMDBQEBAQAAAAAAAQARITFBEFFhkaHwcYGx0eHB8SD/2gAIAQIBAT8Qs2safCaL4i1LOg53KAF1CKHEoWssVvOoikgDUhGu0xBy6aYTB3Yt2PmIhdF03uDUrvHMpRaRhKg/DHeCX3TMzmS7JZZYICxcyah2IC2lWWzWZbKOhXEYuCAMoStw2rGTikszxG2jU7phQ2y2i4jq0iOYEjC4gZZiJdscQBlglPOWDvn7QBHgzNU2omBTR95RMN+YZg/KAUMziYKgYEKIERB9qXDhDNOvEcI9I0iDbilaqYDiAxqIpmUNMohlsQ7NHMSKr/Y5nPvFxDHVGiI6Q4Y0AxFyLe1qVJin5iARpjzuFFazyRPTLdXiP8nvGm46yS/W4hvL7f35mIKvHtKCIiiUNVKSgpyeYWeD2f3KL5TPKWamGYYtwlQTn56SnzBSS6aBLTIaAO4aRjtVzEY3GG0FnpgwVpKO6+sViMEjoojEMNd47E/9li90vylx0H7idnwQAUdDKuYzmai1REVRr8ygIN3AQPn2/cxkqWVMw1TEC+IgwTD1fuONujlFUOyEAUxMzMU9EAUggeJsBm+48GXQWqCeZc3fpqAFKPzG7vEVqrEdO5qZFfnzmAAn8iTQxDWQoixehJqV7nGczAr9/r/IHaUa3L2O7RQtgAxLWDjiC9bi3EPIfj581ATPRXfouXACmNbAwNjUUp12nuRGDSXYBEwOn2RRdD9oBcK1AK1VTPECHCLYTKIt/wBiRELitqVDbooBFcM75AgN/YfV/Uwgovll8wIzAO0ZYk3NlSpgvJFyJHLMDkl/NQyKxMOiApdMsSAh7yiECGicunRi2w1cZiHf59oKefn2nLBEm0y1AKvMUHEM9binlERjTCjnModGLfvLuIFuOkIbvDsS8xzoJ4INgVNWu8A1FNjG0idKyO/G/wBypawmiMiIMuPRsGRO80BqMOkIHLXzxAuX0iNL6R7L6/yOpH59oox/D9QSbfb6QI7DcEXtZxHpx0O4QOzPCxNUJmXg/BM/jtDL3uVA8MRQxFq1LimoI9plO8tq5WEcqgDn1Tz85jOgq7xXx1HpVwqGGYJtEmeGYCnz0nkQ7D7xXiPhccgRFvhjtS1mSNxWKxNRxHjolmBe5hn2PwStbiJXxNh2g0wpMxo1CBQSeCFInmBaX2+e0bxCalXQVsFLYLMymPfRxgr0fMwxmFOIfR7RU3BFa9pWl4YSl76JZKEiEpGoO0W8wu8Nx0Bf2Hp/GWxc2cyu5lRtg03vnwVrqiMh7t3yfyUJuI4l0LEQmFnLfpg/2HEN2TuIV5g4lSkAlE10JiYgDAiNHtB8E7fCGqPEwr2PqQHNbqBbqcdLIg5lA1KuAjvUv3Bd33r6n71MimK8oG2MpY5nmH+zMmOYBxP9aAky6NEpARwODBCNQJGO4ptgG+hGIIlCUbiTajxuOZPWOQdjMGs/N/yGom5QxLovmPK5xGBcc6m0SUdAvcPaANPv+/o/mANYlbsuAuD3TBKghhY1EC7iHlfx+4FiMajOZSBnHRxmOOtQVHOTcKFS4o8TQp+ekEaZTmmahgUlJ/sM30rC2OowjmYjvEsuYAl1qJmkuFh2QAv5z+oiURgjDmHLNQmhBTHFws0xqrlJYwwBgI4itqBTMNx6cRQYmb+s2gWrlzFcxO/QoagzuKmorblA77jrplaIGdnR6LMQmDcqF+PeWSHzcoE1L7egQx8fmHE5qLkeUrYTJggQgzDECZZjZCcRM90WI7m8w5KiUQE5itmK+swy/TTGvEYzRmW4XzKi9phmC3EwioihHx+2UcRysTaHdirLtmfeYKuPzN2e3+R4D6TaZUrxMsS0AwuBzG4AE4whLZSne40Ymiig10K2W0gtxmsY4ijbLNJXaBU7SOJ3RvjaWKU7Kf8AP16zkQJdyyFEqX6czD1fHMssHzzLrqKFGKW1bfSXj6McFxdBlEl1KNQOodLoMVMMkWLMLWWf/MBI6i4i1OyNVFcC6hoOf1GCrDx28fPEBlLXmOxjXAt+l/nEGqNHz6TSrz8xL8R2vKWQS7KzKXUfEMy+jxNym47l5mvRUYXfvHmKC8x5hxm2OnGVGppGOCW3mUVGLUUNpfiZvC2GZNJ3/Eu9qAGYtenaEhsOe0U0kN4YxRMrwKpYAuGvx/sZeIornEbuawjVTcCBro7ncimsVxtDA3jrZTcNRY9S5dE0igJt3HGGAG3nn+xbOn394NEu8ib5UuryTK3TncGi3c1nEWNbfPHeFBKAhUx0OphDrMvtFxMSkYuiCw2mOaRYjuD0IrcdHnpzLxGcJdRcdALrlgcDZL7IRyY+fP8AI7U+fP8Asw1A6NThMGl+kzszvkYxxE6EGSSvKcKKLDMoNdGLhh0sZIW1TaDDV9FiQsaNdFki5iw1MQXEDoNWgjZQKi3I1AyyfR/kQ0B9S/wwBm32/LEsx94aHL2gBqKGRhhXA+JmZsHHfR6sdJZ8W/o95chtLL7xlpjSAuSDcFxwS4b6CO/EowxisjQMZQS76bRq5UNTjMumNiLiC3ERsJkGE0mPyS0Br1hZlZ5blEO6oqUKIiWO6NuWWwf8lGoekVkWGoFFYNYJYgwtVwLlQxCXKB4hlUeI8Q4QYpx0Wa6cQNo2mI7JkQh8yyXwkoU4Y0uiCOrJt2vr+ifQPf8AcRoL8+ZlBk9PY+XDCpf3MvVwgVpqXXl+f7MGUfYjHCv1xNZbfEHEykvi+v8AkdzZVs5xuBcJCLFmuiCNDiCQ8TAmR6K8RjuYgXG6laEeBAWmxxEGynl3Ijy387wq6mYCX5D/AL6TuYBsvtGl/Eop032fn6hzHz59pSVzNhaFkSrmW3z2i1hSMssksAEN/wCdTCjd7gWzK1N0lmFhqiOBMmYtkJW8w+JcKFiaYIkISyswrgolGYnJEbSAtS3AgnlxK1iEcy8vvvBZmXQ3F1v0i2NygisVpbg1DX09pRZmUbw1Qm4Sty2K9D3bZHWcSxqI+8BwQADELgGYJGNJHW4xilxNLyQLCKlTGGpV133/AOShSxTEZ4WbMY4VNiAkTSBbERVQoQTwiXUCckEFSzmJVViC6JZiK7YqwMx1SqNzgEFg0KQHMPKJwlkqWG4vrE4/sVk3EIhG2PEFDcvXInEwGoI4GUS3cdEafeWIu4hgxjM7mFNpbxlHh0Cm1hhgmTJGpZKsnz7TZJt0iC2Ubs+nMyWyrYhTMVNwleoHll8LHeHlG7cE0olTRCZlcYUqJRdRoMXBLimOlMx0lwb9vHaDgxKFiWKr3hUhC0YlsyofbKvAxkXY+YgGCUsiOEXIneaMqYFktsA8ERTUyYYadk099EGGxvmZFS1DMkSsMRFZlHNzyExdq7zcuCW54iE4nHmBEHOIQXK/KGIcfPWGwhl5Y31xq2xauNQ37xualh3jrmplhmKxTUOijdLP+QAgTDO/Bv8AUrB9Vxc3mAw7GJMy64voy75MRtsjGsS1dpXZEKEsLqMmpssQ2PtDhyjoEffz/IgZSjsg30ipon2ZwG5jignMbYK0umLkZczAQNhMrGGvzClwy6yuPyM+IVabmeuLZFgrWMMVALxljJki3904QY6H4+eYA2D7xEEp8Ra5VvtGywKncuUGI78TOLxM2yOCyWtMRYBFwFzHlA7hrWVTUXOCcNQE2QqXARDbAhK3KjTr3mpLTvMwwCJlCs4lB3lrd4FatgI7TKIfaDcqP6kOtxfeVkRrxUKxpgERJQe38I5NxItnnP8AZvLGA0Z+sJoJkwV4gA4I4BCsASi0FS0FkyyRKKxpuYJazhloxENstqN+IjmLY0RTaRkmkYohvYt7ShYx0wfoFfWDUq+esK5cQAHH8ZoojHKzMEPtcya2ESBxHVnMFMFTI548QyJAzcSNsv1glgxZ4lFuWkfbQzS3vDwhrUoFBPCqC3UXZOQR4uUXJAydoGgckAuRy6gpBeSJ1UtOJfNQDTHxiG1/BBvfeIZgWalm0oijgiC8wfKO+ZOP7jxLWoItkO47bmACiKQ6xGaiUxqZRVTziBn20Iwm/wDsURjZktNyzE4nYMVha8xRma8yoLslT9ESrz/stKdssJrZGwu4V5grLSDAv59oq8a/v6hnDz8/z3m3AVEsAXGrW49dYn4TguuSEAErESMr9zoQCWlcRbj55juwlTMQanzEerXeYX1d+ftviO8fioCBH7RzPMFeoBLOZmhhsTA1MRxEbBxLBXaA+REBZEwnCIvlL1rU7oiDZhzkIY8Gfw/WYBBfr2+nmoVuvnz5uVDjbEEU5IDLvxGnMAqhKCmRomafn2hAnEYhRiEtFMTg739K3MhJYkQkIA1f3/kHIA8yx637RmB6wXWp4pQ5MTjIsYIUtVHK0uAtMVEKM4+saaanECY7IDuK8E8ct1RwRMLr8xFMwlwHvLusR79yp9Epmt/nzLCieXdxZphLC92xF2940Ky+dfaYRX7I3UFAczIVbA0NTJ2D3hoqNtPcRXYtxRcGCb9mAbZvqm4JLOgFHc9Shq4TtieG352iXFGGQd0YYVc9oyWzxLMpojUahmqQoqEhWXBFJ6KnnEe/87QqQ/aIv0TBjcHuHvBinfzxNClHHyoq9iFv/ZaP0w/P5iClndj6zsnrA3cOor2guqKlnT1lGcBr55IN2XgGC8ozKrQY94tiFe8oLVnFZeBoRakL8sEymUwYPYYZctc05qVM0liy0cX++hG0YT54jcq9SJjJG7T1hN5fWFFXEmIgs/xlG4FniALAy3i79LhRRVd+YyrkfaELUZdJVU0RhoqK50mEIldZlYzWNcrGvmVKeJQtEsMDVRFWzUpBqIlUS3H9Itg/iUYGYB5ggt2wr00MqWrDKwJrCCr94aErAdAbJhKDfmDCV5hCoSy4MN4YaDgJVdEw5fb+zJHtr/ZkC2BrPdALYPWJxK+/8iaxPJx7JEn9oJCLcAiji46nR3xoVyjioMmEVNlhOk9P7OZCOMS3iVVaqgnES/qJwpF4UP8A7ANg9/5KeHr/ACeE9YdiHBUAUalrY9ZlCjaTOGGJW+y/9inFPt+2UymV0GHorOMvoLK+UsvMfPPK9I0Ye0WNNVxGRSIasueKhux4x/kpcfjCur+ksuQwwpArk/2LxuDNczhAjczw4TMyQ6FvMzMwIzP/xAAnEAEAAgICAgICAwEBAQEAAAABABEhMUFRYXGBkaGxwdHw4RDxIP/aAAgBAQABPxAL2PdhyYcbq7mcOQooVre8/wDI1KnCXVt/FyhMUzFGrPw/MwACBcAvyzb8xsKVOeW//aAJWDPKBs47gp/hgRoQTyZRllIDjIsH9wUP5V9xzsjbh8Q+2RBmeC+/6jKnfKPAACaL/FxVy083tP1HpaefFyR5ZGSaO44NalSwc18mZT65Qrp5jW2RAG0zKV6lKAsX/WZltPQ16QTSjwZqXlniMkgNnOMV/uZl2s27Jvu1uY553Hef4fctin63t/3uCgCYbl+H/phzTlhb/X4jV/LEfkTJMss8KKxqI9pkYTHNRBWcMRfxHj4DFlhKlImM3uLXBcCKSlzWt1ePqMbi1jSJVd70fnn8xTpjwj06fxMRgs/2PqGD3OOOM+E1vMXnbOt1r5eZlJAbFNV9LmBVzGxV/fqVQaRHTL4xBlZqE0agAWsGC+j0cyuBXIlK/wBf7MuuQFow8fuCGpe7Pb6lyRGqa3l9kcKoSaOWL5YVy+oOBvBL7SryCLS7HkjqAOfaEWpF1ph3BhgbxqCsPmXBdhz1EXZphOkbiUCn/wBsAB2XhupcXUedjHGXEOQEfRbx5XHoY8nEgvEF8YahGBDQkL3LzFdljjxuYg/FZt9TnhtCTwbPghBR0NUnJ6hw0YhixvK9fojki6GuFA8ZtlGfku+5cdeIAU5/U3y3fXMq9bQP3E7HXU+dG4Y4Uuz3BKvA7SXpg3lUFh41X7lULCfcHv8AR5hJbTcf7cooo54glavt7mEocMSjZ+pcBGYxjvz6iQUDwMNhz3ErehNXhw/v9QNGBd2/gmpASuKh5QZ93fZqArv8gK/+TGlQ5bb8808TZ6tCbft4vwajt4B/ifrXN+UTobg0H+fmIMV6Rh6YrMyMUnjmWoGHJLKMbQAVi5kA7gGwRntcfxLWHCBRZzCtjQIdL4gC7F5l9xIxyeCYQhc3NyqKtmY1KgoqnS0/DLIZZQr+6Wt6bX7CCoN9CD7POyBKKA6xqhuiFEM0qBb4lZRpY3k/j1CJRuasPEd6AobAKoe8Z8RuDeKPmuCDawKeQVZbq4wpw4ZKf7qXAFui4tf9fuJfosXb0RTdMLDSDYnAXl4J6gYo6jIXdMFy36DMoqtBQq+pUBDgy3CwN33iCG1mCbGG0nQX2f1AuHSk/Eep/wDCALu/VRQaGLyzVW5/VQL4Ub5I2dcuvuUyrFARaNsogwljWyMFxljDVfwX8zwkyRi5cPlvO9S6Rihy8/xK23bN1zURtRfWAytxZDTog9OYy8TAHliA+EHcDxhuv4jiShb9Qqo5hRd6TywPYgedswOAL2wFDOK2VE5rbLIpmSbdUeb3N2L1G3ixKyhWOLmI3xBO5XuM7RwycsSQKDIqlnAYw/uYZxW7fLCRo41XUzqg0WKta/mVKq2zlOGoTT4YTvzh/UKhMzso0Y7ibVLFaLVeVcy35uC0PuCyBxyf0RLlxRQmZZFfMyjCY0PshmZrGcGYSE0aGaqOBUKprZ/EKgzZHQrmVONTOhoqK6RqhnEh3WYIAyg+GNV3Ku2jfpK2MBohZqhpNk36sYY9updamgQuFq5w40fsgHjJR2PzMqboN0jAaNbGFd1LDii+Uefv9xSYQZeQZ/UzUpkPMO5+Bu2QztKuMOkS2dL+rmUfIrtG41thx0QI6uTPZlZBaI2HUytznFQYpVtXTycQ1gDE803TcXb3UD3FMjTEtwGaP4jix/8Akoq0dxGgZE/qOxCRBeIunR5lE3KAHOa/V3EdYoNDLACcaQbpyB6SG6JNRguA8lR7xUoa3vmCN44OH4sj9pESc2aPOL5hESGGxzf8w0b1eJHyChnaRT7UH9jUb5UkcrKFsgU1Uu5Q4/UeW+CK8MmglMWiJB2pgPjqGl3G9mGw9zQBxCzlKRRv+CEfqiFZh0so0DNjnL+ISIgzD8wMwtBXP3M4EZBd02Z4iUZF6V0n3LRG9KqY9a8TOamRwfhZlFk2xl4JssK2NGpSoxNrfN+O4qiUgG1fR/yZSKyl+LwQpIE2Xr/cTLw32+WARL9mu44QbXd5eJaJUfNzqWVxWa9RXRpXzEFXC28Q42zWQuJiwZ4LlUUoIq4jnXBVhFZGsZINUBOFJkiiNjMuqBdsMpnJvmBJWrgjE0ywj1FCO6GWdyd/4iuyUF9dojRHZc0Xft4lGmwt0vhuX7q8Lazt7eoQAu8SXlZ6hU6ABlHQNvUqZGtyfEV1Cp6OLLg2kCqItvcIHFmyJfnmbxEqW7pctdaqOxd33KQ+Z+0vMEtHHA8svuxYuxgq0K8w45Cq2+v3EKRV247GXyWpNL3Du8KVgxXIsPPqUS/EpWUdncrdf3/+xFZDlbl4cFPQ6g4Q9SwNDVNLuHZLq5mzZ9afUfDssQGdr7hH8JfCNKFW2u5dCBRgI0HjVa+MYeYfFaal+Ec8cEpaU3ZlRIVmlhdHy0yhlL0u6OD6/wDNERQoxUcpfIceH8s1E8CN0KXW7GJyF2c+5mgmjj8cwJlLaspctwrL4XFsWDw+YkCt2GRzcQdC8nQt2+cQPBYpQHP49REFGDgJXOXiUgAdWuFf5h0Docj7euIgBQzQW+28wBtBqWgina/xFL3yv6iBCztL+o0wT22o1w0c6ypQA6lb50JlzBvUlYsydzulb8DMzGIwMCQAHDgdMAxvo7lxQuA7fiW9Cact+I9TVgujr9xrpg1R8xUqwy8u/wDpE5JTLmZhi4Al8y1yOIllaioEOUAKCzP3EWDGrRCihrcvc+0cfUWvM46IFYgWLMxYiLKscA87B/bL0t9sLmN7TQbYdQg4vn0/qCCnZg+P6g9TXhcBQ/WxUyCzW3+FErr32x+Iu8heWfxCjA6pfX/Ioz3JfUP6lBGN0N30s26gbQ//ACH0iwAm70krEl1z1lfxKIBsDVyyAsChamSJzZlLvfERw+rszv8A+yxYKLaupQY6iHD8y6QBehUHuTkXHM4vCSjmWS/cCNmofmI25qJqgVf3FQtCgE496DxLLo3bomOzXZfssL1HNW4mf+AkGOlJnF+GZq7Y52RQDYcKUtY73L3LjSrvU7OmxW5SBpll/d7g2aAw6O2MukVaLy5jUBaxCqmJkrsloHNdYb9R7AW0q/8AfzEMVFgvfF82x9MB4LeF3YT43DCNbShdRDhxWlHsvj9zZTGFStAHV1fqIJmLAZKr07ZeIBl6+e/mWjZraUfe4KolBe/BX+4dZ6xP+vhO/sP8Qozjof1BfRHSPQKYoXUsMlrZATd+ke/MRO7SzLqMAQ4dQlQMCxl2eIIpBS3dPcCEAe1yPh5vcuy3kXqnf5iQmF0YsgMFtqx1B0axO29MC1QAiaSJoc1LUsyIhIA25LggNTlyF/8AJkSErRqpqUpYGccFQmwH5HRAtiNHiIx+TxLD+8m9lQ1dO4miqDQSuzjxCgHz1Pjk5H1M8b2n+oVlfAEuQJ2/QMVtXlWlQVH1/Dx+Iny7hrH0wKGVh5++fTKnmazmsK4dxmHNVgmxOeoFwKTrBsiNYFs1XsmInQ8nuKTqsLaPMAhENJENFFlO7/8AkIpALDt8wBcdBURIDiL/AN4mYr5UGvzVRy6l7S9JdhhChejqzK6qE8ooYNHgYlOjGD21XrJLaQLOQuuoAIWoq6Kt84M87l+xjVUGhDikVgLZVp5A2FPGo2MBNtmT4ZqNBomUZj2tExid3569ED2edDQ+ZQiAO433EIoXy3Vy4JohWsDQ5q4iBUfNMuswcsIpd/qNL4UGxfW4CEEXeK+rYjGMNQRkz9/cswSYCvSuuL1HlsCmqPmPV7mWQ47PECTnSfb5fEsZfBx6HEsYTmX4zDAuGI19oSg+Tki57OYQ4+ScCOVKU45OSOgCNwCveVsC0Jh9xbJmh13FdBcyI16PErERKDK9MujgjVc0xTHEtwSmmyDWZjnYql4qs0PzEccvbxNUhRfLKvFIZIVaLTa8cFVDOUKxt0VewSXTrOcRaos7NREADrkimC22HrglaBlVy/qOA3Y10+blX8l0f4Ja0olp5iC2TkE67RLQRGxb6gbsvCOzGDglHRDB/wCa+Ya1AUVpnNof6joEWb/z/jEINHnAyjdtpc3Nt/MqYJQ0Dp7hVBVAReKdeghb2Air4Mbmbxkggq65vmpalBVBuI2prkO/iVwbvu93j+ItY3sHUrSEKuly5rEu2lMW1HFHs798y8GzfAOGOSmIoQQG6dzPkFy2r33yfMfuMbGhn7OyIBzVIfQOIKKtoXK8HFQzAD1xzRWLfEw/NSxRq1K3881HQqWhyMP++ISNpoREajUrD7+EwsuAByvL4lAPQmnxL2EN25zXUckEadnL8QAWsNC2CrZ5O7T/ALcsb/KazY+FPubp0cj5ZUor88oFbeDcOZh6U/iG+07B6B7f7hZUxxo2g9Pr3Dty+ZnmOKm0Qe5YYfMOeRKXJ/5PQxArb8MEo7Fp9QYlLa/iG6KTfmJkgFg2v6llofEepR8nF/hE1qTk6/7KgI9kZXuOPSr2ZlolMbfxBkzwysE9uHtwecXqJxC2Y8n28Qh0ksKLwmX49QwnY90LdeM3EX5ghy9r6x+INfd7ju/xLAlVVMD1hZdH1Klhw6CLWDCU0f8AYGXBwd+pUOIevi+5Y4Sq7dxmgsX1jjRikI+oAh2OiBRfYwf+SLglG1eJQNRqwTkIZXFqtsSJ8qoduk8o2mBpGmf5JYqlHKX/ABDJa+Lq4FPY4H1mORZY9T+mMGmoyrqnT5Ir71EoprvyMIVVK4YlokG1Pb3KhQTI8wURSFzcRRValT0n0/4SUNkFMdni3X5uVsWFaAZYHBW3jzBf9XBtQwJjrMNbbbsUfEfS+IiuGSa6g6mqa/WG6mYqT0PxCZKBKKXNORzqVHXBRdLt+odSaHJ9Ra9ekqNUDkv6/UYu4wMVEWkBk17OxERbKtohpOXA9Sk3HQt+EO/MLJzkG3y9EBYpi6vzzA0WUo0PcDpuSgw5qDq8Rh6Ba3KjwWisgvxiNdao2rLbhaLgXSFMQziSeSUFG+TcoW6dcyppKmUSUC914hUu3rlPfiHPiZsTADhKHKNcB9eGBC2MIn4l4RX/ABmwgfCY8JbYl6uJY7MM2gEqoPmWcSFSiWIWmzx+4JRRgwfl9XrLe47ehWBqSqDbLjiE29gs0RavRUAK6gsccNf7UOBy+AlrN4vrzC0TAJYkWvnb1LxvktMEJ+S/iEGi3Y8vXzGw2eVdV3ES9HO6vHUqIttzaVHJPuOrI28sbYqOCJaxShbO1IJNAPED6SosHUajKtHHEzcJTKXdHiKJjg4KKbUgi0KADPEXp7hg5iAQbXOkF5ls/FPg
