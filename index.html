@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Đi Chùa Online - Không Gian Tâm Linh Thanh Tịnh</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-deep: #170805;
+--bg-brown: #2a100a;
+--gold-light: #fde68a;
+--gold-main: #d97706;
+--crimson: #7f1d1d;
+}
+
+* {
+box-sizing: border-box;
+-webkit-tap-highlight-color: transparent;
+user-select: none;
+}
+
+body {
+margin: 0;
+padding: 0;
+background-color: #090302;
+font-family: 'Be Vietnam Pro', sans-serif;
+color: #fef3c7;
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100dvh;
+overflow: hidden;
+}
+
+.font-serif-vn {
+font-family: 'Playfair Display', serif;
+}
+
+/* Khung chuẩn tỷ lệ dọc 9:16 tối ưu cho TikTok Live */
+.tiktok-frame {
+position: relative;
+width: 100%;
+height: 100dvh;
+max-width: calc(100dvh * 9 / 16);
+max-height: 100dvh;
+aspect-ratio: 9 / 16;
+background: radial-gradient(circle at 50% 24%, #4c1d11 0%, #240b06 48%, #120503 100%);
+overflow: hidden;
+display: flex;
+flex-direction: column;
+box-shadow: 0 0 60px rgba(217, 119, 6, 0.2);
+}
+
+@media (max-width: 500px) {
+.tiktok-frame {
+max-width: 100vw;
+}
+}
+
+/* Hiệu ứng hào quang xoay nhẹ phía sau tượng Phật */
+@keyframes spinSlow {
+from { transform: translate(-50%, -50%) rotate(0deg); }
+to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.halo-spin {
+animation: spinSlow 45s linear infinite;
+}
+
+/* Hiệu ứng ánh sáng lung linh của đèn hoa đăng & đầu nhang */
+@keyframes flicker {
+0%, 100% { opacity: 0.85; transform: scale(1); }
+50% { opacity: 1; transform: scale(1.08); }
+}
+.candle-glow {
+animation: flicker 2.2s ease-in-out infinite alternate;
+}
+
+/* Hiệu ứng gợn sóng âm thanh khi thỉnh chuông / đánh mõ */
+@keyframes soundRipple {
+0% {
+transform: translate(-50%, -50%) scale(0.3);
+opacity: 0.9;
+border-width: 4px;
+}
+100% {
+transform: translate(-50%, -50%) scale(3.2);
+opacity: 0;
+border-width: 1px;
+}
+}
+.ripple-ring {
+position: absolute;
+width: 90px;
+height: 90px;
+border-radius: 9999px;
+border: 3px solid rgba(253, 224, 71, 0.85);
+pointer-events: none;
+animation: soundRipple 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Rung chuông & gõ mõ */
+@keyframes bellSwing {
+0%, 100% { transform: rotate(0deg); }
+20% { transform: rotate(10deg); }
+40% { transform: rotate(-8deg); }
+60% { transform: rotate(5deg); }
+80% { transform: rotate(-3deg); }
+}
+.animate-bell {
+transform-origin: top center;
+animation: bellSwing 1.4s ease-in-out;
+}
+
+@keyframes fishTap {
+0% { transform: scale(1); }
+30% { transform: scale(0.9) translateY(3px); }
+100% { transform: scale(1); }
+}
+.animate-fish {
+animation: fishTap 0.25s ease-out;
+}
+
+/* Lắc ống xăm */
+@keyframes shakeTube {
+0%, 100% { transform: rotate(0deg) translateY(0); }
+20% { transform: rotate(-14deg) translateY(-6px); }
+40% { transform: rotate(14deg) translateY(2px); }
+60% { transform: rotate(-12deg) translateY(-5px); }
+80% { transform: rotate(10deg) translateY(2px); }
+}
+.shaking-tube {
+animation: shakeTube 0.45s ease-in-out infinite;
+}
+
+/* Dải lụa nguyện ước bay ngang */
+@keyframes silkFloat {
+0% {
+transform: translateX(105%) translateY(0px);
+opacity: 0;
+}
+10% { opacity: 0.95; }
+50% { transform: translateX(0%) translateY(-6px); }
+90% { opacity: 0.95; }
+100% {
+transform: translateX(-115%) translateY(4px);
+opacity: 0;
+}
+}
+.silk-ribbon {
+animation: silkFloat 13s linear forwards;
+}
+
+/* Thông báo thắp hương nổi bật */
+@keyframes toastPop {
+0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+15% { opacity: 1; transform: translateY(0) scale(1); }
+85% { opacity: 1; transform: translateY(0) scale(1); }
+100% { opacity: 0; transform: translateY(-10px) scale(0.97); }
+}
+.toast-anim {
+animation: toastPop 4.2s ease forwards;
+}
+
+/* Thanh cuộn tinh tế cho bảng nguyện ước */
+.wish-scroll::-webkit-scrollbar {
+width: 3px;
+}
+.wish-scroll::-webkit-scrollbar-thumb {
+background: rgba(251, 191, 36, 0.3);
+border-radius: 99px;
+}
+
+/* Viền hoa văn cổ điển */
+.ornate-border {
+border: 1.5px solid rgba(251, 191, 36, 0.45);
+box-shadow: inset 0 0 18px rgba(127, 29, 29, 0.45), 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+</style>
+</head>
+<body>
+
+<div class="tiktok-frame" id="appFrame">
+<!-- Canvas Nền Động: Khói hương, cánh sen, đom đóm & tàn nhang bay liên tục -->
+<canvas id="ambientCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+<!-- Lớp chứa gợn sóng âm thanh -->
+<div id="rippleLayer" class="absolute inset-0 pointer-events-none z-20 overflow-hidden"></div>
+
+<!-- Lớp dải lụa đỏ nguyện ước bay nhẹ -->
+<div id="silkLayer" class="absolute top-[11%] left-0 right-0 h-24 pointer-events-none z-20 overflow-hidden"></div>
+
+<!-- Thanh điều khiển nhanh trên cùng cho chủ phòng Live -->
+<header class="relative z-30 flex items-center justify-between px-3 pt-2.5 pb-1">
+<div class="flex items-center gap-1.5 bg-black/45 backdrop-blur-sm px-2.5 py-1 rounded-full border border-amber-500/35">
+<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+<span class="text-xs font-semibold text-amber-200 tracking-wide">CHÙA AN LẠC • ONLINE</span>
+</div>
+
+<div class="flex items-center gap-1.5">
+<!-- Bật/Tắt Tự động gõ mõ & tương tác (chống treo máy) -->
+<button id="btnAutoMode" onclick="toggleAutoMode()" class="px-2.5 py-1 rounded-full text-xs font-semibold border border-amber-500/40 bg-amber-950/70 text-amber-200 hover:bg-amber-900/80 transition flex items-center gap-1" title="Tự động tụng mõ & nhận lời chúc">
+<span id="autoDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span>Auto: Bật</span>
+</button>
+<!-- Tắt/Mở âm thanh -->
+<button id="btnMute" onclick="toggleMute()" class="px-2.5 py-1 rounded-full text-xs font-semibold border border-amber-500/40 bg-black/50 text-amber-200 hover:bg-amber-900/60 transition">
+🔊 Âm
+</button>
+</div>
+</header>
+
+<!-- NỬA TRÊN: BÀN THỜ PHẬT / QUAN ÂM TRANG NGHIÊM -->
+<section class="relative z-20 flex-1 flex flex-col items-center justify-between pt-1 pb-2 px-3 min-h-[45%]">
+
+<!-- Khung Tượng Phật & Hào Quang -->
+<div class="relative flex-1 w-full flex items-center justify-center">
+<!-- Hào quang xoay nhẹ -->
+<div class="absolute top-1/2 left-1/2 w-56 h-56 sm:w-64 sm:h-64 halo-spin opacity-40 pointer-events-none">
+<svg viewBox="0 0 200 200" class="w-full h-full">
+<defs>
+<radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#fde68a" stop-opacity="0.9"/>
+<stop offset="55%" stop-color="#f59e0b" stop-opacity="0.35"/>
+<stop offset="100%" stop-color="#78350f" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<circle cx="100" cy="100" r="95" fill="url(#haloGrad)" />
+<g stroke="#fcd34d" stroke-width="0.8" fill="none" opacity="0.7">
+<circle cx="100" cy="100" r="78" stroke-dasharray="4 4"/>
+<circle cx="100" cy="100" r="64"/>
+<path d="M100 5 L100 195 M5 100 L195 100 M33 33 L167 167 M167 33 L33 167" opacity="0.5"/>
+<polygon points="100,15 122,78 185,100 122,122 100,185 78,122 15,100 78,78" opacity="0.45"/>
+</g>
+</svg>
+</div>
+
+<!-- Tượng Phật / Quan Âm Tọa Đài Sen (SVG trang nghiêm) -->
+<div class="relative z-10 w-44 h-44 sm:w-48 sm:h-48 drop-shadow-[0_0_22px_rgba(251,191,36,0.45)]">
+<svg viewBox="0 0 200 210" class="w-full h-full">
+<defs>
+<linearGradient id="goldStatue" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#fef08a"/>
+<stop offset="45%" stop-color="#f59e0b"/>
+<stop offset="100%" stop-color="#92400e"/>
+</linearGradient>
+<linearGradient id="lotusPink" x1="0%" y1="0%" x2="0%" y2="100%">
+<stop offset="0%" stop-color="#fda4af"/>
+<stop offset="60%" stop-color="#e11d48"/>
+<stop offset="100%" stop-color="#881337"/>
+</linearGradient>
+</defs>
+<!-- Hào quang sau đầu -->
+<circle cx="100" cy="54" r="32" fill="none" stroke="#fde047" stroke-width="2" opacity="0.85"/>
+<circle cx="100" cy="54" r="27" fill="rgba(253,224,71,0.12)"/>
+<!-- Bảo cái / Nhục kế & Đầu -->
+<path d="M92 26 C92 17, 108 17, 108 26 Z" fill="url(#goldStatue)"/>
+<circle cx="100" cy="21" r="4" fill="#fef08a"/>
+<ellipse cx="100" cy="50" rx="16" ry="20" fill="url(#goldStatue)"/>
+<!-- Khuôn mặt từ bi thanh tịnh -->
+<path d="M92 47 Q95 45 98 47 M102 47 Q105 45 108 47" stroke="#78350f" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<circle cx="100" cy="42" r="1.6" fill="#dc2626"/>
+<path d="M96 57 Q100 60 104 57" stroke="#78350f" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+<!-- Thân áo cà sa & hai tay thiền định -->
+<path d="M72 95 C75 74, 88 70, 100 70 C112 70, 125 74, 128 95 L145 148 C128 156, 72 156, 55 148 Z" fill="url(#goldStatue)"/>
+<path d="M84 74 Q100 105 116 74" fill="none" stroke="#92400e" stroke-width="1.8"/>
+<path d="M75 112 Q100 124 125 112" fill="none" stroke="#92400e" stroke-width="1.6"/>
+<!-- Viên ngọc bình an trên tay -->
+<ellipse cx="100" cy="128" rx="14" ry="8" fill="#fef08a" opacity="0.9"/>
+<circle cx="100" cy="126" r="5" fill="#fffbeb" class="candle-glow"/>
+<!-- Đài hoa sen -->
+<g transform="translate(0, 6)">
+<path d="M40 154 Q55 135 72 152 Q60 165 40 154 Z" fill="url(#lotusPink)" stroke="#fda4af" stroke-width="0.8"/>
+<path d="M160 154 Q145 135 128 152 Q140 165 160 154 Z" fill="url(#lotusPink)" stroke="#fda4af" stroke-width="0.8"/>
+<path d="M58 158 Q75 134 90 156 Q75 170 58 158 Z" fill="url(#lotusPink)" stroke="#fda4af" stroke-width="0.8"/>
+<path d="M142 158 Q125 134 110 156 Q125 170 142 158 Z" fill="url(#lotusPink)" stroke="#fda4af" stroke-width="0.8"/>
+<path d="M82 158 Q100 130 118 158 Q100 175 82 158 Z" fill="url(#lotusPink)" stroke="#fef08a" stroke-width="1"/>
+<!-- Bệ gỗ trầm -->
+<rect x="46" y="166" width="108" height="11" rx="4" fill="#451a03" stroke="#d97706" stroke-width="1"/>
+</g>
+</svg>
+</div>
+
+<!-- Đèn Hoa Đăng Trái -->
+<div class="absolute left-3 bottom-3 w-14 h-16 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-amber-400/25 blur-md absolute -top-1 candle-glow"></div>
+<svg viewBox="0 0 60 65" class="w-12 h-14 relative z-10">
+<path d="M30 8 Q35 18 30 24 Q25 18 30 8 Z" fill="#fef08a" class="candle-glow"/>
+<path d="M10 34 Q20 22 30 34 Q40 22 50 34 Q42 48 30 48 Q18 48 10 34 Z" fill="#e11d48" stroke="#fda4af" stroke-width="1.2"/>
+<path d="M18 36 Q30 22 42 36 Q30 50 18 36 Z" fill="#fb7185" stroke="#fef08a" stroke-width="0.8"/>
+<rect x="20" y="48" width="20" height="7" rx="2" fill="#78350f" stroke="#f59e0b" stroke-width="0.8"/>
+</svg>
+</div>
+
+<!-- Đèn Hoa Đăng Phải -->
+<div class="absolute right-3 bottom-3 w-14 h-16 flex flex-col items-center">
+<div class="w-10 h-10 rounded-full bg-amber-400/25 blur-md absolute -top-1 candle-glow"></div>
+<svg viewBox="0 0 60 65" class="w-12 h-14 relative z-10">
+<path d="M30 8 Q35 18 30 24 Q25 18 30 8 Z" fill="#fef08a" class="candle-glow"/>
+<path d="M10 34 Q20 22 30 34 Q40 22 50 34 Q42 48 30 48 Q18 48 10 34 Z" fill="#e11d48" stroke="#fda4af" stroke-width="1.2"/>
+<path d="M18 36 Q30 22 42 36 Q30 50 18 36 Z" fill="#fb7185" stroke="#fef08a" stroke-width="0.8"/>
+<rect x="20" y="48" width="20" height="7" rx="2" fill="#78350f" stroke="#f59e0b" stroke-width="0.8"/>
+</svg>
+</div>
+</div>
+
+<!-- Bàn Thờ: Chuông - Lư Hương 3 Nén Nhang - Mõ -->
+<div class="relative w-full flex items-end justify-center gap-6 px-2 pt-1 pb-2 border-b-2 border-amber-600/50 bg-gradient-to-t from-[#3b1409]/90 to-transparent rounded-t-xl">
+
+<!-- Chuông Đồng (bấm trực tiếp hoặc qua nút dưới) -->
+<button onclick="ringBell()" class="group flex flex-col items-center focus:outline-none" aria-label="Thỉnh chuông">
+<div id="bellIcon" class="w-12 h-12 transition-transform group-active:scale-95">
+<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-[0_2px_8px_rgba(245,158,11,0.45)]">
+<path d="M26 10 Q32 4 38 10" stroke="#fbbf24" stroke-width="3" fill="none"/>
+<path d="M18 44 C18 24, 24 14, 32 14 C40 14, 46 24, 46 44 L52 50 L12 50 Z" fill="url(#goldStatue)" stroke="#fef08a" stroke-width="1"/>
+<circle cx="32" cy="52" r="4" fill="#b45309"/>
+</svg>
+</div>
+<span class="text-[11px] font-medium text-amber-300/90 mt-0.5">Chuông</span>
+</button>
+
+<!-- Lư Hương Đồng & 3 Nén Nhang Đang Cháy -->
+<div id="incenseBurner" onclick="lightIncense()" class="relative flex flex-col items-center cursor-pointer group" title="Bấm để thắp hương">
+<!-- 3 nén nhang -->
+<div class="relative flex items-end justify-center gap-2 -mb-2 z-10 h-14">
+<!-- Nhang trái -->
+<div class="w-1 h-11 bg-gradient-to-b from-amber-700 to-amber-950 rounded-t relative -rotate-6 origin-bottom">
+<span class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-orange-500 shadow-[0_0_8px_#f97316] candle-glow"></span>
+</div>
+<!-- Nhang giữa -->
+<div class="w-1 h-13 bg-gradient-to-b from-amber-700 to-amber-950 rounded-t relative">
+<span class="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444] candle-glow"></span>
+</div>
+<!-- Nhang phải -->
+<div class="w-1 h-11 bg-gradient-to-b from-amber-700 to-amber-950 rounded-t relative rotate-6 origin-bottom">
+<span class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-orange-500 shadow-[0_0_8px_#f97316] candle-glow"></span>
+</div>
+</div>
+
+<!-- Thân lư hương -->
+<svg viewBox="0 0 110 68" class="w-24 h-14 relative z-20 drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)] group-active:scale-95 transition-transform">
+<!-- Quai lư -->
+<path d="M18 24 C6 20, 6 42, 20 38" fill="none" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M92 24 C104 20, 104 42, 90 38" fill="none" stroke="#d97706" stroke-width="4.5" stroke-linecap="round"/>
+<!-- Bầu lư -->
+<path d="M22 18 L88 18 L84 48 C80 56, 30 56, 26 48 Z" fill="url(#goldStatue)" stroke="#fde047" stroke-width="1"/>
+<!-- Chữ Phúc / Hoa văn -->
+<circle cx="55" cy="36" r="10" fill="#78350f" stroke="#fef08a" stroke-width="1"/>
+<text x="55" y="40" text-anchor="middle" fill="#fde047" font-size="11" font-weight="bold">安</text>
+<!-- Chân lư -->
+<path d="M32 53 L28 64 M78 53 L82 64 M55 54 L55 64" stroke="#b45309" stroke-width="4.5" stroke-linecap="round"/>
+</svg>
+</div>
+
+<!-- Mõ Gỗ -->
+<button onclick="hitWoodenFish()" class="group flex flex-col items-center focus:outline-none" aria-label="Đánh mõ">
+<div id="fishIcon" class="w-12 h-12 transition-transform">
+<svg viewBox="0 0 64 64" class="w-full h-full drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">
+<ellipse cx="32" cy="36" rx="22" ry="17" fill="#7c2d12" stroke="#d97706" stroke-width="1.8"/>
+<path d="M16 36 Q32 42 48 36" stroke="#1c0a04" stroke-width="4" stroke-linecap="round" fill="none"/>
+<circle cx="20" cy="29" r="3" fill="#f59e0b"/>
+<path d="M48 16 L32 30" stroke="#fcd34d" stroke-width="3" stroke-linecap="round"/>
+<circle cx="49" cy="15" r="3.5" fill="#fbbf24"/>
+</svg>
+</div>
+<span class="text-[11px] font-medium text-amber-300/90 mt-0.5">Mõ (<span id="fishCount">0</span>)</span>
+</button>
+
+</div>
+
+<!-- Thông báo nổi bật (Thắp hương / Thỉnh chuông / Xin xăm) -->
+<div id="toastContainer" class="absolute top-2 left-3 right-3 z-40 flex flex-col items-center pointer-events-none gap-1.5"></div>
+</section>
+
+<!-- NỬA DƯỚI: KHU VỰC TƯƠNG TÁC & BẢNG LỜI NGUYỆN ƯỚC -->
+<section class="relative z-30 flex flex-col justify-between px-3 pb-3 pt-1.5 gap-2.5 bg-gradient-to-b from-[#1f0a05]/95 to-[#120402]">
+
+<!-- Bảng Lời Nguyện Ước (Wish Wall) dạng khung kính tâm linh -->
+<div class="ornate-border rounded-2xl bg-red-950/35 backdrop-blur-md p-2.5 flex flex-col">
+<div class="flex items-center justify-between border-b border-amber-500/25 pb-1.5 mb-2">
+<div class="flex items-center gap-1.5">
+<span class="text-base">🏮</span>
+<h2 class="font-serif-vn text-sm sm:text-base font-bold text-amber-200 tracking-wide">
+Bảng Lời Nguyện Ước Bình An
+</h2>
+</div>
+<span class="text-xs text-amber-300/80 font-medium">
+Đã thắp: <strong id="incenseTotal" class="text-amber-200">108</strong> hương
+</span>
+</div>
+
+<!-- Danh sách lời nguyện ước cuộn mượt -->
+<div id="wishWallList" class="wish-scroll h-24 sm:h-28 overflow-y-auto space-y-1.5 pr-1">
+<!-- Được render từ JS -->
+</div>
+</div>
+
+<!-- Ô nhập nhanh tên & lời ước (dành cho chủ live đọc comment TikTok hoặc người xem tự nhập) -->
+<div class="flex items-center gap-1.5">
+<input
+id="viewerNameInput"
+type="text"
+maxlength="24"
+placeholder="Tên bạn / người xem..."
+class="w-[38%] bg-black/50 border border-amber-500/40 rounded-xl px-2.5 py-2 text-sm text-amber-100 placeholder-amber-200/45 focus:outline-none focus:border-amber-400"
+/>
+<input
+id="viewerWishInput"
+type="text"
+maxlength="55"
+placeholder="Lời cầu bình an..."
+class="flex-1 bg-black/50 border border-amber-500/40 rounded-xl px-2.5 py-2 text-sm text-amber-100 placeholder-amber-200/45 focus:outline-none focus:border-amber-400"
+/>
+<button
+onclick="submitWish()"
+class="bg-gradient-to-r from-amber-600 to-red-700 hover:from-amber-500 hover:to-red-600 active:scale-95 text-amber-50 font-bold text-sm px-3 py-2 rounded-xl border border-amber-300/40 shadow-md transition whitespace-nowrap"
+>
+Gửi 🙏
+</button>
+</div>
+
+<!-- 4 Nút Tương Tác Chính (Kích thước lớn, chữ rõ ràng trên di động) -->
+<div class="grid grid-cols-2 gap-2.5">
+<button
+onclick="lightIncense()"
+class="relative overflow-hidden bg-gradient-to-br from-red-800 via-red-900 to-amber-950 hover:from-red-700 hover:to-amber-900 active:scale-[0.97] border border-amber-400/50 rounded-2xl py-3 px-2 flex items-center justify-center gap-2 shadow-lg transition"
+>
+<span class="text-2xl">🕯️</span>
+<div class="text-left">
+<div class="text-base font-bold text-amber-100 leading-tight">Thắp Hương</div>
+<div class="text-[11px] text-amber-300/80">Thành tâm cầu an</div>
+</div>
+</button>
+
+<button
+onclick="openFortuneModal()"
+class="relative overflow-hidden bg-gradient-to-br from-amber-600 via-amber-700 to-amber-900 hover:from-amber-500 hover:to-amber-800 active:scale-[0.97] border border-amber-300/70 rounded-2xl py-3 px-2 flex items-center justify-center gap-2 shadow-lg transition"
+>
+<span class="text-2xl">🎋</span>
+<div class="text-left">
+<div class="text-base font-bold text-amber-50 leading-tight">Gieo Quẻ</div>
+<div class="text-[11px] text-amber-100/90">Xin xăm đầu ngày</div>
+</div>
+</button>
+
+<button
+onclick="ringBell()"
+class="bg-gradient-to-br from-[#3d170b] to-[#230b05] hover:from-[#4f1e0e] active:scale-[0.97] border border-amber-500/45 rounded-2xl py-2.5 px-2 flex items-center justify-center gap-2 shadow transition"
+>
+<span class="text-2xl">🔔</span>
+<span class="text-base font-bold text-amber-200">Thỉnh Chuông</span>
+</button>
+
+<button
+onclick="hitWoodenFish()"
+class="bg-gradient-to-br from-[#3d170b] to-[#230b05] hover:from-[#4f1e0e] active:scale-[0.97] border border-amber-500/45 rounded-2xl py-2.5 px-2 flex items-center justify-center gap-2 shadow transition"
+>
+<span class="text-2xl">🪵</span>
+<span class="text-base font-bold text-amber-200">Đánh Mõ</span>
+</button>
+</div>
+</section>
+
+<!-- MODAL GIEO QUẺ / XIN XĂM (1 - 36) -->
+<div id="fortuneModal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-[#3a120a] via-[#260a05] to-[#170503] border-2 border-amber-400/65 p-5 shadow-[0_0_40px_rgba(245,158,11,0.35)] text-center relative">
+<button onclick="closeFortuneModal()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/40 text-amber-200 text-lg font-bold border border-amber-500/40 flex items-center justify-center">✕</button>
+
+<h3 class="font-serif-vn text-xl font-bold text-amber-300 mb-1">🎋 Xin Xăm Đầu Ngày</h3>
+<p class="text-xs text-amber-200/75 mb-4">Tĩnh tâm hướng thiện, đón nhận lời nhắc bình an</p>
+
+<!-- Trạng thái ống xăm -->
+<div id="tubeStage" class="py-3 flex flex-col items-center">
+<div id="fortuneTube" class="w-24 h-36 mx-auto relative flex items-center justify-center cursor-pointer" onclick="shakeAndDraw()">
+<svg viewBox="0 0 100 140" class="w-full h-full drop-shadow-[0_6px_14px_rgba(0,0,0,0.8)]">
+<!-- Các thẻ xăm nhô lên -->
+<rect x="30" y="12" width="6" height="45" rx="2" fill="#fde68a" transform="rotate(-10 33 35)"/>
+<rect x="40" y="8" width="6" height="45" rx="2" fill="#fcd34d" transform="rotate(-3 43 30)"/>
+<rect x="50" y="10" width="6" height="45" rx="2" fill="#fbbf24" transform="rotate(4 53 32)"/>
+<rect x="60" y="14" width="6" height="45" rx="2" fill="#fde68a" transform="rotate(12 63 36)"/>
+<!-- Ống tre đỏ vàng -->
+<rect x="24" y="42" width="52" height="86" rx="8" fill="#7f1d1d" stroke="#f59e0b" stroke-width="2.5"/>
+<rect x="24" y="52" width="52" height="8" fill="#d97706"/>
+<rect x="24" y="110" width="52" height="8" fill="#d97706"/>
+<circle cx="50" cy="85" r="14" fill="#450a0a" stroke="#fde047" stroke-width="1.5"/>
+<text x="50" y="90" text-anchor="middle" fill="#fde047" font-size="14" font-weight="bold">福</text>
+</svg>
+</div>
+<button id="btnShake" onclick="shakeAndDraw()" class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-red-700 text-amber-50 font-bold text-lg border border-amber-300/60 shadow-lg active:scale-95 transition">
+🙏 Lắc Ống Xăm
+</button>
+</div>
+
+<!-- Kết quả quẻ thẻ -->
+<div id="fortuneResult" class="hidden text-center">
+<div class="inline-block px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 font-bold text-sm mb-2">
+QUẺ SỐ <span id="qNumber">01</span> • <span id="qLevel">THƯỢNG CÁT</span>
+</div>
+<h4 id="qTitle" class="font-serif-vn text-xl font-bold text-amber-100 mb-2"></h4>
+<div id="qPoem" class="bg-black/40 border border-amber-500/30 rounded-xl p-3 text-base italic text-amber-200 leading-relaxed mb-3 font-serif-vn"></div>
+<p id="qMeaning" class="text-sm sm:text-base text-amber-50/95 leading-relaxed mb-4"></p>
+<div class="flex gap-2">
+<button onclick="resetFortune()" class="flex-1 py-2.5 rounded-xl bg-amber-950 border border-amber-500/50 text-amber-200 font-semibold text-sm">
+Xin lại
+</button>
+<button onclick="closeFortuneModal()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-red-700 text-white font-bold text-sm border border-amber-300/50">
+Hoan Hỉ Nhận 🙏
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- MÀN HÌNH CHÀO ĐẦU TIÊN: BẮT BUỘC CLICK ĐỂ MỞ ÂM THANH TRÊN DI ĐỘNG -->
+<div id="splashScreen" class="absolute inset-0 z-[60] bg-gradient-to-b from-[#2b0e07] via-[#1b0704] to-[#0f0302] flex flex-col items-center justify-center p-6 text-center">
+<div class="w-24 h-24 rounded-full bg-amber-500/15 border-2 border-amber-400/60 flex items-center justify-center mb-5 shadow-[0_0_35px_rgba(245,158,11,0.35)]">
+<span class="text-5xl">🪷</span>
+</div>
+<h1 class="font-serif-vn text-3xl font-bold text-amber-200 mb-2 tracking-wide">
+Đi Chùa Online
+</h1>
+<p class="text-base text-amber-100/80 mb-8 max-w-xs leading-relaxed">
+Không gian thanh tịnh thắp nén tâm hương, thỉnh chuông cầu an và đón năng lượng bình an đầu ngày.
+</p>
+<button
+onclick="enterTemple()"
+class="w-full max-w-[280px] py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-600 to-red-700 hover:from-amber-400 hover:to-red-600 active:scale-95 text-white font-bold text-lg border-2 border-amber-300/70 shadow-[0_0_25px_rgba(245,158,11,0.5)] transition flex items-center justify-center gap-2"
+>
+<span>🔔</span>
+<span>Bật Âm Thanh / Vào Lễ</span>
+</button>
+<p class="text-xs text-amber-300/55 mt-4">
+Chạm để kích hoạt tiếng chuông mõ trên thiết bị di động
+</p>
+</div>
+
+</div>
+
+<script>
+/* =====================================================================
+1. HỆ THỐNG ÂM THANH WEB AUDIO API (CHUÔNG CHÙA, MÕ GỖ, LẮC XĂM)
+===================================================================== */
+let audioCtx = null;
+let isMuted = false;
+
+function initAudio() {
+if (!audioCtx) {
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+audioCtx = new AudioContext();
+}
+if (audioCtx.state === 'suspended') {
+audioCtx.resume();
+}
+}
+
+function playBellSound() {
+if (isMuted) return;
+initAudio();
+const now = audioCtx.currentTime;
+
+// Tổng hợp tiếng Đại Hồng Chung với các họa âm tự nhiên ngân dài
+const partials = [
+{ freq: 196, gain: 0.38, decay: 5.5 },
+{ freq: 392, gain: 0.22, decay: 4.5 },
+{ freq: 541, gain: 0.16, decay: 3.4 },
+{ freq: 798, gain: 0.10, decay: 2.6 },
+{ freq: 1060, gain: 0.06, decay: 1.8 }
+ ];
+
+partials.forEach((p) => {
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = 'sine';
+osc.frequency.setValueAtTime(p.freq, now);
+
+gain.gain.setValueAtTime(0.001, now);
+gain.gain.linearRampToValueAtTime(p.gain, now + 0.015);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + p.decay);
+
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start(now);
+osc.stop(now + p.decay + 0.1);
+});
+}
+
+function playWoodenFishSound() {
+if (isMuted) return;
+initAudio();
+const now = audioCtx.currentTime;
+
+// Tiếng mõ gỗ rỗng trầm ấm ("Cốc")
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+const filter = audioCtx.createBiquadFilter();
+
+osc.type = 'triangle';
+osc.frequency.setValueAtTime(760, now);
+osc.frequency.exponentialRampToValueAtTime(480, now + 0.06);
+
+filter.type = 'bandpass';
+filter.frequency.setValueAtTime(620, now);
+filter.Q.setValueAtTime(4.5, now);
+
+gain.gain.setValueAtTime(0.001, now);
+gain.gain.linearRampToValueAtTime(0.55, now + 0.008);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+osc.connect(filter);
+filter.connect(gain);
+gain.connect(audioCtx.destination);
+
+osc.start(now);
+osc.stop(now + 0.25);
+}
+
+function playShakeSound() {
+if (isMuted) return;
+initAudio();
+// Tiếng thẻ tre va chạm nhẹ khi lắc ống xăm
+for (let i = 0; i < 6; i++) {
+setTimeout(() => {
+if (isMuted || !audioCtx) return;
+const now = audioCtx.currentTime;
+const bufferSize = audioCtx.sampleRate * 0.04;
+const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+const data = buffer.getChannelData(0);
+for (let j = 0; j < bufferSize; j++) {
+data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufferSize * 0.35));
+}
+const noise = audioCtx.createBufferSource();
+noise.buffer = buffer;
+
+const filter = audioCtx.createBiquadFilter();
+filter.type = 'bandpass';
+filter.frequency.value = 1800 + Math.random() * 600;
+filter.Q.value = 2;
+
+const gain = audioCtx.createGain();
+gain.gain.value = 0.25;
+
+noise.connect(filter);
+filter.connect(gain);
+gain.connect(audioCtx.destination);
+noise.start(now);
+}, i * 130);
+}
+}
+
+function playIncenseChime() {
+if (isMuted) return;
+initAudio();
+const now = audioCtx.currentTime;
+const osc = audioCtx.createOscillator();
+const gain = audioCtx.createGain();
+osc.type = 'sine';
+osc.frequency.setValueAtTime(880, now);
+gain.gain.setValueAtTime(0.001, now);
+gain.gain.linearRampToValueAtTime(0.14, now + 0.02);
+gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+osc.connect(gain);
+gain.connect(audioCtx.destination);
+osc.start(now);
+osc.stop(now + 1.5);
+}
+
+function toggleMute() {
+isMuted = !isMuted;
+const btn = document.getElementById('btnMute');
+btn.textContent = isMuted ? '🔇 Tắt' : '🔊 Âm';
+}
+
+/* =====================================================================
+2. NỀN ĐỘNG CANVAS (KHÓI HƯƠNG, CÁNH SEN, ĐOM ĐÓM, TÀN LỬA)
+===================================================================== */
+const canvas = document.getElementById('ambientCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let embers = [];
+
+function resizeCanvas() {
+const frame = document.getElementById('appFrame');
+canvas.width = frame.clientWidth;
+canvas.height = frame.clientHeight;
+}
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+
+class SmokeParticle {
+constructor() {
+this.reset();
+}
+reset() {
+// Xuất phát từ vị trí lư hương (~50% ngang, ~41% dọc)
+this.x = canvas.width * 0.5 + (Math.random() - 0.5) * 18;
+this.y = canvas.height * 0.39;
+this.vx = (Math.random() - 0.5) * 0.35;
+this.vy = -0.45 - Math.random() * 0.45;
+this.radius = 6 + Math.random() * 10;
+this.alpha = 0.22 + Math.random() * 0.14;
+this.angle = Math.random() * Math.PI * 2;
+}
+update() {
+this.angle += 0.03;
+this.x += this.vx + Math.sin(this.angle) * 0.35;
+this.y += this.vy;
+this.radius += 0.14;
+this.alpha -= 0.0012;
+if (this.alpha <= 0 || this.y < 0) this.reset();
+}
+draw() {
+ctx.save();
+ctx.globalAlpha = Math.max(0, this.alpha);
+const grad = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.radius);
+grad.addColorStop(0, 'rgba(255, 243, 214, 0.7)');
+grad.addColorStop(1, 'rgba(255, 243, 214, 0)');
+ctx.fillStyle = grad;
+ctx.beginPath();
+ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+}
+}
+
+class FloatingElement {
+constructor(type) {
+this.type = type; // 'firefly' hoặc 'petal'
+this.reset(true);
+}
+reset(initial = false) {
+this.x = Math.random() * canvas.width;
+this.y = initial ? Math.random() * canvas.height : (this.type === 'petal' ? -15 : canvas.height + 10);
+this.size = this.type === 'petal' ? 4 + Math.random() * 5 : 1.5 + Math.random() * 2.5;
+this.speedY = this.type === 'petal' ? 0.35 + Math.random() * 0.45 : -(0.2 + Math.random() * 0.35);
+this.speedX = (Math.random() - 0.5) * 0.4;
+this.phase = Math.random() * Math.PI * 2;
+this.alpha = 0.3 + Math.random() * 0.5;
+}
+update() {
+this.phase += 0.025;
+this.x += this.speedX + Math.sin(this.phase) * 0.3;
+this.y += this.speedY;
+if (this.type === 'petal' && this.y > canvas.height + 20) this.reset();
+if (this.type === 'firefly' && this.y < -15) this.reset();
+}
+draw() {
+ctx.save();
+if (this.type === 'firefly') {
+const glowAlpha = this.alpha * (0.6 + 0.4 * Math.sin(this.phase * 2));
+ctx.globalAlpha = glowAlpha;
+ctx.fillStyle = '#fde047';
+ctx.shadowColor = '#f59e0b';
+ctx.shadowBlur = 8;
+ctx.beginPath();
+ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+ctx.fill();
+} else {
+ctx.globalAlpha = this.alpha * 0.75;
+ctx.translate(this.x, this.y);
+ctx.rotate(this.phase);
+ctx.fillStyle = '#fda4af';
+ctx.beginPath();
+ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+ctx.fill();
+}
+ctx.restore();
+}
+}
+
+function spawnEmbers(count = 10) {
+for (let i = 0; i < count; i++) {
+embers.push({
+x: canvas.width * 0.5 + (Math.random() - 0.5) * 20,
+y: canvas.height * 0.38,
+vx: (Math.random() - 0.5) * 1.4,
+vy: -1.2 - Math.random() * 1.6,
+size: 1.5 + Math.random() * 2,
+life: 1
+});
+}
+}
+
+for (let i = 0; i < 24; i++) particles.push(new SmokeParticle());
+for (let i = 0; i < 18; i++) particles.push(new FloatingElement('firefly'));
+for (let i = 0; i < 12; i++) particles.push(new FloatingElement('petal'));
+
+function animateCanvas() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+if (Math.random() < 0.03) spawnEmbers(1);
+
+particles.forEach((p) => {
+p.update();
+p.draw();
+});
+
+for (let i = embers.length - 1; i >= 0; i--) {
+const e = embers[i];
+e.x += e.vx;
+e.y += e.vy;
+e.life -= 0.022;
+if (e.life <= 0) {
+embers.splice(i, 1);
+continue;
+}
+ctx.save();
+ctx.globalAlpha = e.life;
+ctx.fillStyle = '#fb923c';
+ctx.shadowColor = '#ea580c';
+ctx.shadowBlur = 6;
+ctx.beginPath();
+ctx.arc(e.x, e.y, e.size, 0, Math.PI * 2);
+ctx.fill();
+ctx.restore();
+}
+
+requestAnimationFrame(animateCanvas);
+}
+animateCanvas();
+
+/* =====================================================================
+3. DỮ LIỆU 36 QUẺ XĂM TÍCH CỰC & BÌNH AN
+===================================================================== */
+const fortunes = [
+{ title: "Tâm An Vạn Sự An", level: "THƯỢNG CÁT", poem: "Gió thoảng cành trúc nhẹ đưa,\nTâm không vướng bận nắng mưa ngoài thềm.\nBước chân vững chãi êm đềm,\nNgày lành tháng tốt phúc thêm ngập tràn.", meaning: "Hôm nay là ngày thuận lợi để bạn giữ tâm thái điềm tĩnh. Mọi việc dù lớn hay nhỏ, chỉ cần làm bằng sự chân thành và kiên nhẫn đều sẽ hanh thông tốt đẹp." },
+{ title: "Hoa Sen Nở Giữa Đầm", level: "ĐẠI CÁT", poem: "Bùn lầy chẳng nhiễm sắc hương,\nSen hồng hé nụ tỏ tường ánh mai.\nGiữ lòng ngay thẳng chẳng phai,\nQuý nhân gặp gỡ đường dài thênh thang.", meaning: "Đức tính lương thiện và sự bền bỉ của bạn đang đơm hoa kết trái. Sắp tới sẽ có người tốt đồng hành, giúp công việc và cuộc sống thêm phần rạng rỡ." },
+{ title: "Nước Chảy Đá Mòn", level: "TRUNG CÁT", poem: "Suối nguồn róc rách quanh năm,\nChậm mà chắc nhịp âm thầm vươn xa.\nĐừng lo đường dốc bôn ba,\nKiên trì ắt thấy mái nhà bình yên.", meaning: "Đừng vội vàng hấp tấp trước những mục tiêu hiện tại. Sự nhẫn nại từng bước nhỏ mỗi ngày chính là chìa khóa mang lại thành quả vững bền." },
+{ title: "Mây Tan Trời Sáng", level: "THƯỢNG CÁT", poem: "Sau cơn mưa nhẹ đầu ngày,\nCầu vồng lấp lánh vén mây ngang trời.\nƯu tư rồi cũng buông lơi,\nMở lòng đón nhận nụ cười an nhiên.", meaning: "Những băn khoăn, lo âu trước đây đang dần lùi xa. Hãy cho phép bản thân thư giãn, mở lòng đón nhận những niềm vui giản dị đang đến." },
+{ title: "Gia Đạo Hòa Thuận", level: "ĐẠI CÁT", poem: "Trong nhà tiếng nói êm đềm,\nBữa cơm sum họp ấm êm tình thân.\nMột câu nhường nhịn muôn phần,\nPhước lành tụ lại ân cần bên nhau.", meaning: "Năng lượng gia đình hôm nay vô cùng ấm áp. Một lời hỏi thăm, quan tâm chân thành gửi tới người thân sẽ nhân đôi niềm hạnh phúc." },
+{ title: "Gieo Nhân Thiện Lành", level: "THƯỢNG CÁT", poem: "Gieo hạt giống tốt xuống đồng,\nNgày sau gặt hái mênh mông lúa vàng.\nViệc lành chẳng quản vội vàng,\nTự nhiên phúc báu nhẹ nhàng tìm sang.", meaning: "Một hành động giúp đỡ người khác, dù nhỏ bé, cũng đang gieo mầm cho những may mắn bất ngờ quay trở lại với bạn trong thời gian tới." },
+{ title: "Tĩnh Lặng Đón Trí Tuệ", level: "TRUNG CÁT", poem: "Mặt hồ phẳng lặng như gương,\nTrăng thu soi bóng tỏ tường trước sau.\nTĩnh tâm suy xét trước mau,\nQuyết định sáng suốt bền lâu về sau.", meaning: "Trước những lựa chọn quan trọng, hãy dành vài phút hít thở sâu và lắng nghe trực giác sáng suốt của mình thay vì chạy theo số đông." },
+{ title: "Thuận Buồm Xuôi Gió", level: "ĐẠI CÁT", poem: "Cánh buồm no gió ra khơi,\nBiển xanh sóng lặng bầu trời bao la.\nChí bền vươn tới đường xa,\nCông danh sự nghiệp chan hòa niềm vui.", meaning: "Công việc và dự định ấp ủ đang có đà phát triển tích cực. Hãy tự tin triển khai kế hoạch của mình với tinh thần cầu tiến." },
+{ title: "Thân Tâm Khỏe Mạnh", level: "THƯỢNG CÁT", poem: "Sáng ra hít thở khí trời,\nNhẹ nhàng bước bộ thảnh thơi tâm hồn.\nĂn ngon giấc ngủ vuông tròn,\nSức khỏe là vốn quý hơn ngọc ngà.", meaning: "Quẻ nhắc bạn chăm sóc tốt hơn cho giấc ngủ và sức khỏe thể chất. Khi cơ thể khỏe mạnh, tinh thần sẽ tự nhiên minh mẫn và lạc quan." },
+{ title: "Tri Túc Tiện Túc", level: "TRUNG CÁT", poem: "Biết đủ lòng thấy thảnh thơi,\nTranh chi hơn thiệt ở đời nổi trôi.\nCơm dưa cà muối cũng vui,\nMiễn sao tâm sáng nụ cười trên môi.", meaning: "Hạnh phúc nằm ở sự biết ơn những gì mình đang có. Hãy mỉm cười trân trọng hiện tại, bạn sẽ thấy cuộc sống nhẹ nhàng hơn rất nhiều." },
+{ title: "Xuân Về Cành Lộc", level: "ĐẠI CÁT", poem: "Cành khô nay bỗng nảy chồi,\nSương mai đọng giọt bồi hồi sức xuân.\nCơ hội gõ cửa thật gần,\nSẵn sàng đón lấy chẳng ngần ngại chi.", meaning: "Một khởi đầu mới đầy triển vọng hoặc tin vui về tài chính, công việc sắp gõ cửa. Hãy giữ tinh thần sẵn sàng và lạc quan." },
+{ title: "Buông Bỏ Muộn Phiền", level: "TRUNG CÁT", poem: "Chuyện qua như nước qua cầu,\nGiữ chi nặng gánh âu sầu trong tâm.\nThảnh thơi bước tiếp âm thầm,\nNgày mai nắng mới nảy mầm yêu thương.", meaning: "Hãy tha thứ cho người khác và bao dung với chính mình. Khi bạn buông xuống những điều đã qua, đôi tay mới rảnh để đón nhận điều tốt đẹp." },
+{ title: "Bạn Hiền Tương Ngộ", level: "THƯỢNG CÁT", poem: "Rượu trà đối ẩm cùng nhau,\nTri âm gặp gỡ bạc đầu chẳng phai.\nChia sẻ chuyện ngắn chuyện dài,\nThêm người đồng điệu chẳng ngại đường xa.", meaning: "Các mối quan hệ bạn bè, đồng nghiệp hài hòa. Cuộc trò chuyện cởi mở hôm nay có thể mang đến cho bạn nhiều gợi ý quý giá." },
+{ title: "Khai Mở Tri Thức", level: "THƯỢNG CÁT", poem: "Đèn khuya soi sáng trang thơ,\Học điều hay mới chẳng chờ tháng năm.\nTrí tuệ tựa ánh trăng rằm,\nSoi đường dẫn lối âm thầm vươn lên.", meaning: "Rất tốt cho việc học tập, nghiên cứu hoặc trau dồi kỹ năng mới. Kiến thức bạn tích lũy hôm nay sẽ là bệ phóng vững chắc cho tương lai." },
+{ title: "Bình An Trên Mọi Nẻo", level: "ĐẠI CÁT", poem: "Ra đi chân bước nhẹ nhàng,\nVề nhà ấm áp bình an đủ đầy.\nChắp tay hướng thiện mỗi ngày,\nĐi đâu cũng có người ngay độ trì.", meaning: "Việc di chuyển, đi lại hay công tác đều thuận lợi, an toàn. Hãy luôn giữ thái độ hòa nhã, tôn trọng mọi người xung quanh." },
+{ title: "Tài Lộc Vững Bền", level: "THƯỢNG CÁT", poem: "Của cải đến tự sức mình,\nChắt chiu từng chút nghĩa tình vẹn nguyên.\nLàm ăn giữ chữ tín hiền,\nLộc tài tự khắc nối liền dài lâu.", meaning: "Tài chính ổn định và có xu hướng tăng tiến nhờ sự uy tín, chăm chỉ của bạn. Cứ giữ vững chữ tín, lộc lành sẽ tự tìm đến." },
+{ title: "Lời Nói Dịu Hiền", level: "TRUNG CÁT", poem: "Lời hay ý đẹp trao nhau,\nẤm lòng người nhận trước sau thuận hòa.\nBớt lời nóng nảy đi qua,\nĐể hương thơm ngát nở hoa trong lòng.", meaning: "Sự khéo léo và dịu dàng trong giao tiếp hôm nay sẽ hóa giải mọi hiểu lầm và mang lại thiện cảm lớn từ mọi người." },
+{ title: "Vượt Qua Thử Thách", level: "TRUNG CÁT", poem: "Lửa thử vàng thật chẳng sai,\nGian nan rèn chí anh tài vững tâm.\nChớ buồn những lúc thăng trầm,\nĐứng lên mạnh mẽ âm thầm tỏa hương.", meaning: "Những thử thách hiện tại chỉ là bước đệm giúp bạn trưởng thành và bản lĩnh hơn. Bạn hoàn toàn đủ nội lực để vượt qua." },
+{ title: "Hương Thơm Đức Hạnh", level: "ĐẠI CÁT", poem: "Hương hoa bay theo chiều gió,\Hương người đức hạnh ngược gió vẫn bay.\nSống ngay thẳng trọn từng ngày,\nTiếng thơm lưu lại chẳng lay chuyển lòng.", meaning: "Sự tử
