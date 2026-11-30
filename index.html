@@ -1,664 +1,117 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Diệu Pháp Âm</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@500;700&display=swap">
-<style>
-/* Layout: brand hero with stats, then a single reading column; bottom tab bar switches four views. */
-:root {
-  --bg: #f7f5f5;
-  --surface: #ffffff;
-  --fg: #251c1c;
-  --muted: #6c6060;
-  --line: #e6dede;
-  --accent: #6f0608;
-  --accent-fg: #ffffff;
-  --accent-soft: #f4e4e4;
-  --brand: #6f0608;
-  --brand-fg: #fbeeee;
-  --brand-muted: #e2b9ba;
-  --font-display: "Lora", Georgia, "Times New Roman", serif;
-  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #161112; --surface: #211a1b; --fg: #f2eaea; --muted: #a99b9b; --line: #3a2e2f;
-    --accent: #e58a8c; --accent-fg: #240708; --accent-soft: #3b1f20; --brand: #4d0508;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #161112; --surface: #211a1b; --fg: #f2eaea; --muted: #a99b9b; --line: #3a2e2f;
-  --accent: #e58a8c; --accent-fg: #240708; --accent-soft: #3b1f20; --brand: #4d0508;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--fg);
-  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
-  padding-bottom: 92px;
-}
-a { color: inherit; }
-button { font: inherit; color: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Đi Chùa Online - Cầu An & Tịnh Tâm</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        .serif-font {
+            font-family: 'Noto Serif', serif;
+        }
+        /* Hiệu ứng khói nhang bay */
+        @keyframes riseUp {
+            0% { transform: translateY(0) scale(1); opacity: 0.8; }
+            50% { transform: translateY(-40px) scale(1.2); opacity: 0.4; }
+            100% { transform: translateY(-90px) scale(1.5); opacity: 0; }
+        }
+        .smoke-particle {
+            animation: riseUp 3s infinite ease-out;
+        }
+        /* Hiệu ứng hào quang / đốm sáng */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.08); }
+        }
+        .glow-effect {
+            animation: pulseGlow 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between max-w-md mx-auto relative shadow-2xl border-x border-slate-800">
 
-.wrap {
-  max-width: 720px; margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.hero {
-  background: var(--brand); color: var(--brand-fg);
-  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
-  padding-bottom: 22px;
-}
-.hero h1 { font-family: var(--font-display); font-size: 2rem; line-height: 1.15; margin: 0; font-weight: 700; text-wrap: balance; color: #fff; }
-.hero p { margin: 6px 0 0; color: var(--brand-muted); max-width: 46ch; }
-.stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; padding: 0; list-style: none; }
-.stats li { display: flex; flex-direction: column; min-width: 0; }
-.stats b { font-family: var(--font-display); font-size: 1.25rem; color: #fff; font-variant-numeric: tabular-nums; }
-.stats span { font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--brand-muted); }
+    <!-- Header -->
+    <header class="bg-slate-900/90 backdrop-blur-md sticky top-0 z-50 px-4 py-3 border-b border-amber-900/30 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <i class="fa-solid fa-gopuram text-amber-500 text-xl"></i>
+            <h1 class="serif-font font-bold text-amber-400 text-lg tracking-wide">Đi Chùa Online</h1>
+        </div>
+        <div class="flex items-center space-x-3 text-sm">
+            <span id="digital-clock" class="text-slate-400 font-mono">00:00:00</span>
+            <button onclick="toggleAudio()" id="audio-btn" class="bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-full text-xs flex items-center space-x-1 active:scale-95 transition">
+                <i class="fa-solid fa-volume-high" id="audio-icon"></i>
+                <span id="audio-text">Nhạc thiền</span>
+            </button>
+        </div>
+    </header>
 
-main { padding-top: 18px; }
-h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 4px; text-wrap: balance; }
-.lead { color: var(--muted); margin: 0 0 14px; }
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col items-center justify-start p-4 space-y-6 relative pb-24">
+        
+        <!-- Khu vực Điện Thờ (Chính Điện) -->
+        <div class="w-full bg-gradient-to-b from-amber-950/40 via-slate-900/80 to-slate-900 border border-amber-900/40 rounded-2xl p-5 text-center relative overflow-hidden shadow-inner">
+            <!-- Hào quang Phật đài -->
+            <div class="absolute top-8 left-1/2 -translate-x-1/2 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl glow-effect pointer-events-none"></div>
 
-.search { position: relative; margin-bottom: 12px; }
-.search input {
-  width: 100%; height: 46px; padding: 0 14px 0 42px; font: inherit; color: var(--fg);
-  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
-}
-.search input::placeholder { color: var(--muted); }
-.search svg { position: absolute; left: 14px; top: 13px; width: 20px; height: 20px; color: var(--muted); }
+            <!-- Tượng Phật / Biểu tượng chính -->
+            <div class="relative z-10 my-2">
+                <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-amber-600 to-amber-300 flex items-center justify-center shadow-lg border-2 border-amber-200/50 mb-3">
+                    <i class="fa-solid fa-hands-praying text-4xl text-slate-950"></i>
+                </div>
+                <h2 class="serif-font text-xl font-bold text-amber-300">Đại Hùng Bảo Điện</h2>
+                <p class="text-xs text-amber-200/70 italic mt-1">"Tâm thành kính - Phước đức vô lượng"</p>
+            </div>
 
-.chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: thin; }
-.chip {
-  flex: none; display: inline-flex; gap: 6px; align-items: baseline; padding: 6px 12px; cursor: pointer;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 999px; white-space: nowrap;
-}
-.chip small { color: var(--muted); font-variant-numeric: tabular-nums; }
-.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-.chip[aria-pressed="true"] small { color: inherit; opacity: 0.8; }
+            <!-- Ổ cắm nhang (Lư hương) & Khói -->
+            <div class="relative mt-8 pt-4 flex flex-col items-center">
+                <!-- Khói nhang (Hiển thị khi thắp) -->
+                <div id="smoke-container" class="absolute -top-10 flex space-x-2 hidden">
+                    <div class="w-2 h-12 bg-slate-400/20 rounded-full blur-sm smoke-particle"></div>
+                    <div class="w-3 h-16 bg-slate-400/20 rounded-full blur-sm smoke-particle" style="animation-delay: 1s;"></div>
+                    <div class="w-2 h-14 bg-slate-400/20 rounded-full blur-sm smoke-particle" style="animation-delay: 0.5s;"></div>
+                </div>
 
-.bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; margin: 4px 0 6px; }
-.count { color: var(--muted); font-size: 0.85rem; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
-.seg button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; font-size: 0.85rem; }
-.seg button + button { border-left: 1px solid var(--line); }
-.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+                <!-- Lư hương -->
+                <div class="w-40 h-10 bg-amber-900/80 border border-amber-700/60 rounded-t-full rounded-b-lg flex items-center justify-center shadow-md relative">
+                    <div class="w-32 h-2 bg-amber-950 rounded-full"></div>
+                    <!-- Cây nhang cắm -->
+                    <div id="incense-stick" class="absolute -top-8 w-1 h-10 bg-amber-600 rounded-full hidden">
+                        <div class="absolute top-0 left-0 w-1 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
 
-.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.row { display: flex; gap: 12px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.tile {
-  flex: none; width: 46px; height: 46px; border-radius: 8px; display: grid; place-items: center;
-  background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 1.2rem;
-}
-.body { flex: 1; min-width: 0; }
-.body a { text-decoration: none; font-weight: 600; display: block; overflow-wrap: anywhere; }
-.body a:hover { text-decoration: underline; }
-.body p { margin: 2px 0 4px; color: var(--muted); font-size: 0.88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.meta { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.meta .cat { color: var(--accent); font-weight: 500; }
-.fav { flex: none; width: 40px; height: 40px; border: 0; background: transparent; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: var(--muted); }
-.fav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-.fav[aria-pressed="true"] { color: var(--accent); }
-.fav[aria-pressed="true"] svg { fill: currentColor; }
+            <!-- Hành động Thắp Nhang & Gieo Quẻ -->
+            <div class="grid grid-cols-2 gap-3 mt-6">
+                <button onclick="burnIncense()" class="bg-amber-600 hover:bg-amber-500 text-slate-950 font-semibold py-2.5 px-4 rounded-xl shadow-lg flex items-center justify-center space-x-2 active:scale-95 transition text-sm">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                    <span id="incense-btn-text">Thắp Nhang</span>
+                </button>
+                <button onclick="openFortuneModal()" class="bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-400 font-semibold py-2.5 px-4 rounded-xl shadow-lg flex items-center justify-center space-x-2 active:scale-95 transition text-sm">
+                    <i class="fa-solid fa-signs-post"></i>
+                    <span>Xin Quẻ Thẻ</span>
+                </button>
+            </div>
+        </div>
 
-.empty { padding: 28px 0; color: var(--muted); }
-.empty a, .note a { color: var(--accent); }
-.note { color: var(--muted); font-size: 0.85rem; margin: 14px 0 0; }
-
-.news { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--line); }
-.news li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.news a { font-weight: 600; text-decoration: none; }
-.news a:hover { text-decoration: underline; }
-.news .meta { margin-top: 2px; }
-.links { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin: 8px 0 0; }
-.links a { display: block; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; text-decoration: none; font-weight: 600; }
-.links small { display: block; font-weight: 400; color: var(--muted); }
-
-dl { margin: 12px 0 0; display: grid; gap: 14px; }
-dt { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-dd { margin: 2px 0 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; overflow-wrap: anywhere; min-width: 0; }
-.copy { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 10px; font-size: 0.8rem; cursor: pointer; }
-
-nav.tabs {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
-  background: var(--surface); border-top: 1px solid var(--line);
-  padding: 6px max(8px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
-}
-nav.tabs ul { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-nav.tabs a { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 10px; text-decoration: none; font-size: 0.72rem; color: var(--muted); }
-.frame { width: 100%; height: calc(100vh - 230px); min-height: 460px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
-.btn { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 600; }
-nav.tabs svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-nav.tabs a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-nav.tabs .badge { font-variant-numeric: tabular-nums; }
-</style>
-
-<header class="hero">
-  <div class="wrap">
-    <h1>Diệu Pháp Âm</h1>
-    <p>Thư viện Phật pháp của Chùa Diệu Pháp: kinh, luật, thiền, tịnh độ, sách nói, video và nhạc.</p>
-    <ul class="stats">
-      <li><b>994</b><span>Tác phẩm</span></li>
-      <li><b>14</b><span>Danh mục</span></li>
-      <li><b>4.054.064</b><span>Lượt tải</span></li>
-    </ul>
-  </div>
-</header>
-
-<main class="wrap">
-  <section id="v-thu-vien" aria-label="Thư viện">
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Tìm tác phẩm theo tên hoặc tác giả" autocomplete="off" aria-label="Tìm tác phẩm">
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="Danh mục"></div>
-    <div class="bar">
-      <span class="count" id="count" aria-live="polite"></span>
-      <div class="seg" id="sort" role="group" aria-label="Sắp xếp">
-        <button type="button" data-s="new" aria-pressed="true">Mới nhất</button>
-        <button type="button" data-s="dl" aria-pressed="false">Tải nhiều</button>
-        <button type="button" data-s="az" aria-pressed="false">A–Z</button>
-      </div>
-    </div>
-    <ul class="list" id="list"></ul>
-    <p class="note" id="srcnote"></p>
-  </section>
-
-  <section id="v-yeu-thich" aria-label="Yêu thích" hidden>
-    <h2>Yêu thích</h2>
-    <p class="lead">Các tác phẩm bạn đã đánh dấu, lưu ngay trên thiết bị này.</p>
-    <ul class="list" id="favlist"></ul>
-  </section>
-
-  <section id="v-tin-tuc" aria-label="Tin tức" hidden>
-    <h2>Thông tin chung</h2>
-    <p class="lead">Thông báo mới nhất từ ban biên tập.</p>
-    <ul class="news" id="news"></ul>
-    <h2>Chuyên mục khác</h2>
-    <div class="links">
-      <a href="https://dieuphapam.net/sections/thu-phap.26/" target="_blank" rel="noopener">Thư pháp<small>Chữ và lời dạy</small></a>
-      <a href="https://dieuphapam.net/dpa/categories/500-mon-an-chay.29/" target="_blank" rel="noopener">500 Món Ăn Chay<small>Video hướng dẫn nấu</small></a>
-      <a href="https://tinyurl.com/thinhtangpham" target="_blank" rel="noopener">Thỉnh Kinh Sách<small>Đăng ký thỉnh tặng phẩm</small></a>
-    </div>
-  </section>
-
-  <section id="v-di-chua" aria-label="Đi chùa online" hidden>
-    <h2>Đi Chùa Online</h2>
-    <p class="lead">Thắp hương, thỉnh chuông, gõ mõ và xin xăm trực tuyến. Bật âm thanh để nghe chuông mõ.</p>
-    <iframe class="frame" id="dichua" title="Đi Chùa Online" allow="autoplay" loading="lazy"></iframe>
-    <a class="btn" href="https://hoangson179vnpt-hue.github.io/di-chua-online/" target="_blank" rel="noopener">Mở toàn màn hình</a>
-  </section>
-
-  <section id="v-gioi-thieu" aria-label="Giới thiệu" hidden>
-    <h2>Giới thiệu</h2>
-    <p class="lead">Diệu Pháp Âm lưu giữ và chia sẻ kinh, luật, luận, bài giảng, sách nói và phim Phật giáo để mọi người nghe, đọc và tải về miễn phí.</p>
-    <dl>
-      <dt>Chủ nhiệm</dt><dd>Thích Minh Thiền</dd>
-      <dt>Địa chỉ</dt><dd>Chùa Diệu Pháp, Số 72/14 Phú Mỹ, Phú Hòa Đông, Củ Chi, TP.HCM <a href="https://goo.gl/maps/LScRn8x2aiRnb2Hv9" target="_blank" rel="noopener" style="color:var(--accent)">Xem bản đồ</a></dd>
-      <dt>Điện thoại</dt><dd><span id="tel">028.36208438</span><button class="copy" type="button" data-copy="tel">Chép</button></dd>
-      <dt>Email</dt><dd><span id="mail">bientap@dieuphapam.net</span><button class="copy" type="button" data-copy="mail">Chép</button></dd>
-      <dt>Trang web</dt><dd><a href="https://dieuphapam.net/" target="_blank" rel="noopener" style="color:var(--accent)">dieuphapam.net</a></dd>
-    </dl>
-    <p class="note">Ứng dụng này tổng hợp nội dung hiển thị trên dieuphapam.net. Nghe, xem và tải đầy đủ ở trang gốc.</p>
-  </section>
-</main>
-
-<nav class="tabs" aria-label="Điều hướng">
-  <ul>
-    <li><a href="#thu-vien" data-v="thu-vien"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v14h-4z"/><path d="M16.5 6.5l3.6-1 2.4 12.6-3.6 1z" transform="translate(-2 0)"/></svg>Thư viện</a></li>
-    <li><a href="#yeu-thich" data-v="yeu-thich"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.600-7 10-7 10z"/></svg><span>Yêu thích <span class="badge" id="favbadge"></span></span></a></li>
-    <li><a href="#tin-tuc" data-v="tin-tuc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/></svg>Tin tức</a></li>
-    <li><a href="#di-chua" data-v="di-chua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M5 21V11l7-5 7 5v10"/><path d="M9 21v-5h6v5"/></svg>Đi chùa</a></li>
-    <li><a href="#gioi-thieu" data-v="gioi-thieu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>Giới thiệu</a></li>
-  </ul>
-</nav>
-
-<script>
-(function () {
-  var BASE = "https://dieuphapam.net/";
-  var CATS = [
-    ["Kinh", 135, "kinh.7"], ["Luật", 44, "luat.8"], ["Video", 163, "video.24"], ["Nhạc", 59, "nhac.3"],
-    ["Luận", 16, "luan.9"], ["Cơ bản", 194, "co-ban.10"], ["Tịnh độ", 52, "tinh-do.11"], ["Triết", 17, "triet.12"],
-    ["Thiền", 116, "thien.13"], ["Truyện", 54, "truyen.14"], ["Bài giảng", 42, "bai-giang.15"],
-    ["Kinh tụng", 17, "kinh-tung.22"], ["Khác", 14, "khac.23"]
-  ];
-  // [id, slug, title, category, description, ISO date, downloads]
-  var W = [
-    [4265, "nhung-dau-chan-tren-con-duong-nhiem-mau-den-phat-qua-giong-mien-bac", "Những Dấu Chân Trên Con Đường Nhiệm Màu Đến Phật Quả (giọng miền Bắc)", "Thiền", "Trưởng lão Nā Uyane Ariyadhamma", "2025-07-28", 832],
-    [4264, "nhung-dau-chan-tren-con-duong-nhiem-mau-den-phat-qua", "Những Dấu Chân Trên Con Đường Nhiệm Màu Đến Phật Quả", "Thiền", "Trưởng lão Nā Uyane Ariyadhamma", "2025-06-17", 1093],
-    [4263, "bat-dau-tu-viec-nho-tap-2", "Bắt Đầu Từ Việc Nhỏ (tập 2)", "Thiền", "Tuyển tập bài Pháp cho tân thiền sinh", "2025-02-10", 1121],
-    [4262, "bat-dau-tu-viec-nho-tap-1", "Bắt Đầu Từ Việc Nhỏ (tập 1)", "Thiền", "Tuyển tập bài Pháp cho tân thiền sinh", "2025-01-17", 1320],
-    [4261, "tinh-hoa-nikaya-tap-3", "Tinh Hoa Nikaya tập 3", "Thiền", "Tinh Hoa Nikaya tập 3", "2024-03-29", 1286],
-    [4260, "tinh-hoa-nikaya-tap-2", "Tinh Hoa Nikaya tập 2", "Thiền", "Tinh Hoa Nikaya tập 2", "2024-03-29", 1399],
-    [4259, "tinh-hoa-nikaya-tap-1", "Tinh Hoa Nikaya tập 1", "Thiền", "Tinh Hoa Nikaya tập 1", "2024-03-29", 2006],
-    [4258, "kinh-dai-phat-danh-thu-lang-nghiem-pham-50-am-ma", "Kinh Đại Phật Đảnh Thủ Lăng Nghiêm - Phẩm 50 Ấm Ma", "Kinh", "Kinh Đại Phật Đảnh Thủ Lăng Nghiêm - Phẩm 50 Ấm Ma", "2024-03-04", 2000],
-    [4257, "toi-la-ai-mot-phuong-phap-hanh-thien", "Tôi Là Ai? Một Phương Pháp Hành Thiền", "Thiền", "Tôi Là Ai? Một Phương Pháp Hành Thiền", "2023-11-20", 1948],
-    [4256, "kinh-ban-nguyen-cua-bo-tat-dia-tang", "Kinh Bản Nguyện Của Bồ Tát Địa Tạng", "Kinh", "Dịch giả HT Thích Tuệ Hải", "2023-11-16", 2072],
-    [4255, "huong-dan-tinh-yeu-ve-thien", "Hướng Dẫn Tinh Yếu Về Thiền", "Thiền", "Hướng Dẫn Tinh Yếu Về Thiền", "2023-08-17", 2191],
-    [4254, "bat-chanh-dao", "Bát Chánh Đạo", "Cơ bản", "Con đường đưa đến chấm dứt đau khổ", "2023-07-11", 4012],
-    [4253, "khi-nao-chim-sat-bay", "Khi Nào Chim Sắt Bay", "Thiền", "Hành trình Phật giáo về phương Tây", "2023-06-15", 1635],
-    [4252, "ky-nang-giai-thoat", "Kỹ Năng Giải Thoát", "Thiền", "Ajahn Lee Dhammadharo, Thanissaro Bhikkhu", "2023-05-15", 1801],
-    [4251, "huong-dan-thien-phat-giao-giong-binh-nguyen", "Hướng Dẫn Thiền Phật Giáo giọng Bình Nguyên", "Thiền", "Hướng Dẫn Thiền Phật Giáo giọng Bình Nguyên", "2023-05-04", 1668],
-    [4250, "tap-tho-khai-thi-tri-giac", "Tập Thơ Khai Thị Trí Giác", "Khác", "Tập thơ khai thị về trí giác", "2023-05-04", 1316],
-    [4249, "huong-dan-thien-phat-giao-giong-huy-ho", "Hướng Dẫn Thiền Phật Giáo giọng Huy Hồ", "Thiền", "Hướng dẫn thiền Phật giáo Nguyên Thủy", "2023-04-20", 1740],
-    [4248, "kinh-phap-hoa-gian-yeu-va-tieu-ban", "Kinh Pháp Hoa Giản Yếu và Tiểu Bản", "Kinh", "Kinh Pháp Hoa Giản Yếu và Tiểu Bản", "2023-02-04", 2241],
-    [4246, "quan-chao-trang-cua-tieu-gioi-san", "Quán Cháo Trắng Của Tiểu Giới Sân", "Truyện", "Quán Cháo Trắng Của Tiểu Giới Sân", "2022-12-27", 1947],
-    [4245, "luat-tu-phan-ty-kheo-ni-gioi-bon-chu-giai-quyen-ha", "Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Chú Giải Quyển Hạ", "Luật", "Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Chú Giải Quyển Hạ", "2022-11-07", 1641],
-    [4244, "luat-tu-phan-ty-kheo-ni-gioi-bon-chu-giai-quyen-trung-b", "Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Chú Giải Quyển Trung B", "Luật", "", "2022-11-04", 1300],
-    [4243, "luat-tu-phan-ty-kheo-ni-gioi-bon-chu-giai-quyen-trung-a", "Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Chú Giải Quyển Trung A", "Luật", "", "2022-10-25", 1813],
-    [4242, "tanh-khong-trong-truyen-thong-phat-giao-tay-tang", "Tánh Không Trong Truyền Thống Phật Giáo Tây Tạng", "Cơ bản", "So sánh hai cách hiểu về tánh không (Shentong và Rangtong)", "2022-10-18", 1697],
-    [4241, "sau-tieu-pham-ho-gioi", "Sáu Tiểu Phẩm Hộ Giới", "Cơ bản", "Sáu phần ngắn về việc giữ gìn giới luật", "2022-10-15", 1329],
-    [4240, "tong-tap-gioi-phap-xuat-gia-tap-2-sa-di-ni-gioi", "Tổng Tập Giới Pháp Xuất Gia Tập 2 - Sa Di Ni Giới", "Luật", "", "2022-10-06", 1208],
-    [4239, "tong-tap-gioi-phap-xuat-gia-tap-2-sa-di-gioi", "Tổng Tập Giới Pháp Xuất Gia Tập 2 - Sa Di Giới", "Luật", "", "2022-10-06", 1249],
-    [4238, "luoc-giai-kinh-dai-bao-tich-tap-2", "Lược Giải Kinh Đại Bảo Tích Tập 2", "Cơ bản", "Phần lược giải thứ hai của kinh Đại Bảo Tích", "2022-09-30", 1417],
-    [4237, "kinh-phap-cu-giong-nu", "Kinh Pháp Cú giọng nữ", "Kinh", "", "2022-09-30", 1984],
-    [4236, "kinh-phap-cu-giong-nam", "Kinh Pháp Cú giọng nam", "Kinh", "", "2022-09-30", 2379],
-    [4235, "chu-giai-luat-tu-phan-ty-kheo-ni-gioi-bon-quyen-thuong-b", "Chú Giải Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Quyển Thượng B", "Luật", "", "2022-09-22", 1377],
-    [4234, "luoc-giai-kinh-dai-bao-tich-tap-1", "Lược Giải Kinh Đại Bảo Tích Tập 1", "Cơ bản", "Phần lược giải thứ nhất của kinh Đại Bảo Tích", "2022-09-01", 1530],
-    [4233, "kinh-tieu-bo-tap-6-giong-mien-nam", "Kinh Tiểu Bộ Tập 6 giọng miền Nam", "Kinh", "", "2022-08-29", 1722],
-    [4232, "chu-giai-luat-tu-phan-ty-kheo-ni-gioi-bon-quyen-thuong-a", "Chú Giải Luật Tứ Phần Tỳ Kheo Ni Giới Bổn Quyển Thượng A", "Luật", "", "2022-08-25", 1397],
-    [4231, "song-la-dan-chet", "Sống Là Dần Chết", "Thiền", "Chuẩn bị cho lúc cận tử, chết và sau khi chết", "2022-07-26", 2856],
-    [4230, "kinh-tieu-bo-tap-6-giong-mien-bac", "Kinh Tiểu Bộ Tập 6 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-07-26", 1207],
-    [4229, "nhung-bai-giang-cho-dao-trang-phap-hoa-nam-2020", "Những Bài Giảng Cho Đạo Tràng Pháp Hoa Năm 2020", "Bài giảng", "Lễ hội giảng pháp, tổ chức năm 2020", "2022-07-26", 1361],
-    [4228, "kinh-tieu-bo-tap-5-giong-mien-nam", "Kinh Tiểu Bộ Tập 5 giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Nam)", "2022-07-26", 1690],
-    [4227, "kinh-tieu-bo-tap-4-giong-mien-nam", "Kinh Tiểu Bộ Tập 4 giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Nam)", "2022-07-01", 1527],
-    [4226, "kinh-tieu-bo-tap-5-giong-mien-bac", "Kinh Tiểu Bộ Tập 5 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-06-26", 1558],
-    [4225, "canh-cua-man-nguyen", "Cánh Cửa Mãn Nguyện", "Thiền", "Lời dạy của một vị sư Phật giáo Tây Tạng", "2022-06-26", 3371],
-    [4224, "tri-phuong-tien", "Trí Phương Tiện", "Cơ bản", "Bài giảng của HT Thích Trí Quảng về trí phương tiện", "2022-06-17", 1502],
-    [4223, "kinh-tieu-bo-tap-3-giong-mien-nam", "Kinh Tiểu Bộ Tập 3 giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Nam)", "2022-06-06", 1871],
-    [4222, "kinh-tieu-bo-tap-4-giong-mien-bac", "Kinh Tiểu Bộ Tập 4 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-05-30", 1321],
-    [4221, "ba-diem-tinh-yeu-tren-duong-tu-tap", "Ba Điểm Tinh Yếu Trên Đường Tu Tập", "Cơ bản", "Ba điểm cốt lõi cho người tu tập", "2022-05-30", 1525],
-    [4220, "kinh-tieu-bo-tap-2-giong-mien-nam", "Kinh Tiểu Bộ Tập 2 giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Nam)", "2022-05-06", 1706],
-    [4219, "kinh-tieu-bo-tap-3-giong-mien-bac", "Kinh Tiểu Bộ Tập 3 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-04-29", 1508],
-    [4218, "kinh-tieu-bo-tap-1-giong-mien-nam", "Kinh Tiểu Bộ Tập 1 giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Nam)", "2022-04-17", 2011],
-    [4217, "kinh-tieu-bo-tap-2-giong-mien-bac", "Kinh Tiểu Bộ Tập 2 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-03-25", 1521],
-    [4216, "hoi-ky-quang-doi-minh-vao-chon-thien-mon", "Hồi Ký Quăng Đời Mình Vào Chốn Thiền Môn", "Khác", "Hồi ký về việc bước vào đời tu", "2022-03-12", 1836],
-    [4215, "kinh-tieu-bo-tap-1-giong-mien-bac", "Kinh Tiểu Bộ Tập 1 giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tiểu Bộ (giọng miền Bắc)", "2022-02-27", 2347],
-    [4214, "du-gia-bo-tat-gioi-gioi-bon-giang-nghia-tap-21-29", "Du Già Bồ Tát Giới Giới Bổn Giảng Nghĩa tập 21-29", "Video", "Giảng bởi Pháp sư Thiên Nhân (Đài Loan)", "2022-02-22", null],
-    [4213, "kinh-tang-chi-bo-giong-mien-bac", "Kinh Tăng Chi Bộ giọng miền Bắc", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tăng Chi Bộ (giọng miền Bắc)", "2022-01-26", 1998],
-    [4212, "kinh-tang-chi-bo-giong-mien-nam", "Kinh Tăng Chi Bộ giọng miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tăng Chi Bộ (giọng miền Nam)", "2022-01-24", 3146],
-    [4211, "kinh-tuong-ung-bo-giong-mien-nam", "Kinh Tương Ưng Bộ - Giọng Miền Nam", "Kinh", "Tam Tạng Thượng Tọa Bộ - Kinh Tương Ưng Bộ (giọng miền Nam)", "2022-01-03", 2963],
-    [4208, "kinh-trung-bo-moi-track-mot-bai-kinh-giong-mien-bac", "Kinh Trung Bộ - Mỗi track một bài Kinh - giọng miền Bắc", "Kinh", "", "2021-12-20", null],
-    [4203, "tuyen-duong-chanh-phap-long-hoa", "Tuyên Dương Chánh Pháp Long Hoa", "Nhạc", "Chuyển thể HT Thích Thanh Sơn chùa Khuông Việt, phổ nhạc Cao Tuấn Anh", "2021-10-19", 1653],
-    [4202, "du-gia-bo-tat-gioi-gioi-bon-giang-nghia-tap-16-20", "Du Già Bồ Tát Giới Giới Bổn Giảng Nghĩa tập 16-20", "Video", "Giảng bởi Pháp sư Thiên Nhân (Đài Loan)", "2021-10-06", null],
-    [4201, "du-gia-bo-tat-gioi-gioi-bon-giang-nghia-tap-11-15", "Du Già Bồ Tát Giới Giới Bổn Giảng Nghĩa tập 11-15", "Video", "Giảng bởi Pháp sư Thiên Nhân (Đài Loan)", "2021-09-28", null],
-    [4200, "du-gia-bo-tat-gioi-gioi-bon-giang-nghia-tap-1-10", "Du Già Bồ Tát Giới Giới Bổn Giảng Nghĩa tập 1-10", "Video", "Giảng bởi Pháp sư Thiên Nhân (Đài Loan)", "2021-09-18", null],
-    [4199, "cuoc-doi-sieu-viet-cua-16-vi-to-karmapa-tay-tang", "Cuộc Đời Siêu Việt Của 16 Vị Tổ Karmapa Tây Tạng", "Truyện", "Nguyên tác The History of the Sixteen Karmapas of Tibet", "2021-08-27", 2347],
-    [4198, "nhung-giao-ly-thiet-yeu-cua-dai-thua", "Những Giáo Lý Thiết Yếu Của Đại Thừa", "Cơ bản", "Giáo lý cơ bản của Đại Thừa theo Đức Dalai Lama XIV", "2021-07-27", 3407],
-    [4197, "su-nhay-mua-ao-dieu", "Sự Nhảy Múa Ảo Diệu", "Thiền", "Trò phô diễn của tự tánh năm Dakini trí huệ", "2021-07-15", 1762],
-    [4196, "phap-bao-cua-su-giai-thoat", "Pháp Bảo Của Sự Giải Thoát", "Thiền", "Gems of Dharma, Jewels of Freedom", "2021-07-05", 3354],
-    [4195, "tu-hoc-phat-phap", "Tu Học Phật Pháp", "Cơ bản", "Nguồn gốc của hạnh phúc tạm thời và hạnh phúc lâu dài", "2021-06-14", 2118],
-    [4194, "100-loi-khuyen-day-giao-ly-cua-phat-giao-tay-tang-ve-nhung-dieu-quan-trong-nhat", "100 Lời Khuyên Dạy - Giáo Lý Của Phật Giáo Tây Tạng Về Những Điều Quan Trọng Nhất", "Cơ bản", "Một trăm lời khuyên thực hành theo truyền thống Tây Tạng", "2021-06-05", 2781],
-    [4193, "tong-tap-gioi-phap-xuat-gia-sau-gioi-phap-xuat-gia-ty-kheo-ni-gioi", "Tổng Tập Giới Pháp Xuất Gia - Sáu Giới Pháp Xuất Gia - Tỷ Kheo Ni Giới", "Luật", "Tỷ-kheo Trí Quang biên tập", "2021-05-27", 1787],
-    [4192, "tong-tap-gioi-phap-xuat-gia-sau-gioi-phap-xuat-gia-thuc-xoa-ma-na-ni-gioi", "Tổng Tập Giới Pháp Xuất Gia - Sáu Giới Pháp Xuất Gia - Thức Xoa Ma Na Ni Giới", "Luật", "Tỷ-kheo Trí Quang", "2021-05-21", 1491],
-    [4191, "dai-an-thien-xoa-tan-bong-toi-cua-vo-minh", "Đại Ấn Thiền Xóa Tan Bóng Tối Của Vô Minh", "Thiền", "Nguyên tác The Mahamudra Eliminating The Darkness", "2021-05-19", 3269],
-    [4190, "tong-tap-gioi-phap-xuat-gia-ty-kheo-gioi-cua-tu-phan-luat", "Tổng Tập Giới Pháp Xuất Gia - Tỷ-kheo Giới Của Tứ Phần Luật", "Luật", "Tỷ-kheo Trí Quang", "2021-05-08", 1547],
-    [4189, "tong-tap-gioi-phap-xuat-gia-bo-tat-gioi", "Tổng Tập Giới Pháp Xuất Gia - Bồ Tát Giới", "Luật", "Tỷ-kheo Trí Quang", "2021-05-08", 1718],
-    [4188, "tong-tap-gioi-phap-xuat-gia-kinh-phung-kinh-di-giao", "Tổng Tập Giới Pháp Xuất Gia - Kính Phụng Kinh Di Giáo", "Cơ bản", "Do Tỳ kheo Trí Quang biên tập", "2021-05-08", 1435],
-    [4187, "luat-ma-ha-tang-ky-tap-3", "Luật Ma Ha Tăng Kỳ Tập 3", "Luật", "Hán dịch: Phật Đà Bạt Đà La - Sa Môn Pháp Hiển", "2021-05-03", 1596],
-    [4186, "luat-ma-ha-tang-ky-tap-2", "Luật Ma Ha Tăng Kỳ Tập 2", "Luật", "Hán dịch: Phật Đà Bạt Đà La - Sa Môn Pháp Hiển", "2021-04-27", 1657],
-    [4185, "tieu-tang-thanh-van-luat-tu-phan-tap-3", "Tiểu Tạng Thanh Văn - Luật Tứ Phần Tập 3", "Luật", "Hán dịch: Tam tạng Phật-đà Da-xá và Trúc-phật-niệm", "2021-04-20", 1834],
-    [4184, "luat-ma-ha-tang-ky-tap-4", "Luật Ma Ha Tăng Kỳ Tập 4", "Luật", "Hán dịch: Phật Đà Bạt Đà La - Sa Môn Pháp Hiển", "2021-04-14", 1559],
-    [4183, "luat-ma-ha-tang-ky-tap-1", "Luật Ma Ha Tăng Kỳ Tập 1", "Luật", "Hán dịch: Phật Đà Bạt Đà La - Sa Môn Pháp Hiển", "2021-04-07", 1814],
-    [4182, "tieu-tang-thanh-van-luat-tu-phan-tap-5", "Tiểu Tạng Thanh Văn - Luật Tứ Phần Tập 5", "Luật", "Tam tạng Phật-đà Da-xá và Trúc-phật-niệm dịch", "2021-03-31", 1601],
-    [4181, "dung-khi-giac-ngo", "Dũng Khí Giác Ngộ", "Thiền", "Dilgo Khyentse Rinpoche", "2021-03-25", 3546],
-    [4180, "tieu-tang-thanh-van-luat-tu-phan-tap-2", "Tiểu Tạng Thanh Văn - Luật Tứ Phần Tập 2", "Luật", "Hán dịch: Tam tạng Phật-đà Da-xá và Trúc-phật-niệm", "2021-03-21", 1612],
-    [4179, "tieu-tang-thanh-van-luat-tu-phan-tap-4", "Tiểu Tạng Thanh Văn - Luật Tứ Phần Tập 4", "Luật", "Hán dịch: Tam tạng Phật-đà Da-xá và Trúc-phật-niệm", "2021-03-16", 1797],
-    [4178, "tieu-tang-thanh-van-luat-tu-phan-tap-1-danh-rieng-cho-chu-tang", "Tiểu Tạng Thanh Văn - Luật Tứ Phần Tập 1 (Dành riêng cho Chư Tăng)", "Luật", "Hán dịch: Tam tạng Phật-đà Da-xá và Trúc-phật-niệm", "2021-03-09", 1945],
-    [4177, "thuyet-giang-khoa-tu-phat-a-di-da", "Thuyết Giảng Khóa Tu Phật A Di Đà", "Bài giảng", "Bài thuyết giảng về khóa tu Tịnh độ", "2021-03-07", 3247],
-    [4169, "ban-da-san-sang-don-nhan-hanh-phuc-chua", "Bạn Đã Sẵn Sàng Đón Nhận Hạnh Phúc Chưa?", "Cơ bản", "Khenpo Tsultrim Lodro viết", "2021-01-08", 3247],
-    [4166, "khi-chanh-niem-tro-nen-tu-nhien", "Khi Chánh Niệm Trở Nên Tự Nhiên", "Thiền", "Phật giáo Nguyên Thủy", "2020-12-15", 5625],
-    [4164, "y-nghia-cuoc-song", "Ý Nghĩa Cuộc Sống", "Cơ bản", "Suy ngẫm về ý nghĩa của đời sống", "2020-12-01", 3423],
-    [4160, "mon-chay-vol-100", "Món Chay Vol 100", "Video", "Bánh ướt cuộn nấm, đậu hũ non hấp lá chuối, nấm đông cô sốt dầu hào, nấm đông cô chiên giòn, chả nấm", "2020-11-05", null],
-    [4159, "binh-giang-37-phap-tu-cua-bo-tat", "Bình Giảng 37 Pháp Tu Của Bồ Tát", "Bài giảng", "Giảng giải của Garchen Rinpoche", "2020-10-28", 3477],
-    [4158, "mot-cuoc-doi-mot-ngoi-sao", "Một Cuộc Đời, Một Ngôi Sao", "Truyện", "Tỳ Kheo Giới Đức, bút hiệu Minh Đức - Triều Tâm Ảnh", "2020-10-14", 2409],
-    [4156, "39-bai-giang-khoa-thien-mua-xuan-2007", "39 Bài Giảng Khóa Thiền Mùa Xuân 2007", "Bài giảng", "Thiền sư U Pandita Sayadaw", "2020-10-01", 2115],
-    [4155, "mon-chay-vol-99", "Món Chay Vol 99", "Video", "Nấm linh chi xào khế chua, đậu hũ sốt me cay, nấm mỡ xào cần tây, đậu hũ nấm tương hột", "2020-09-29", null],
-    [4154, "ngan-xua-huong-boi", "Ngàn Xưa Hương Bối", "Truyện", "Minh Đức Triều Tâm Ảnh", "2020-09-21", 2091],
-    [4153, "mon-chay-vol-98", "Món Chay Vol 98", "Video", "Nấm cây om xì dầu, miến măng, cháo bánh canh, măng xào nấm hương, nấm linh chi chiên giòn", "2020-09-21", null],
-    [4150, "mon-chay-vol-97", "Món Chay Vol 97", "Video", "Măng trúc chiên giòn xóc muối ớt, dưa hấu xào nấm bào ngư, gỏi dưa hấu, mít kho coca, bông cải xanh", "2020-08-31", null],
-    [4149, "chi-dan-luc-lam-chung", "Chỉ Dẫn Lúc Lâm Chung", "Tịnh độ", "Hướng dẫn cho người sắp lâm chung, của Garchen Rinpoche", "2020-08-26", 3985],
-    [4148, "kinh-vu-lan-bao-hieu", "Kinh Vu Lan - Báo Hiếu", "Kinh tụng", "Thầy Bổn Hiện tụng", "2020-08-21", 3958],
-    [4147, "mon-chay-vol-96", "Món Chay Vol 96", "Video", "Canh đậu hũ tàu hũ ky, xôi bao nấm chiên giòn, kim chi ớt, cà tím chiên lá quế, cải mầm trộn salad", "2020-08-14", null],
-    [4145, "loi-dao-su-quyen-3", "Lời Đạo Sư Quyển 3", "Cơ bản", "Quyển thứ ba của loạt giảng của Hungkar Dorje Rinpoche", "2020-08-10", 1819],
-    [4139, "mon-chay-vol-95", "Món Chay Vol 95", "Video", "", "2020-07-08", null],
-    [4137, "mon-chay-vol-94", "Món Chay Vol 94", "Video", "Nấm cây xào tàu xì, tàu hũ ky cuộn nấm mèo, nấm mèo xào tam vị, bún lạc xá, bún chả thăng long", "2020-07-08", null],
-    [4136, "tinh-do-quyet-nghi", "Tịnh Độ Quyết Nghi", "Tịnh độ", "Toát yếu giải đáp các thắc mắc về Tịnh độ, từ Hòa thượng Thích Thiền Tâm", "2020-06-29", 2164],
-    [4135, "mon-chay-vol-93", "Món Chay Vol 93", "Video", "Đậu hũ chiên giòn sốt nấm rơm, nấm mai tuyết xào cải thìa, lẩu tiêu xanh, nấm cây sốt tương ớt", "2020-06-22", null],
-    [4134, "mon-chay-vol-92", "Món Chay Vol 92", "Video", "Cuốn nấm bào ngư, phở chay, nấm linh chi xào ớt chuông, cà tím cuộn nấm, nấm đông cô kho dầu hào", "2020-06-16", null],
-    [4132, "mon-chay-vol-91", "Món Chay Vol 91", "Video", "Nấm mỡ sốt cà ri, nấm đông cô xào bạch quả, nấm bạch tuyết xào tam sắc, nấm kim châm xào khoai cao", "2020-05-22", null],
-    [4130, "mon-chay-vol-90", "Món Chay Vol 90", "Video", "Gỏi rau rừng, bún gỏi già chay, gỏi hoa thiên lý, phở khô, salad rau củ", "2020-05-08", null],
-    [4127, "mon-chay-vol-89", "Món Chay Vol 89", "Video", "Sữa khoai môn, cơm trái dừa, bánh khoai mỡ thì là, khoai môn nấu chao, nấm linh chi xào tiêu đen", "2020-04-27", null],
-    [4125, "mon-chay-vol-88", "Món Chay Vol 88", "Video", "Cơm chiên dương châu, mì lưỡng sắc, bún huế, cơm chiên cà tím, nấm bạch tuyết cuốn", "2020-04-10", null],
-    [4124, "trang-vang-thuyen-khong", "Trăng Vàng Thuyền Không", "Khác", "Thích Giác Toàn chuyển thơ từ Kinh Pháp Bảo Đàn", "2020-04-09", 2127],
-    [4123, "tam-va-ta", "Tâm Và Ta", "Cơ bản", "Bài giảng của TT Thích Trí Siêu về tâm và bản thân", "2020-04-02", 3266],
-    [4122, "mon-chay-vol-87", "Món Chay Vol 87", "Video", "Đậu hũ chiên sả ớt, chả giò chuối, đậu đũa xào nấm, sữa bắp, mướp hương hấp nấm linh chi", "2020-03-31", null],
-    [4121, "mon-chay-vol-86", "Món Chay Vol 86", "Video", "Đậu hũ áp chảo sốt tương ngọt, đậu hũ non chiên xù xí muội, nấm cây áp chảo sốt dầu hào, hủ tíu sa tế", "2020-03-17", null],
-    [4120, "loi-dao-su-quyen-2-giao-huan-khau-truyen-cua-duc-bon-su", "Lời Đạo Sư Quyển 2 - Giáo Huấn Khẩu Truyền Của Đức Bổn Sư", "Cơ bản", "Hungkar Dorje Rinpoche", "2020-03-11", 2193],
-    [4119, "mon-chay-vol-85", "Món Chay Vol 85", "Video", "Canh chua bông so đũa, đậu hũ hấp xí muội, khổ qua xào nấm mèo, samosas khoai tây, mướp hương xào", "2020-03-11", null],
-    [4114, "vo-uu", "Vô Ưu", "Cơ bản", "Luang Por Liem, bản dịch của Diệu Liên và Lý Thu Linh", "2020-02-11", 2726],
-    [4111, "phat-hoc-duc-duc", "Phật Học Đức Dục", "Cơ bản", "Do Thượng tọa Thích Minh Thành trình bày", "2020-01-22", 2493],
-    [4110, "ran-sat-sanh", "Răn Sát Sanh", "Truyện", "Tỳ kheo ni Hải Triều Âm sưu tầm", "2020-01-09", 2489],
-    [4106, "trich-giang-kinh-a-ham-trich-nhat-la-bo-de", "Trích Giảng Kinh A Hàm (Trích Nhặt Lá Bồ Đề)", "Bài giảng", "Hòa thượng Thích Thanh Từ", "2019-12-12", 2505],
-    [4103, "lo-trinh-tam-va-sac-phap", "Lộ Trình Tâm Và Sắc Pháp", "Cơ bản", "Bhaddanta Rewata Dhamma viết, Pháp Triều dịch", "2019-11-13", 3301],
-    [4101, "duyen-he-trong-doi-song-binh-nhat", "Duyên Hệ Trong Đời Sống Bình Nhật", "Cơ bản", "U Hla Myint, Pháp Triều dịch", "2019-10-28", 3801],
-    [4097, "thi-ke-ve-tam", "Thi Kệ Về Tâm", "Khác", "Pháp sư Thánh Nghiêm, Thích Đồng Thọ dịch", "2019-09-29", 2653],
-    [4071, "tri-quang-toan-tap-luoc-giai-kinh-hoa-nghiem-quyen-3", "Trí Quảng Toàn Tập - Lược Giải Kinh Hoa Nghiêm Quyển 3", "Bài giảng", "Hòa thượng Thích Trí Quảng", "2019-05-08", 2285],
-    [4065, "10-bai-giang-kinh-bat-dai-nhan-giac", "10 Bài Giảng Kinh Bát Đại Nhân Giác", "Bài giảng", "Hòa thượng Thích Tin Vân, dịch giả Thích Minh Quang", "2019-04-09", 3193],
-    [4061, "vang-sanh-tinh-do-luan-giang-yeu", "Vãng Sanh Tịnh Độ Luận Giảng Yếu", "Tịnh độ", "Bản giảng yếu luận về vãng sanh của Đại sư Thái Hư, Hồng Nhơn dịch", "2019-03-12", 2970],
-    [4053, "chuyen-cua-thien", "Chuyện Cửa Thiền", "Truyện", "Thiền sư Giới Đức - Minh Đức Triều Tâm Ảnh", "2019-01-21", 3198],
-    [4046, "so-tay-nguoi-cu-si", "Sổ Tay Người Cư Sĩ", "Cơ bản", "Sách nói của tác giả Minh Huệ", "2018-12-10", null],
-    [4033, "luoc-thuat-hanh-trang-hoa-thuong-quang-kham", "Lược Thuật Hành Trạng Hòa Thượng Quảng Khâm", "Cơ bản", "Sách nói, do Ni chúng Tự Viện Vĩnh Minh (Lâm Đồng) dịch", "2018-09-09", null],
-    [4026, "pra-acharn-mun-bhuridatta-thera", "Pra Acharn Mun Bhuridatta Thera", "Cơ bản", "Sách nói của Phra Acharn Mahā Boowa Ñāṇasampanno", "2018-07-09", null],
-    [4018, "dung-coi-thuong-phien-nao", "Đừng Coi Thường Phiền Não", "Thiền", "Sách nói của thiền sư Ashin Jefaniya", "2018-05-18", null],
-    [4006, "chuyen-vang-sanh-tap-3", "Chuyện Vãng Sanh Tập 3", "Tịnh độ", "Sách nói, tập 3 các câu chuyện vãng sanh", "2018-02-07", 3545],
-    [4004, "mi-tien-van-dap-kinh-milinda-panha", "Mi Tiên Vấn Ðáp (Kinh Milinda Panha)", "Kinh", "Sách nói, hòa thượng Giới Nghiêm dịch", "2018-01-02", null],
-    [4002, "bat-chanh-dao-con-duong-den-hanh-phuc", "Bát Chánh Đạo - Con Đường Đến Hạnh Phúc", "Cơ bản", "Sách nói của thiền sư Bhante Henepola Gunaratana", "2017-11-28", null],
-    [3998, "bac-thang-giac-ngo", "Bậc Thang Giác Ngộ", "Cơ bản", "Sách nói, luận của Đại sư Tsong Kha Pa", "2017-11-20", null],
-    [3983, "phat-tai-tam", "Phật Tại Tâm", "Thiền", "Sách nói của thiền sư Ajahn Chah", "2017-09-21", null],
-    [3982, "minh-sat-tu-tap", "Minh Sát Tu Tập", "Thiền", "Sách nói của tác giả Vipassanā Bhavana", "2017-09-18", null],
-    [3978, "tu-dieu-de-tu-vo-luong-tam", "Tứ Diệu Đế - Tứ Vô Lượng Tâm", "Cơ bản", "Sách nói của Minh Đức Triều Tâm Ảnh", "2017-08-28", null],
-    [3973, "truyen-ngan-phat-giao-vol-5", "Truyện Ngắn Phật Giáo Vol 5", "Truyện", "Sách nói của tác giả Phật tử Hoàng Dũng Hùng", "2017-08-07", 3805],
-    [3967, "giai-nhan-ao-phuong-bao-ung-tap-6", "Giai Nhân Áo Phượng Báo Ứng Tập 6", "Truyện", "Sách nói, Hạnh Đoan sưu tầm và biên dịch", "2017-07-10", 6024],
-    [3963, "hai-thuc-tai", "Hai Thực Tại", "Cơ bản", "Sách nói của thiền sư Sayadaw U Jokita", "2017-06-26", null],
-    [3941, "lao-hoa-thuong-dieu-lien-ke-chuyen-phat-giao-quyen-1", "Lão Hòa Thượng Diệu Liên Kể Chuyện Phật Giáo Quyển 1", "Truyện", "", "2017-03-06", 6080],
-    [3939, "giang-giai-nguyen-thu-muoi-tam", "Giảng Giải Nguyện Thứ Mười Tám", "Cơ bản", "Giảng giải của Pháp Sư Huệ Tịnh", "2017-02-20", null],
-    [3935, "thanh-tinh-dao-tap-2", "Thanh Tịnh Đạo Tập 2", "Luận", "Sách nói, Thanh Tịnh Đạo của Buddhaghosa", "2017-01-16", 6900],
-    [3934, "thanh-tinh-dao-tap-1", "Thanh Tịnh Đạo Tập 1", "Luận", "Sách nói, Thanh Tịnh Đạo của Buddhaghosa", "2017-01-08", 11786],
-    [3933, "gop-nhat-tinh-hoa-tinh-do", "Góp Nhặt Tinh Hoa Tịnh Độ", "Tịnh độ", "Sách nói của Hòa thượng Thích Giác Thông", "2017-01-04", 5145],
-    [3929, "xuan-nhan-gian", "Xuân Nhân Gian", "Khác", "Sách nói của nhiều tác giả, gồm Thích Thiện Đạo và Thích Pháp Bảo", "2016-12-05", 3060],
-    [3925, "doi-ban-tay-de-ngua", "Đôi Bàn Tay Để Ngửa", "Thiền", "Sách nói, Hoang Phong biên khảo và chuyển ngữ", "2016-11-07", null],
-    [3924, "mon-chay-vol-48", "Món Chay Vol 48", "Video", "Kim chi cà pháo, kim chi cà tím, miến trộn, cơm ngũ sắc, súp bắp hạt sen", "2016-11-03", null],
-    [3915, "nguoi-xua-hoc-dao-lam-nguoi-hieu-hanh", "Người Xưa Học Đạo Làm Người - Hiếu Hạnh", "Bài giảng", "Sách nói, tác giả Thích Nhật Quang", "2016-10-03", 3659],
-    [3912, "tu-an-cua-me", "Từ Ân Của Mẹ", "Khác", "Sách nói của Hòa thượng Thích Nhật Quang", "2016-09-26", 3743],
-    [3902, "dai-y-ba-kinh-mot-luan-tinh-do", "Đại Ý Ba Kinh Một Luận Tịnh Độ", "Tịnh độ", "Sách nói của pháp sư Huệ Tịnh", "2016-08-08", 5656],
-    [3900, "nhung-nu-cuoi-thien", "Những Nụ Cười Thiền", "Bài giảng", "Sách nói, tác giả Thomas Cleary", "2016-07-25", 4273],
-    [3899, "nhung-loi-phat-day", "Những Lời Phật Dạy", "Kinh", "Sách nói, trích lục các bài giảng trong Kinh điển Pāli", "2016-07-15", null],
-    [3896, "mon-chay-vol-38", "Món Chay Vol 38", "Video", "Đậu hũ hấp lá chuối, nấm xào tam vị, bánh bắp chay, đậu đũa xào tiêu xanh, cà ry cà tím", "2016-07-08", null],
-    [3895, "tu-tuong-kinh-dia-tang", "Tư Tưởng Kinh Địa Tạng", "Khác", "Sách nói của Hòa thượng Thích Chơn Thiện", "2016-07-04", 3636],
-    [3893, "an-tinh-menh-mong", "Ân Tình Mênh Mông", "Khác", "Sách nói của Thích Thiện Đạo và Thích Nữ Viên Thắng", "2016-06-27", 3483],
-    [3889, "phat-noi-kinh-cong-duc-ruong-phuoc", "Phật Nói Kinh Công Đức Ruộng Phước", "Khác", "Kinh Công Đức Ruộng Phước", "2016-06-13", 4986],
-    [3888, "ai-mua-xe-rac", "Ai mua xe rác", "Truyện", "Sách nói của hòa thượng Ajahn Brahm", "2016-06-06", 8991],
-    [3886, "tu-trong-cong-viec", "Tu Trong Công Việc", "Khác", "Sách nói của Hòa thượng Thích Thánh Nghiêm", "2016-05-23", 6205],
-    [3883, "chi-xuat-tran", "Chí Xuất Trần", "Khác", "Sách nói của Hòa thượng Thích Thông Phương", "2016-05-05", 3791],
-    [3881, "tri-tue-hoan-hy", "Trí Tuệ Hoan Hỷ", "Triết", "Sách nói", "2016-04-23", 4776],
-    [3877, "10-duc-tinh-can-co-cua-nguoi-xuat-gia", "10 Đức Tính Cần Có Của Người Xuất Gia", "Bài giảng", "Sách nói", "2016-04-10", 4525],
-    [3869, "thiet-lap-tinh-do", "Thiết Lập Tịnh Độ", "Tịnh độ", "Sách nói", "2016-03-13", 3709],
-    [3867, "loi-dao-su", "Lời Đạo Sư", "Bài giảng", "Sách nói", "2016-03-07", 4595],
-    [3863, "luan-giang-van-dap-ve-tien-trinh-tu-chung-va-thanh-dao-cua-duc-phat", "Luận Giảng Vấn Đáp Về Tiến Trình Tu Chứng Và Thành Đạo Của Đức Phật", "Luận", "Sách nói", "2016-02-15", 5384],
-    [3857, "ban-nguyen-niem-phat", "Bản Nguyện Niệm Phật", "Tịnh độ", "Sách nói", "2016-01-15", 22130],
-    [3853, "48-toa-dam-ho-niem-chu-y", "48 Tọa Đàm Hộ Niệm Chú Ý", "Tịnh độ", "Sách nói, bàn về những điểm cần lưu ý khi hộ niệm", "2015-12-15", 4867],
-    [3847, "truyen-ngan-phat-giao-vol-4", "Truyện Ngắn Phật Giáo Vol 4", "Truyện", "Tuyển tập truyện ngắn Phật giáo, phần 4", "2015-11-23", 4907],
-    [3845, "chuyen-vang-sanh-o-viet-nam-tap-2", "Chuyện vãng sanh ở Việt Nam - Tập 2", "Tịnh độ", "Các câu chuyện vãng sanh do nhóm Liên hữu miền nam đất việt thực hiện", "2015-11-05", 5581],
-    [3843, "long-hieu-thao-cua-vua-thuan", "Lòng Hiếu Thảo Của Vua Thuấn", "Video", "Tấm lòng hiếu thảo hiếm có trong trời đất", "2015-10-29", null],
-    [3842, "nhung-truyen-niem-phat-cam-ung-mat-thay-tai-nghe", "Những truyện niệm Phật cảm ứng mắt thấy tai nghe", "Tịnh độ", "Các câu chuyện về sự cảm ứng khi niệm Phật", "2015-10-29", 6604],
-    [3841, "tho-xuong", "Thọ Xương", "Video", "Phim hoạt hình về tấm gương hiếu thảo", "2015-10-29", null],
-    [3837, "cuoc-doi-dao-nghiep-ht-tuyen-hoa-giai-doan-o-hong-kong", "Cuộc Đời Đạo Nghiệp HT Tuyên Hóa - Giai Đoạn Ở Hồng Kông", "Khác", "Tiểu sử một vị cao tăng hiện đại, giai đoạn ở Hồng Kông", "2015-10-09", 7080],
-    [3834, "mon-chay-vol-10", "Món Chay Vol 10", "Video", "Ram bắp, đậu hũ chiên lá dứa, đậu hũ ky khô nướng mè, xá xíu chay, mắm thái chay", "2015-10-07", null],
-    [3833, "mon-chay-vol-09", "Món Chay Vol 09", "Video", "Đậu hũ xào cần tây, đậu hũ tìm, mì căn xào nấm rơm, súp đông cô chua cay, mì căn xào lăn", "2015-10-07", null],
-    [3572, "kinh-dai-thua-vo-luong-tho", "Kinh Đại Thừa Vô Lượng Thọ", "Kinh", "Phật Thuyết Đại Thừa Vô Lượng Thọ Trang Nghiêm Thanh Tịnh Bình Đẳng Giác", "2015-07-28", null],
-    [3569, "duong-di-cua-phat", "Đường Đi Của Phật", "Tịnh độ", "Tuyển giáo huấn của các đạo sư thuộc nhiều dòng truyền thừa", "2015-07-10", 4500],
-    [3567, "dao-ca-milarepa", "Đạo Ca Milarepa", "Triết", "Cuộc đời và lời dạy của bậc Thánh Sư Thi Sĩ vĩ đại nhất trong lịch sử Phật giáo", "2015-07-04", 11336],
-    [3565, "mon-chay-vol-01", "Món Chay Vol 01", "Video", "Gỏi mít, mít kho, nấm chiên, súp rong biển, dưa muối", "2015-06-26", null],
-    [3562, "dieu-tri-benh-tan-goc", "Điều Trị Bệnh Tận Gốc", "Tịnh độ", "Bàn về năng lực chữa lành của tâm", "2015-06-19", 6678],
-    [3561, "chuyen-vang-sanh-o-viet-nam", "Chuyện vãng sanh ở Việt Nam", "Tịnh độ", "Những mẩu chuyện về người niệm Phật vãng sanh tại Việt Nam", "2015-06-19", 7241],
-    [3822, "vien-ngoc-nhu-y", "Viên Ngọc Như Ý", "Khác", "Sách nói", "2015-05-13", 4939],
-    [3806, "truyen-ngan-pg-vol-3-nhung-mua-xuan-doi-nguoi", "Truyện ngắn Phật giáo Vol 3 - Những mùa xuân đời người", "Truyện", "Sách nói", "2015-05-13", 4236],
-    [3756, "milarepa-con-nguoi-sieu-viet", "Milarepa - Con người siêu việt", "Truyện", "Sách nói", "2015-05-13", 11753],
-    [3731, "giang-giai-de-tu-qui-tap-31-het", "Giảng Giải Đệ Tử Qui tập 31-hết", "Bài giảng", "Phim ảnh", "2015-05-13", 2819],
-    [3721, "giang-giai-de-tu-qui-tap-21-30", "Giảng Giải Đệ Tử Qui tập 21-30", "Bài giảng", "Phim ảnh", "2015-05-13", 2640],
-    [3719, "giang-giai-de-tu-qui-tap-11-20", "Giảng Giải Đệ Tử Qui tập 11-20", "Bài giảng", "Phim ảnh", "2015-05-13", 2849],
-    [3718, "giang-giai-de-tu-qui-tap-01-10", "Giảng Giải Đệ Tử Qui tập 01-10", "Bài giảng", "Phim ảnh", "2015-05-13", 3084],
-    [3660, "su-tich-phat-thich-ca-theo-kinh-bi-hoa-phan-1", "Sự tích Phật Thích Ca - theo kinh Bi Hoa - phần 1", "Video", "Phim ảnh về sự tích Phật Thích Ca theo kinh Bi Hoa", "2015-05-13", null],
-    [3652, "kinh-phap-cu-thi-du", "Kinh Pháp Cú Thí Dụ", "Truyện", "Sách nói", "2015-05-13", 18054],
-    [3558, "101-doa-sen", "101 Đóa Sen", "Triết", "Sách nói", "2014-01-03", 6295],
-    [3504, "hanh-trinh-toi-giac-ngo-va-giai-thoat", "Hành Trình Tới Giác Ngộ Và Giải Thoát", "Thiền", "Sách nói", "2014-01-03", null],
-    [3502, "kho-tang-tam-cua-cac-bac-giac-ngo", "Kho Tàng Tâm Của Các Bậc Giác Ngộ", "Luận", "Sách nói", "2014-01-03", 5768],
-    [3498, "duc-phat-thuyet-giang-ve-tanh-khong-va-vo-nga", "Đức Phật Thuyết Giảng Về Tánh Không Và Vô Ngã", "Triết", "Sách nói", "2014-01-03", 6483],
-    [3493, "giang-giai-kinh-dieu-phap-lien-hoa-tap-1", "Giảng Giải Kinh Diệu Pháp Liên Hoa Tập 1", "Cơ bản", "Sách nói, phần một", "2014-01-03", null],
-    [2888, "tron-doi-tri-an", "Trọn Đời Tri Ân", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3784],
-    [2733, "tuyen-trach-bon-nguyen-niem-phat-tap", "Tuyển Trạch Bổn Nguyện Niệm Phật Tập", "Tịnh độ", "Sách nói", "2014-01-03", 5840],
-    [2728, "ms-251-300-nam-muoi-bai-giang-ht-thich-tri-quang-nam-2004-2008", "MS 251-300 - Năm Mươi Bài Giảng HT Thích Trí Quảng năm 2004-2008", "Bài giảng", "Sách nói, Hòa thượng Thích Trí Quảng", "2014-01-03", 2908],
-    [2727, "ms-201-250-nam-muoi-bai-giang-ht-thich-tri-quang-nam-1995-2004", "MS 201-250 - Năm Mươi Bài Giảng HT Thích Trí Quảng năm 1995-2004", "Bài giảng", "Sách nói, Hòa thượng Thích Trí Quảng", "2014-01-03", 2809],
-    [2726, "ms-301-350-nam-muoi-bai-giang-ht-thich-tri-quang-nam-2003-2007", "MS 301-350 - Năm Mươi Bài Giảng HT Thích Trí Quảng năm 2003-2007", "Bài giảng", "Sách nói, Hòa thượng Thích Trí Quảng", "2014-01-03", 2851],
-    [2723, "thien-can-phuoc-duc-nhan-duyen", "Thiện Căn Phước Đức Nhân Duyên", "Tịnh độ", "Sách nói", "2014-01-03", 5346],
-    [2716, "tu-chanh-niem-den-giac-ngo", "Từ Chánh Niệm Đến Giác Ngộ", "Thiền", "Sách nói, cẩm nang của người tu thiền", "2014-01-03", null],
-    [2710, "quan-am-ban-ca-tap-1-4", "Quan Âm Bán Cá tập 1 - 4", "Video", "Phim Phật giáo", "2014-01-03", null],
-    [2703, "tich-truyen-phap-cu-tap-1", "Tích Truyện Pháp Cú tập 1", "Truyện", "", "2014-01-03", null],
-    [2701, "ho-niem-huong-dan-khai-thi", "Hộ Niệm - Hướng Dẫn Khai Thị", "Tịnh độ", "Sách nói", "2014-01-03", 4649],
-    [2699, "bai-hoc-ngan-vang", "Bài Học Ngàn Vàng", "Truyện", "Sách nói", "2014-01-03", null],
-    [2694, "tam-luan-toan-tap", "Tam Luận Toàn Tập", "Luận", "Sách nói", "2014-01-03", 4313],
-    [2688, "tuyen-ca-co-thanh-ngan", "Tuyển Ca Cổ - Thanh Ngân", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 5179],
-    [2686, "ms-01-50-nam-muoi-bai-giang-ht-thich-tri-quang-nam-2011", "MS 01-50 - Năm Mươi Bài Giảng HT Thích Trí Quảng năm 2011", "Bài giảng", "Sách nói, Hòa thượng Thích Trí Quảng", "2014-01-03", 3045],
-    [2685, "dai-gioi-dan-hanh-tru-pl-2555", "Đại Giới Đàn Hành Trụ - PL 2555", "Bài giảng", "Sách nói", "2014-01-03", 2585],
-    [2680, "tac-pham-nhu-sanh-tap-2", "Tác Phẩm Như Sanh Tập 2", "Truyện", "Các câu truyện kể của Bác Hai Như Sanh", "2014-01-03", null],
-    [2671, "can-ban-thien-minh-sat", "Căn Bản Thiền Minh Sát", "Thiền", "Sách nói", "2014-01-03", null],
-    [2662, "tinh-do-tam-kinh", "Tịnh Độ Tam Kinh", "Tịnh độ", "Sách nói", "2014-01-03", 4219],
-    [2658, "nhat-tam-niem-phat-quyet-dinh-vang-sinh", "Nhất Tâm Niệm Phật Quyết Định Vãng Sinh", "Tịnh độ", "Sách nói", "2014-01-03", 5173],
-    [2657, "luan-phat-thua-tong-yeu", "Luận Phật Thừa Tông Yếu", "Luận", "Sách nói", "2014-01-03", 4470],
-    [2656, "luan-dai-thua-tram-phap-minh-mon", "Luận Đại Thừa Trăm Pháp Minh Môn", "Luận", "Sách nói", "2014-01-03", 4650],
-    [2653, "chan-that-niem-phat-cuc-lac-hien-tien", "Chân Thật Niệm Phật Cực Lạc Hiện Tiền", "Tịnh độ", "Sách nói", "2014-01-03", 4967],
-    [2339, "ngu-luc", "Ngữ Lục", "Triết", "Sách nói", "2014-01-03", 4874],
-    [2336, "chu-dong-cai-chet-de-tai-sinh-trong-mot-kiep-song-tot-dep-hon", "Chủ Động Cái Chết Để Tái Sinh Trong Một Kiếp Sống Tốt Đẹp Hơn", "Triết", "Sách nói", "2014-01-03", 9054],
-    [2335, "cam-nang-cho-cuoc-song", "Cẩm Nang Cho Cuộc Sống", "Triết", "Sách nói", "2014-01-03", 5149],
-    [2316, "giang-giai-kinh-phat-thuyet-a-di-da", "Giảng Giải Kinh Phật Thuyết A Di Đà", "Tịnh độ", "Sách nói", "2014-01-03", null],
-    [2313, "tu-tai-ba-la-mat", "Tự Tại Ba La Mật", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3841],
-    [2312, "tram-huong", "Trầm Hương", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 5049],
-    [2311, "duyen-am-nhac-nhan-gian-vol1-d6", "Duyên Âm Nhạc Nhân Gian Vol1 D6", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3187],
-    [2310, "duyen-am-nhac-nhan-gian-vol1-d5", "Duyên Âm Nhạc Nhân Gian Vol1 D5", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3095],
-    [2309, "duyen-am-nhac-nhan-gian-vol1-d4", "Duyên Âm Nhạc Nhân Gian Vol1 D4", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3099],
-    [2308, "duyen-am-nhac-nhan-gian-vol1-d3", "Duyên Âm Nhạc Nhân Gian Vol1 D3", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3127],
-    [2307, "duyen-am-nhac-nhan-gian-vol1-d2", "Duyên Âm Nhạc Nhân Gian Vol1 D2", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 2634],
-    [2306, "duyen-am-nhac-nhan-gian-vol1-d1", "Duyên Âm Nhạc Nhân Gian Vol1 D1", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 2970],
-    [2304, "lien-hoa", "Liên Hoa", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 4090],
-    [2303, "dung-tam-xuong-phat-dien", "Dụng Tâm Xướng Phật Điển", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3307],
-    [2302, "dang-huong", "Dâng Hương", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 2957],
-    [2301, "mong-dong-thien-su", "Mộng Đông Thiền Sư", "Thiền", "Sách nói", "2014-01-03", null],
-    [2298, "niem-phat-ho-niem-vang-sinh-van-dap", "Niệm Phật hộ niệm vãng sinh vấn đáp", "Tịnh độ", "Sách nói", "2014-01-03", null],
-    [2198, "mat-troi-cua-con", "Mặt Trời Của Con", "Nhạc", "Sách nói", "2014-01-03", 2995],
-    [2182, "tu-bi-ca", "Từ Bi Ca", "Khác", "Sách nói, tác phẩm của Đạt Lai Lạt Ma và Albert Einstein", "2014-01-03", 3686],
-    [2181, "thuyen-ve-ben-giac", "Thuyền Về Bến Giác", "Nhạc", "Sách nói", "2014-01-03", 3347],
-    [2173, "truong-ca-kinh-a-di-da", "Trường Ca Kinh A Di Đà", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 5246],
-    [2172, "niem-an-vui", "Niềm An Vui", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 4014],
-    [2171, "the-fragrant-pharmacy-spirit-music-05", "The Fragrant Pharmacy Spirit Music - 05", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3337],
-    [2170, "the-fragrant-pharmacy-spirit-music-04", "The Fragrant Pharmacy Spirit Music - 04", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", 3044],
-    [2069, "to-su-dat-ma", "Tổ Sư Đạt Ma", "Video", "Phim Phật giáo", "2014-01-03", null],
-    [2048, "dai-bi-chu", "Đại Bi Chú", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", null],
-    [2047, "bat-nha-tam-kinh", "Bát Nhã Tâm Kinh", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", null],
-    [2044, "niem-phat-nhac-01", "Niệm Phật Nhạc 01", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", null],
-    [2039, "tieng-chuong-hoang-phap", "Tiếng Chuông Hoằng Pháp", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", null],
-    [2024, "nam-mo-di-lac-bo-tat", "Nam Mô Di Lặc Bồ Tát", "Nhạc", "Âm nhạc Phật giáo", "2014-01-03", null],
-    [1659, "tam-tinh", "Tâm Tình", "Truyện", "Sách nói", "2014-01-03", null],
-    [1656, "neo-ve-cua-y", "Nẻo Về Của Ý", "Truyện", "Sách nói", "2014-01-03", null],
-    [1655, "luoc-truyen-phat-thich-ca", "Lược Truyện Phật Thích Ca", "Truyện", "Sách nói", "2014-01-03", null],
-    [1653, "hu-hu-luc", "Hư Hư Lục", "Truyện", "Sách nói", "2014-01-03", null],
-    [1651, "duong-xua-may-trang", "Đường Xưa Mây Trắng", "Truyện", "Audio của HT. Thích Nhất Hạnh", "2014-01-03", null],
-    [1642, "phap-ngu-cua-thien-su-hu-van", "Pháp Ngữ của Thiền Sư Hư Vân", "Thiền", "Sách nói", "2014-01-03", null],
-    [1636, "suoi-nguon-tam-linh", "Suối Nguồn Tâm Linh", "Thiền", "Sách nói", "2014-01-03", null],
-    [1619, "nhap-hanh-bo-tat", "Nhập Hạnh Bồ Tát", "Triết", "Sách nói", "2014-01-03", 6036],
-    [1618, "vu-tru-quan-phat-giao", "Vũ Trụ Quan Phật Giáo", "Triết", "Sách nói", "2014-01-03", 4528],
-    [1617, "tat-ca-deu-la-le-duong-nhien", "Tất Cả Đều Là Lẽ Đương Nhiên", "Triết", "Sách nói", "2014-01-03", 4830],
-    [1616, "de-tu-qui", "Đệ Tử Qui", "Triết", "Sách nói", "2014-01-03", 4584],
-    [1615, "chon-ly_khat-si", "Chơn Lý - Khất Sĩ", "Triết", "Sách nói", "2014-01-03", 3744],
-    [1614, "nhung-loi-khuyen-tam-huyet-cua-duc-dat-lai-lat-ma", "Những Lời Khuyên Tâm Huyết của Đức Đạt Lai Lạt Ma", "Triết", "Sách nói", "2014-01-03", 5013],
-    [1613, "kinh-thu-lang-nghiem-50-hien-tuong-am-ma", "Kinh Thủ Lăng Nghiêm 50 Hiện Tượng Ấm Ma", "Triết", "Sách nói", "2014-01-03", 10694],
-    [1612, "tu-tuong-phat-giao-quyen-3", "Tư Tưởng Phật Giáo Quyển 3", "Triết", "Sách nói", "2014-01-03", 3156],
-    [1611, "tu-tuong-phat-giao-quyen-2", "Tư Tưởng Phật Giáo Quyển 2", "Triết", "Sách nói", "2014-01-03", 3320],
-    [1610, "tu-tuong-phat-giao-quyen-1", "Tư Tưởng Phật Giáo Quyển 1", "Triết", "Sách nói", "2014-01-03", 3456],
-    [1606, "khuyen-nguoi-niem-phat-tap-2", "Khuyên Người Niệm Phật Tập 2", "Tịnh độ", "Sách nói", "2014-01-03", null],
-    [1597, "an-quang-dai-su-gia-ngon-luc", "Ấn Quang Đại Sư Gia Ngôn Lục", "Tịnh độ", "Sách nói", "2014-01-03", null],
-    [1549, "trai-tim-mat-troi", "Trái Tim Mặt Trời", "Truyện", "", "2014-01-03", null],
-    [1541, "phat-hoc-pho-thong", "Phật Học Phổ Thông", "Cơ bản", "Sách nói", "2014-01-03", null],
-    [1514, "bao-tang-luan", "Bảo Tạng Luận", "Luận", "Sách nói", "2014-01-03", 4602],
-    [1512, "luan-dai-tri-do-tap-05", "Luận Đại Trí Độ tập 05", "Luận", "Sách nói", "2014-01-03", 4138],
-    [1511, "luan-dai-tri-do-tap-04", "Luận Đại Trí Độ tập 04", "Luận", "Sách nói", "2014-01-03", 4158],
-    [1510, "luan-dai-tri-do-tap-03", "Luận Đại Trí Độ tập 03", "Luận", "Sách nói", "2014-01-03", 4002],
-    [1509, "luan-dai-tri-do-tap-02", "Luận Đại Trí Độ tập 02", "Luận", "Sách nói", "2014-01-03", 4673],
-    [1508, "luan-dai-tri-do-tap-01", "Luận Đại Trí Độ tập 01", "Luận", "Sách nói", "2014-01-03", 7031],
-    [1507, "thanh-duy-thuc-luan-giang-giai", "Thành Duy Thức Luận Giảng Giải", "Luận", "Sách nói", "2014-01-03", 6881],
-    [1506, "luan-dai-thua-khoi-tin", "Luận Đại Thừa Khởi Tín", "Luận", "Sách nói", "2014-01-03", 5204],
-    [1505, "dai-thua-tuyet-doi-luan", "Đại Thừa Tuyệt Đối Luận", "Luận", "Sách nói", "2014-01-03", 4583],
-    [1493, "tuyen-tap-tung-niem-thay-thien-phuoc", "Tuyển Tập Tụng Niệm Thầy Thiện Phước", "Kinh tụng", "Sách nói", "2014-01-03", 4063],
-    [1491, "kinh-tam-dieu-tu-tam", "Kinh Tám Điều Từ Tâm", "Kinh tụng", "Sách nói", "2014-01-03", 4226],
-    [1490, "tuyen-tap-tung-niem-ht-thich-tri-quang", "Tuyển Tập Tụng Niệm - HT Thích Trí Quảng", "Kinh tụng", "Sách nói", "2014-01-03", 6748],
-    [1489, "kinh-duoc-su-sam-phap", "Kinh Dược Sư Sám Pháp", "Kinh tụng", "Sách nói", "2014-01-03", 6885],
-    [1488, "kinh-pho-mon", "Kinh Phổ Môn", "Kinh tụng", "Sách nói", "2014-01-03", 12010],
-    [1487, "kinh-lang-nghiem-cong-phu-khuya", "Kinh Lăng Nghiêm - Công Phu Khuya", "Kinh tụng", "Sách nói", "2014-01-03", 11424],
-    [1486, "niem-luc-tu-nam-mo-a-di-da-phat", "Niệm Lục Tự Nam Mô A Di Đà Phật", "Kinh tụng", "Sách nói", "2014-01-03", 22097],
-    [1485, "kinh-duoc-su", "Kinh Dược Sư", "Kinh tụng", "Sách nói", "2014-01-03", 28942],
-    [1484, "48-dai-nguyen-cua-duc-phat-a-di-da", "48 Đại Nguyện Của Đức Phật A Di Đà", "Kinh tụng", "Sách nói", "2014-01-03", 6787],
-    [1483, "kinh-vu-lan-bon", "Kinh Vu Lan Bồn", "Kinh tụng", "Sách nói", "2014-01-03", 14337],
-    [1482, "kinh-a-di-da", "Kinh A Di Đà", "Kinh tụng", "Sách nói", "2014-01-03", 33245],
-    [1481, "kinh-vo-luong-tho", "Kinh Vô Lượng Thọ", "Kinh tụng", "Sách nói", "2014-01-03", 15753],
-    [1480, "kinh-dieu-phap-lien-hoa", "Kinh Diệu Pháp Liên Hoa", "Kinh tụng", "Sách nói", "2014-01-03", 8155],
-    [1479, "kinh-tu-bi-thuy-sam", "Kinh Từ Bi Thủy Sám", "Kinh tụng", "Sách nói", "2014-01-03", 15076],
-    [1478, "kinh-dia-tang-bo-tat-bon-nguyen", "Kinh Địa Tạng Bồ Tát Bổn Nguyện", "Kinh tụng", "Sách nói", "2014-01-03", 108184],
-    [1477, "kinh-quan-the-am-dai-bi-tam-da-la-ni", "Kinh Quán Thế Âm Đại Bi Tâm Đà La Ni", "Kinh", "Sách nói", "2014-01-03", null],
-    [1443, "kinh-vo-luong-tho-trang-nghiem-thanh-tinh-binh-dang-giac", "Kinh Vô Lượng Thọ Trang Nghiêm Thanh Tịnh Bình Đẳng Giác", "Kinh", "Sách nói", "2014-01-03", null],
-    [1439, "kinh-quan-vo-luong-tho", "Kinh Quán Vô Lượng Thọ", "Kinh", "Sách nói", "2014-01-03", null],
-    [1436, "kinh-phap-bao-dan", "Kinh Pháp Bảo Đàn", "Kinh tụng", "Sách nói", "2014-01-03", 6866],
-    [1401, "kinh-dieu-phap-lien-hoa_-tieng-hoa", "Kinh Diệu Pháp Liên Hoa (tiếng Hoa)", "Kinh", "Sách nói", "2014-01-03", null],
-    [1400, "chu-kinh-tap-yeu", "Chư Kinh Tập Yếu", "Kinh", "Sách nói", "2014-01-03", null],
-    [3557, "tuyen-tap-truyen-ngan-phat-giao-vol-2", "Tuyển Tập Truyện Ngắn Phật Giáo Vol.2", "Truyện", "Sách nói", "2013-12-12", 4949],
-    [3503, "long-thanh-dang-thay", "Lòng Thành Dâng Thầy", "Truyện", "Sách nói", "2013-10-15", 3259],
-    [3499, "tuyen-tap-truyen-ngan-phat-giao-vol-1", "Tuyển Tập Truyện Ngắn Phật Giáo Vol.1", "Truyện", "Sách nói", "2013-08-19", 6311],
-    [3338, "tich-truyen-phap-cu-tap-3", "Tích Truyện Pháp Cú tập 3", "Truyện", "Sách nói", "2013-06-19", 6055],
-    [3318, "tich-truyen-phap-cu-tap-2", "Tích Truyện Pháp Cú tập 2", "Truyện", "Sách nói", "2013-04-20", 6844],
-    [3269, "tac-pham-nhu-sanh-tap-3", "Tác Phẩm Như Sanh - Tập 3", "Truyện", "Truyện ngắn Phật giáo Như Sanh", "2013-02-19", 3855]
-  ];
-  var NEWS = [
-    ["ket-thuc-tang-90-may-phat-phap-can-ban-dieu-phap-am.5088", "[Kết thúc] Tặng 90 máy Phật Pháp Căn Bản - Diệu Pháp Âm", "2020-11-13"],
-    ["tang-90-the-nho-videos-500-mon-an-chay.5087", "Tặng 90 thẻ nhớ videos 500 món ăn chay", "2020-11-13"],
-    ["cuoc-doi-duc-phat-thich-ca-mau-ni-phan-3-het.5086", "Cuộc Đời Đức Phật Thích Ca Mâu Ni (phần 3 - hết)", "2020-06-11"],
-    ["cuoc-doi-duc-phat-thich-ca-mau-ni-phan-2.5085", "Cuộc Đời Đức Phật Thích Ca Mâu Ni (phần 2)", "2020-06-11"],
-    ["cuoc-doi-duc-phat-thich-ca-mau-ni-phan-1.5084", "Cuộc Đời Đức Phật Thích Ca Mâu Ni (phần 1)", "2020-05-14"]
-  ];
-  var VIEWS = ["thu-vien", "yeu-thich", "tin-tuc", "di-chua", "gioi-thieu"];
-  var state = { cat: "", q: "", sort: "new" };
-  var favs = [];
-  var FKEY = "dpa-favs";
-
-  try { favs = JSON.parse(localStorage.getItem(FKEY) || "[]"); if (!Array.isArray(favs)) favs = []; } catch (e) { favs = []; }
-  function saveFavs() { try { localStorage.setItem(FKEY, JSON.stringify(favs)); } catch (e) {} }
-
-  function $(id) { return document.getElementById(id); }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function norm(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase(); }
-  function fmtDate(iso) { var p = iso.split("-"); return +p[2] + "/" + +p[1] + "/" + p[0]; }
-  function fmtNum(n) { return n.toLocaleString("vi-VN"); }
-  function catInfo(name) { for (var i = 0; i < CATS.length; i++) if (CATS[i][0] === name) return CATS[i]; return null; }
-
-  function rowHtml(w) {
-    var on = favs.indexOf(w[0]) > -1;
-    var initial = (w[3] || w[2]).charAt(0).toUpperCase();
-    var meta = (w[3] ? '<span class="cat">' + esc(w[3]) + "</span>" : "") +
-      "<span>Cập nhật " + fmtDate(w[5]) + "</span>" +
-      (w[6] != null ? "<span>" + fmtNum(w[6]) + " lượt tải</span>" : "");
-    return '<li class="row"><div class="tile" aria-hidden="true">' + esc(initial) + '</div>' +
-      '<div class="body"><a href="' + BASE + "dpa/" + w[1] + "." + w[0] + '/" target="_blank" rel="noopener">' + esc(w[2]) + "</a>" +
-      "<p>" + esc(w[4]) + '</p><div class="meta">' + meta + "</div></div>" +
-      '<button class="fav" type="button" data-id="' + w[0] + '" aria-pressed="' + on + '" aria-label="' + (on ? "Bỏ yêu thích: " : "Yêu thích: ") + esc(w[2]) + '">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></button></li>';
-  }
-
-  function sorted(arr, mode) {
-    var a = arr.slice();
-    if (mode === "dl") a.sort(function (x, y) { return (y[6] == null ? -1 : y[6]) - (x[6] == null ? -1 : x[6]) || (y[5] > x[5] ? 1 : -1); });
-    else if (mode === "az") a.sort(function (x, y) { return x[2].localeCompare(y[2], "vi"); });
-    else a.sort(function (x, y) { return y[5] > x[5] ? 1 : y[5] < x[5] ? -1 : y[0] - x[0]; });
-    return a;
-  }
-
-  function renderChips() {
-    var h = '<button class="chip" type="button" data-c="" aria-pressed="' + (state.cat === "") + '">Tất cả <small>994</small></button>';
-    CATS.forEach(function (c) {
-      h += '<button class="chip" type="button" data-c="' + esc(c[0]) + '" aria-pressed="' + (state.cat === c[0]) + '">' + esc(c[0]) + " <small>" + c[1] + "</small></button>";
-    });
-    $("chips").innerHTML = h;
-  }
-
-  function renderList() {
-    var q = norm(state.q.trim());
-    var items = W.filter(function (w) {
-      if (state.cat && w[3] !== state.cat) return false;
-      return !q || norm(w[2] + " " + w[4]).indexOf(q) > -1;
-    });
-    items = sorted(items, state.sort);
-    $("count").textContent = items.length + " tác phẩm hiển thị";
-    var info = state.cat ? catInfo(state.cat) : null;
-    if (!items.length) {
-      $("list").innerHTML = '<li class="empty">Không có tác phẩm khớp trong danh sách mẫu. ' +
-        '<a href="' + (info ? BASE + "dpa/categories/" + info[2] + "/" : BASE + "search/?type=resource") + '" target="_blank" rel="noopener">Tìm trên dieuphapam.net</a>.</li>';
-    } else {
-      $("list").innerHTML = items.map(rowHtml).join("");
-    }
-    $("srcnote").innerHTML = info
-      ? 'Mục ' + esc(info[0]) + " có " + info[1] + ' tác phẩm, ứng dụng đang có ' + W.filter(function (w) { return w[3] === info[0]; }).length + '. <a href="' + BASE + "dpa/categories/" + info[2] + '/" target="_blank" rel="noopener">Xem toàn bộ trên trang gốc</a>.'
-      : 'Ứng dụng đang có ' + W.length + ' trong 994 tác phẩm của thư viện. <a href="' + BASE + '" target="_blank" rel="noopener">Xem toàn bộ trên trang gốc</a>.';
-  }
-
-  function renderFavs() {
-    var items = sorted(W.filter(function (w) { return favs.indexOf(w[0]) > -1; }), "new");
-    $("favlist").innerHTML = items.length ? items.map(rowHtml).join("") :
-      '<li class="empty">Chưa có tác phẩm nào. Nhấn biểu tượng trái tim ở mục Thư viện để lưu lại.</li>';
-    $("favbadge").textContent = items.length ? "(" + items.length + ")" : "";
-  }
-
-  function renderNews() {
-    $("news").innerHTML = NEWS.map(function (n) {
-      return '<li><a href="' + BASE + "topics/" + n[0] + '/" target="_blank" rel="noopener">' + esc(n[1]) + '</a><div class="meta"><span>Đăng ' + fmtDate(n[2]) + "</span><span>dieuphapam</span></div></li>";
-    }).join("");
-  }
-
-  function route() {
-    var v = location.hash.replace("#", "");
-    if (VIEWS.indexOf(v) < 0) v = "thu-vien";
-    VIEWS.forEach(function (n) { $("v-" + n).hidden = n !== v; });
-    document.querySelectorAll("nav.tabs a").forEach(function (a) {
-      if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
-    if (v === "yeu-thich") renderFavs();
-    if (v === "di-chua" && !$("dichua").getAttribute("src")) $("dichua").src = "https://hoangson179vnpt-hue.github.io/di-chua-online/";
-    window.scrollTo(0, 0);
-  }
-
-  $("q").addEventListener("input", function (e) { state.q = e.target.value; renderList(); });
-  $("chips").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    state.cat = b.dataset.c; renderChips(); renderList();
-  });
-  $("sort").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    state.sort = b.dataset.s;
-    document.querySelectorAll("#sort button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-    renderList();
-  });
-  document.addEventListener("click", function (e) {
-    var f = e.target.closest(".fav");
-    if (f) {
-      var id = +f.dataset.id, i = favs.indexOf(id);
-      if (i > -1) favs.splice(i, 1); else favs.push(id);
-      saveFavs(); renderList(); renderFavs();
-      return;
-    }
-    var c = e.target.closest(".copy");
-    if (c) {
-      var el = $(c.dataset.copy), txt = el.textContent;
-      var done = function () { c.textContent = "Đã chép"; setTimeout(function () { c.textContent = "Chép"; }, 1500); };
-      var fallback = function () {
-        var r = document.createRange(); r.selectNodeContents(el);
-        var s = getSelection(); s.removeAllRanges(); s.addRange(r); c.textContent = "Đã chọn";
-      };
-      try { navigator.clipboard.writeText(txt).then(done, fallback); } catch (err) { fallback(); }
-    }
-  });
-  window.addEventListener("hashchange", route);
-
-  renderChips(); renderList(); renderNews(); renderFavs(); route();
-})();
-</script>
-
-</body></html>
+        <!-- Bảng Cầu An / Viết Lời Nguyện -->
+        <div class="w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-md">
+            <h3 class="text-sm font-semibold text-amber-400/90 mb-3 flex items-center">
+                <i class="fa-solid fa-feather-pointed mr-2"></i> Gửi Lời Nguyện Cầu Bình An
+            </h3>
+            <div class="space-y-3">
+                <input type="text" id="wish-name" placeholder="Họ và tên thí chủ..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+                <textarea id="wish-content" rows="2" placeholder="Nhập lời nguyện cầu (Sức khỏe, gia đạo, công danh...)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500 resize-none"></textarea>
+                <button onclick="submitWish()" class="w-full bg-gradient-to-r from-amber-600 to-amber-500 text-slate-950 font-bold py-2.5 rounded-xl text-sm shadow-md active:scale-95 transition">
+                    Th
