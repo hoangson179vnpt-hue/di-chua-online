@@ -3,115 +3,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Đi Chùa Online - Cầu An & Tịnh Tâm</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Đi Chùa Online - Nam Mô A Di Đà Phật</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts chuẩn Tiếng Việt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap');
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0f172a;
-            color: #e2e8f0;
-            overflow-x: hidden;
+        * {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
-        .serif-font {
+        .font-serif-vn {
             font-family: 'Noto Serif', serif;
         }
+        body {
+            background-color: #0b0f19;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+        /* Hào quang xoay nhẹ sau lưng Phật */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .halo-spin {
+            animation: spinSlow 25s linear infinite;
+            transform-origin: center;
+        }
         /* Hiệu ứng khói nhang bay */
-        @keyframes riseUp {
-            0% { transform: translateY(0) scale(1); opacity: 0.8; }
-            50% { transform: translateY(-40px) scale(1.2); opacity: 0.4; }
-            100% { transform: translateY(-90px) scale(1.5); opacity: 0; }
+        @keyframes smokeRise {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            30% { opacity: 0.6; }
+            100% { transform: translateY(-85px) scale(1.6); opacity: 0; }
         }
-        .smoke-particle {
-            animation: riseUp 3s infinite ease-out;
+        .smoke-1 { animation: smokeRise 3.5s infinite ease-out; }
+        .smoke-2 { animation: smokeRise 4s infinite ease-out 1.2s; }
+        .smoke-3 { animation: smokeRise 3.2s infinite ease-out 2.1s; }
+
+        /* Hiệu ứng rung khi gõ mõ / lắc xăm */
+        @keyframes shakeItem {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-8deg) scale(0.95); }
+            50% { transform: rotate(8deg) scale(0.95); }
+            75% { transform: rotate(-4deg) scale(0.98); }
         }
-        /* Hiệu ứng hào quang / đốm sáng */
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 0.7; transform: scale(1.08); }
-        }
-        .glow-effect {
-            animation: pulseGlow 4s infinite ease-in-out;
+        .animate-shake {
+            animation: shakeItem 0.35s ease-in-out;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between max-w-md mx-auto relative shadow-2xl border-x border-slate-800">
+<body class="min-h-screen flex flex-col max-w-md mx-auto bg-[#0f1422] border-x border-amber-900/30 shadow-2xl relative">
 
-    <!-- Header -->
-    <header class="bg-slate-900/90 backdrop-blur-md sticky top-0 z-50 px-4 py-3 border-b border-amber-900/30 flex justify-between items-center">
-        <div class="flex items-center space-x-2">
-            <i class="fa-solid fa-gopuram text-amber-500 text-xl"></i>
-            <h1 class="serif-font font-bold text-amber-400 text-lg tracking-wide">Đi Chùa Online</h1>
+    <!-- Thanh Tiêu Đề -->
+    <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-amber-800/40 px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <span class="text-amber-400 text-xl">🪷</span>
+            <h1 class="font-serif-vn font-bold text-amber-400 text-base sm:text-lg">Đi Chùa Online</h1>
         </div>
-        <div class="flex items-center space-x-3 text-sm">
-            <span id="digital-clock" class="text-slate-400 font-mono">00:00:00</span>
-            <button onclick="toggleAudio()" id="audio-btn" class="bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-full text-xs flex items-center space-x-1 active:scale-95 transition">
-                <i class="fa-solid fa-volume-high" id="audio-icon"></i>
-                <span id="audio-text">Nhạc thiền</span>
+        <div class="flex items-center gap-2">
+            <span id="clock" class="text-xs text-slate-400 font-mono bg-slate-900 px-2 py-1 rounded border border-slate-800">00:00</span>
+            <button onclick="ringBell()" class="bg-amber-500/20 active:bg-amber-500/40 text-amber-300 border border-amber-500/40 px-2.5 py-1 rounded-full text-xs font-medium flex items-center gap-1 transition">
+                <span>🔔</span>
+                <span>Thỉnh Chuông</span>
             </button>
         </div>
     </header>
 
-    <!-- Main Content Area -->
-    <main class="flex-1 flex flex-col items-center justify-start p-4 space-y-6 relative pb-24">
-        
-        <!-- Khu vực Điện Thờ (Chính Điện) -->
-        <div class="w-full bg-gradient-to-b from-amber-950/40 via-slate-900/80 to-slate-900 border border-amber-900/40 rounded-2xl p-5 text-center relative overflow-hidden shadow-inner">
-            <!-- Hào quang Phật đài -->
-            <div class="absolute top-8 left-1/2 -translate-x-1/2 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl glow-effect pointer-events-none"></div>
+    <!-- Nội Dung Chính -->
+    <main class="flex-1 p-4 pb-24 space-y-5">
 
-            <!-- Tượng Phật / Biểu tượng chính -->
-            <div class="relative z-10 my-2">
-                <div class="w-24 h-24 mx-auto rounded-full bg-gradient-to-tr from-amber-600 to-amber-300 flex items-center justify-center shadow-lg border-2 border-amber-200/50 mb-3">
-                    <i class="fa-solid fa-hands-praying text-4xl text-slate-950"></i>
-                </div>
-                <h2 class="serif-font text-xl font-bold text-amber-300">Đại Hùng Bảo Điện</h2>
-                <p class="text-xs text-amber-200/70 italic mt-1">"Tâm thành kính - Phước đức vô lượng"</p>
-            </div>
+        <!-- Khu Vực Chính Điện - Tôn Tượng Đức Phật A Di Đà -->
+        <section class="bg-gradient-to-b from-amber-950/50 via-[#141b2d] to-[#0f1422] border border-amber-700/40 rounded-2xl p-4 text-center relative overflow-hidden shadow-lg">
+            
+            <!-- Ánh sáng hào quang nền -->
+            <div class="absolute top-4 left-1/2 -translate-x-1/2 w-56 h-56 bg-amber-500/15 rounded-full blur-2xl pointer-events-none"></div>
 
-            <!-- Ổ cắm nhang (Lư hương) & Khói -->
-            <div class="relative mt-8 pt-4 flex flex-col items-center">
-                <!-- Khói nhang (Hiển thị khi thắp) -->
-                <div id="smoke-container" class="absolute -top-10 flex space-x-2 hidden">
-                    <div class="w-2 h-12 bg-slate-400/20 rounded-full blur-sm smoke-particle"></div>
-                    <div class="w-3 h-16 bg-slate-400/20 rounded-full blur-sm smoke-particle" style="animation-delay: 1s;"></div>
-                    <div class="w-2 h-14 bg-slate-400/20 rounded-full blur-sm smoke-particle" style="animation-delay: 0.5s;"></div>
-                </div>
+            <!-- Tượng Phật A Di Đà Vector (SVG sắc nét, không bao giờ lỗi ảnh) -->
+            <div class="relative z-10 flex flex-col items-center">
+                <div class="w-44 h-44 relative flex items-center justify-center">
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_0_15px_rgba(245,158,11,0.45)]">
+                        <defs>
+                            <radialGradient id="haloGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+                                <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.4"/>
+                                <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="goldBody" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="50%" stop-color="#eab308"/>
+                                <stop offset="100%" stop-color="#a16207"/>
+                            </linearGradient>
+                            <linearGradient id="robeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#d97706"/>
+                                <stop offset="100%" stop-color="#78350f"/>
+                            </linearGradient>
+                        </defs>
 
-                <!-- Lư hương -->
-                <div class="w-40 h-10 bg-amber-900/80 border border-amber-700/60 rounded-t-full rounded-b-lg flex items-center justify-center shadow-md relative">
-                    <div class="w-32 h-2 bg-amber-950 rounded-full"></div>
-                    <!-- Cây nhang cắm -->
-                    <div id="incense-stick" class="absolute -top-8 w-1 h-10 bg-amber-600 rounded-full hidden">
-                        <div class="absolute top-0 left-0 w-1 h-2 bg-red-500 rounded-full animate-pulse"></div>
-                    </div>
-                </div>
-            </div>
+                        <!-- Vòng hào quang tỏa sáng -->
+                        <circle cx="100" cy="78" r="65" fill="url(#haloGrad)"/>
+                        <g class="halo-spin" opacity="0.55">
+                            <circle cx="100" cy="78" r="52" fill="none" stroke="#fde047" stroke-width="1.2" stroke-dasharray="4 4"/>
+                            <circle cx="100" cy="78" r="44" fill="none" stroke="#f59e0b" stroke-width="1"/>
+                        </g>
 
-            <!-- Hành động Thắp Nhang & Gieo Quẻ -->
-            <div class="grid grid-cols-2 gap-3 mt-6">
-                <button onclick="burnIncense()" class="bg-amber-600 hover:bg-amber-500 text-slate-950 font-semibold py-2.5 px-4 rounded-xl shadow-lg flex items-center justify-center space-x-2 active:scale-95 transition text-sm">
-                    <i class="fa-solid fa-fire-flame-curved"></i>
-                    <span id="incense-btn-text">Thắp Nhang</span>
-                </button>
-                <button onclick="openFortuneModal()" class="bg-slate-800 hover:bg-slate-700 border border-amber-500/40 text-amber-400 font-semibold py-2.5 px-4 rounded-xl shadow-lg flex items-center justify-center space-x-2 active:scale-95 transition text-sm">
-                    <i class="fa-solid fa-signs-post"></i>
-                    <span>Xin Quẻ Thẻ</span>
-                </button>
-            </div>
-        </div>
+                        <!-- Tòa Sen -->
+                        <path d="M45 168 Q100 185 155 168 Q135 155 100 158 Q65 155 45 168 Z" fill="#f472b6" opacity="0.85"/>
+                        <path d="M55 162 Q100 176 145 162 Q125 148 100 152 Q75 148 55 162 Z" fill="#fbcfe8"/>
+                        <path d="M70 156 Q100 166 130 156 Q115 145 100 148 Q85 145 70 156 Z" fill="#fde047"/>
 
-        <!-- Bảng Cầu An / Viết Lời Nguyện -->
-        <div class="w-full bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-md">
-            <h3 class="text-sm font-semibold text-amber-400/90 mb-3 flex items-center">
-                <i class="fa-solid fa-feather-pointed mr-2"></i> Gửi Lời Nguyện Cầu Bình An
-            </h3>
-            <div class="space-y-3">
-                <input type="text" id="wish-name" placeholder="Họ và tên thí chủ..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500">
-                <textarea id="wish-content" rows="2" placeholder="Nhập lời nguyện cầu (Sức khỏe, gia đạo, công danh...)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-amber-500 resize-none"></textarea>
-                <button onclick="submitWish()" class="w-full bg-gradient-to-r from-amber-600 to-amber-500 text-slate-950 font-bold py-2.5 rounded-xl text-sm shadow-md active:scale-95 transition">
-                    Th
+                        <!-- Thân & Áo Cà Sa Phật A Di Đà -->
+                        <path d="M62 152 C62 115, 75 98, 100 98 C125 98, 138 115, 138 152 Z" fill="url(#robeGrad)" stroke="#fbbf24" stroke-width="1.5"/>
+                        <!-- Nếp áo chéo -->
+                        <path d="M76 104 Q102 128 134 146" fill="none" stroke="#fde047" stroke-width="2" opacity="0.8"/>
+                        <path d="M124 104 Q96 125 66 146" fill="none" stroke="#fde047" stroke-width="1.5" opacity="0.6"/>
+                        
+                        <!-- Chữ Vạn trước ngực -->
+                        <path d="M97 115 h6 M100 112 v6 M97 112 v3 M103 118 v-3 M100 112 h3 M97 118 h3" stroke="#fef08a" stroke-width="1.3" stroke-linecap="round"/>
+
+                        <!-- Thủ Ấn Thiền Định / Tiếp Dẫn -->
+                        <ellipse cx="100" cy="138" rx="14" ry="7" fill="url(#goldBody)" stroke="#92400e" stroke-width="1"/>
+                        <path d="M92 138 Q100 133 108 138" fill="none" stroke="#78350f" stroke-width="1.2"/>
+
+                        <!-- Cổ & Khuôn mặt từ bi -->
+                        <rect x="93" y="88" width="14" height="12" rx="4" fill="url(#goldBody)"/>
+                        <!-- Tai dài -->
+                        <ellipse cx="81" cy="74" rx="3" ry="9" fill="url(#goldBody)"/>
+                        <ellipse cx="119" cy="74" rx="3" ry="9" fill="url(#goldBody)"/>
+                        <!-- Khuôn mặt -->
+                        <path d="M83 68 C83 54, 117 54, 117 68 C117 84, 108 91, 100 91 C92 91, 83 84, 83 68 Z" fill="url(#goldBody)" stroke="#b45309" stroke-width="0.8"/>
+                        
+                        <!-- Tóc xoắn ốc & Nhục kế -->
+                        <path d="M82 65 C82 48, 118 48, 118 65 C112 58, 88 58, 82 65 Z" fill="#1e293b"/>
+                        <circle cx="100" cy="49" r="7" fill="#1e293b"/>
+                        <circle cx="100" cy="46" r="2.2" fill="#ef4444"/> <!-- Bạch hào / Đỉnh châu -->
+
+                        <!-- Bạch hào giữa trán -->
+                        <circle cx="100" cy="64" r="1.4" fill="#fef08a"/>
+                        <!-- Đôi mắt khép hờ từ bi -->
+                        <path d="M89 69 Q93 72 97 69" fill="none" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/>
+                        <path d="M103 69 Q107 72 111 69" fill="none" stroke
