@@ -20,6 +20,9 @@
             background-color: #0b0f19;
             color: #f1f5f9;
             overflow-x: hidden;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
         }
         @keyframes spinSlow {
             from { transform: rotate(0deg); }
@@ -49,9 +52,9 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col max-w-md mx-auto bg-[#0f1422] border-x border-amber-900/30 shadow-2xl relative">
+<body class="min-h-screen flex flex-col w-full bg-[#0f1422] relative pb-20">
 
-    <header class="sticky top-0 z-40 bg-[#0b0f19]/90 backdrop-blur-md border-b border-amber-800/40 px-4 py-3 flex items-center justify-between">
+    <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur-md border-b border-amber-800/40 px-4 py-3 flex items-center justify-between w-full">
         <div class="flex items-center gap-2">
             <span class="text-amber-400 text-xl">🪷</span>
             <h1 class="font-serif-vn font-bold text-amber-400 text-base sm:text-lg">Đi Chùa Online</h1>
@@ -65,7 +68,7 @@
         </div>
     </header>
 
-    <main class="flex-1 p-4 pb-24 space-y-5">
+    <main class="flex-1 p-4 space-y-5 w-full max-w-2xl mx-auto">
         <section class="bg-gradient-to-b from-amber-950/50 via-[#141b2d] to-[#0f1422] border border-amber-700/40 rounded-2xl p-4 text-center relative overflow-hidden shadow-lg">
             <div class="absolute top-4 left-1/2 -translate-x-1/2 w-56 h-56 bg-amber-500/15 rounded-full blur-2xl pointer-events-none"></div>
 
@@ -106,6 +109,4 @@
                         <ellipse cx="81" cy="74" rx="3" ry="9" fill="url(#goldBody)"/>
                         <ellipse cx="119" cy="74" rx="3" ry="9" fill="url(#goldBody)"/>
                         <path d="M83 68 C83 54, 117 54, 117 68 C117 84, 108 91, 100 91 C92 91, 83 84, 83 68 Z" fill="url(#goldBody)" stroke="#b45309" stroke-width="0.8"/>
-                        <path d="M82 65 C82 48, 118 48, 118 65 C112 58, 88 58, 82 65 Z" fill="#1e293b"/>
-                        <circle cx="100" cy="49" r="7" fill="#1e293b"/>
-                        <circle cx="100" cy="46" r="2.2" fill="#ef4444"/>
+                        <path
