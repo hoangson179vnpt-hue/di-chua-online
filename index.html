@@ -164,6 +164,64 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   box-shadow:0 0 6cqw rgba(232,196,106,.5);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 4cqw rgba(232,196,106,.35)}50%{transform:scale(1.05);box-shadow:0 0 9cqw rgba(232,196,106,.8)}}
 .i-note{margin-top:5cqw;font-size:3.8cqw;color:var(--gold);font-weight:600}
+
+/* ===== v2: phật tử quỳ lạy, công đức, xếp hạng ===== */
+#bottom{gap:1.8cqw;padding-bottom:6cqw}
+.titlebar{height:7cqw;margin-top:1.5cqw;gap:2cqw;font-size:3cqw;letter-spacing:.06em;justify-content:flex-start}
+.titlebar .tt{flex:1;white-space:nowrap}
+.cnt{font-size:3.6cqw;font-weight:800;letter-spacing:0;color:var(--cream);white-space:nowrap}
+.cnt b{color:var(--gold-soft);font-size:4.2cqw;margin-left:.4cqw;display:inline-block}
+.pop{animation:popk .5s ease-out}
+@keyframes popk{0%{transform:scale(1)}40%{transform:scale(1.3)}100%{transform:scale(1)}}
+.notice{height:13cqw}
+.n-name{font-size:5.6cqw}.n-text{font-size:3.9cqw}
+
+.hall{position:relative;flex:none;height:21cqw;border-radius:3cqw;border:.3cqw solid rgba(232,196,106,.35);
+  background:linear-gradient(180deg,rgba(94,11,21,.55),rgba(36,10,8,.78));overflow:hidden;
+  display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);padding:.6cqw 1cqw}
+.hall::before{content:"";position:absolute;left:30%;right:30%;top:0;bottom:0;
+  background:linear-gradient(90deg,transparent,rgba(163,24,42,.35),transparent)}
+.hall-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:3.6cqw;font-weight:600;color:var(--gold);padding:0 6cqw}
+.hall.has .hall-empty{display:none}
+.dev{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+.dev svg{width:5.4cqw;height:6.6cqw;overflow:visible;transform-origin:50% 100%}
+.dev .tag{margin-top:.2cqw;max-width:100%;padding:0 1.2cqw;font-size:2.8cqw;font-weight:700;line-height:3.2cqw;
+  color:var(--gold-soft);background:rgba(0,0,0,.55);border-radius:1cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dev.enter{animation:devIn .8s ease-out}
+@keyframes devIn{from{opacity:0;transform:translateY(-5cqw) scale(.6)}to{opacity:1;transform:none}}
+.dev.bow svg{animation:bow 1.5s ease-in-out}
+@keyframes bow{0%,100%{transform:none}30%,65%{transform:translateY(.7cqw) scaleY(.82)}}
+
+.actions2{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.8cqw}
+.chip{height:9.5cqw;display:flex;align-items:center;gap:1.2cqw;padding:0 1.4cqw;border-radius:2.6cqw;border:.3cqw solid var(--gold-deep);
+  background:linear-gradient(180deg,#b01c30,#5e0b15);box-shadow:0 .6cqw 0 #2f0509;text-align:left;transition:transform .1s}
+.chip:active{transform:translateY(.5cqw)}
+.chip i{flex:none;width:5.2cqw;height:5.2cqw;border-radius:50%;background:var(--gold);color:#5e0b15;
+  font:800 3.4cqw/5.2cqw 'Noto Serif',serif;text-align:center;font-style:normal}
+.chip .t{display:flex;flex-direction:column;line-height:1.1;min-width:0;overflow:hidden}
+.chip .cl{font-weight:800;font-size:3.3cqw}
+.chip .t b{font-size:2.8cqw;color:var(--gold-soft);font-weight:700;white-space:nowrap}
+
+.row2{flex:1;min-height:0;display:flex;gap:2cqw}
+.row2 .wall{flex:1.3;min-width:0}
+.lanes{grid-template-rows:repeat(2,1fr)}
+.wall-h{font-size:2.9cqw;padding:1cqw 0 .2cqw}
+.board{flex:1;min-width:0;border-radius:3.5cqw;border:.35cqw solid rgba(232,196,106,.5);
+  background:linear-gradient(180deg,rgba(163,24,42,.35),rgba(40,10,10,.6));display:flex;flex-direction:column;overflow:hidden}
+.board-h{text-align:center;font-size:2.9cqw;font-weight:800;letter-spacing:.08em;color:var(--gold);padding:1cqw 0 .2cqw;white-space:nowrap}
+.bi{flex:1;display:flex;align-items:center;gap:1cqw;padding:0 2cqw;font-size:3.2cqw;font-weight:700;min-height:0}
+.bi i{flex:none;width:4.2cqw;height:4.2cqw;border-radius:50%;background:var(--gold);color:#5e0b15;font:800 2.8cqw/4.2cqw 'Noto Serif',serif;text-align:center;font-style:normal}
+.bi .bn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--cream)}
+.bi b{flex:none;color:var(--gold-soft);font-size:3cqw}
+
+.soc{position:absolute;z-index:25;width:30cqw;padding:1.4cqw 2cqw 1.6cqw;border-radius:2cqw;pointer-events:none;
+  background:linear-gradient(180deg,rgba(143,20,34,.88),rgba(80,10,18,.9));border:.3cqw solid var(--gold);
+  box-shadow:0 0 3cqw rgba(0,0,0,.5);animation:socIn 6.5s ease forwards}
+@keyframes socIn{0%{opacity:0;transform:translateY(3cqw)}8%{opacity:1;transform:none}85%{opacity:1}100%{opacity:0}}
+.soc .s-h{font-size:2.4cqw;font-weight:800;letter-spacing:.14em;color:var(--gold)}
+.soc .s-n{font-size:3.6cqw;font-weight:800;color:var(--gold-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc .s-t{font-size:3.3cqw;font-weight:600;line-height:1.25;color:var(--cream);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 </style>
 </head>
 <body>
@@ -174,7 +232,11 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
   <symbol id="i-chuong" viewBox="0 0 48 48"><path stroke="none" d="M24 7c-9 0-12.500 8-12.500 16v7l-4.500 5.500h34L36.500 30v-7C36.500 15 33 7 24 7z"/><circle cx="24" cy="5.500" r="2.500" stroke="none"/><circle cx="24" cy="41" r="3.200" stroke="none"/></symbol>
   <symbol id="i-mo" viewBox="0 0 48 48"><ellipse cx="22" cy="29" rx="17" ry="13.500" stroke="none"/><path fill="none" stroke="#5e0b15" stroke-width="2.600" stroke-linecap="round" d="M9.500 31q12.500 6 25 0"/><line x1="40" y1="5" x2="31" y2="20" stroke-width="3" stroke-linecap="round"/><circle cx="41" cy="4.500" r="3.800" stroke="none"/></symbol>
   <symbol id="i-xam" viewBox="0 0 48 48"><path stroke="none" d="M13 19h22l-2.500 25h-17z"/><g stroke-width="2.600" stroke-linecap="round"><line x1="18" y1="19" x2="14" y2="4"/><line x1="24" y1="19" x2="24" y2="2"/><line x1="30" y1="19" x2="34" y2="4"/></g></symbol>
+  <symbol id="i-kneel" viewBox="0 0 40 50"><ellipse cx="20" cy="46" rx="17" ry="4" fill="rgba(0,0,0,.35)"/><path d="M7 44c0-12 4-22 13-22s13 10 13 22c0 3-4 4.500-13 4.500S7 47 7 44z" fill="var(--robe)"/><path d="M12 27c3 5 13 5 16 0" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.500"/><circle cx="20" cy="12" r="6.500" fill="#f1cfa8"/><path d="M13.500 11.500c0-6 3-8 6.500-8s6.500 2 6.500 8c-2-3-4-4-6.500-4s-4.500 1-6.500 4z" fill="#2b1a12"/><ellipse cx="20" cy="31" rx="4.500" ry="3.200" fill="#f1cfa8"/></symbol>
 </svg>
+
+<!-- Nhạc nền: đặt file nhạc cùng thư mục, tên nhac-nen.mp3 (hoặc dùng ?music=ten-file.mp3) -->
+<audio id="bgm" src="nhac-nen.mp3" loop preload="auto"></audio>
 
 <main id="stage">
   <!-- Nửa trên: bàn thờ -->
@@ -187,17 +249,30 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
 
   <!-- Nửa dưới: tương tác -->
   <section id="bottom">
-    <div class="titlebar" id="titlebar"><span>🪷 ĐI CHÙA ONLINE</span><span>Lượt thành tâm<b id="count">0</b></span></div>
-    <div id="notice" class="notice"><div id="nName" class="n-name">Nam Mô A Di Đà Phật</div><div id="nText" class="n-text">Thành tâm lễ Phật · An lạc mỗi ngày</div></div>
-    <div class="actions">
-      <button class="btn" data-act="huong"><svg><use href="#i-huong"/></svg>Thắp<br>hương<small>gõ 1</small></button>
-      <button class="btn" data-act="chuong"><svg><use href="#i-chuong"/></svg>Thỉnh<br>chuông<small>gõ 2</small></button>
-      <button class="btn" data-act="xam"><svg><use href="#i-xam"/></svg>Xin<br>xăm<small>gõ 3</small></button>
-      <button class="btn" data-act="mo"><svg><use href="#i-mo"/></svg>Gõ<br>mõ<small>gõ 4</small></button>
+    <div class="titlebar" id="titlebar">
+      <span class="tt">🪷 ĐI CHÙA ONLINE</span>
+      <span class="cnt">🙏<b id="cPeople">0</b></span>
+      <span class="cnt">✦<b id="cCD">0</b> CĐ</span>
     </div>
-    <div class="wall">
-      <div class="wall-h">✦ BẢNG ƯỚC NGUYỆN ✦</div>
-      <div class="lanes"><div class="lane"></div><div class="lane"></div><div class="lane"></div></div>
+    <div id="notice" class="notice"><div id="nName" class="n-name">Nam Mô A Di Đà Phật</div><div id="nText" class="n-text">Thành tâm lễ Phật · An lạc mỗi ngày</div></div>
+    <div class="hall" id="hall"><div class="hall-empty">Chưa có phật tử nào vào lễ<br>Gõ 1 để thắp hương</div></div>
+    <div class="actions2">
+      <button class="chip" data-act="huong"><i>1</i><span class="t"><span class="cl">Hương</span><b id="kHuong">0</b></span></button>
+      <button class="chip" data-act="chuong"><i>2</i><span class="t"><span class="cl">Chuông</span><b id="kChuong">0</b></span></button>
+      <button class="chip" data-act="xam"><i>3</i><span class="t"><span class="cl">Xăm</span><b id="kXam">0</b></span></button>
+      <button class="chip" data-act="mo"><i>4</i><span class="t"><span class="cl">Mõ</span><b id="kMo">0</b></span></button>
+    </div>
+    <div class="row2">
+      <div class="wall">
+        <div class="wall-h">✦ ƯỚC NGUYỆN ✦</div>
+        <div class="lanes"><div class="lane"></div><div class="lane"></div></div>
+      </div>
+      <div class="board">
+        <div class="board-h">🏆 TẤM LÒNG THÀNH</div>
+        <div class="bi"><i>1</i><span class="bn">—</span><b></b></div>
+        <div class="bi"><i>2</i><span class="bn">—</span><b></b></div>
+        <div class="bi"><i>3</i><span class="bn">—</span><b></b></div>
+      </div>
     </div>
   </section>
 
@@ -254,9 +329,15 @@ button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none
       <button class="hbtn" data-h="xam">Xin xăm</button>
       <button class="hbtn" data-h="nguyen">Gửi điều ước</button>
       <button class="hbtn" data-h="close">Đóng bảng</button>
+      <button class="hbtn" data-h="reset">Xóa điểm CĐ</button>
     </div>
     <textarea id="hPaste" placeholder="Dán comment, mỗi dòng 1 người. Ví dụ:&#10;An: 1&#10;Bình: ước cả nhà bình an&#10;Chi: 3"></textarea>
     <button class="hbtn" style="width:100%" data-h="paste">Xử lý các dòng đã dán</button>
+    <input type="text" id="hServer" placeholder="Địa chỉ máy chủ live (https://...onrender.com)" autocomplete="off" style="margin-top:3cqw">
+    <button class="hbtn" style="width:100%" data-h="server">Kết nối live TikTok</button>
+    <div id="hLive" style="font-size:3.6cqw;color:var(--gold);margin-top:2cqw">Kết nối live: chưa nối</div>
+    <div style="font-size:3.8cqw;font-weight:600;margin-top:3cqw">Âm lượng nhạc nền: <b id="hVolTxt">35</b>%</div>
+    <input type="range" id="hVol" min="0" max="100" value="35" style="width:100%;height:9cqw;margin:1cqw 0 2cqw">
     <div class="hrow">
       <label><input type="checkbox" id="hAuto" checked> Tự động chuông mõ</label>
       <label><input type="checkbox" id="hMute"> Tắt tiếng</label>
@@ -332,8 +413,9 @@ const SEEDS = [
 
 const IDLE = [
  { n: 'Nam Mô A Di Đà Phật', t: 'Tâm an — vạn sự an' },
- { n: 'Gõ 1 để thắp hương', t: 'Gõ 2 thỉnh chuông · Gõ 3 xin xăm · Gõ 4 gõ mõ' },
- { n: 'Gõ “ước + điều ước”', t: 'Lời nguyện sẽ trôi trên bảng ước nguyện' },
+ { n: 'Gõ 1 để thắp hương', t: '2 thỉnh chuông · 3 xin xăm · 4 gõ mõ' },
+ { n: 'Gõ “ước + điều ước”', t: 'Lời nguyện trôi trên bảng · +10 CĐ' },
+ { n: 'Mọi comment đều được ghi', t: 'Niệm Phật vào sổ cầu an · +2 CĐ' },
  { n: 'Thành tâm lễ Phật', t: 'Chúc mọi người bình an, hoan hỉ' }
 ];
 
@@ -538,7 +620,7 @@ setInterval(() => {
   if (nq.length) { const n = nq.shift(); showNotice(n.name, n.text, nq.length > 2 ? 2600 : 4300, false); }
   else { const i = IDLE[idleI++ % IDLE.length]; showNotice(i.n, i.t, 7000, true); }
 }, 300);
-const bump = () => { state.count++; $('#count').textContent = state.count; };
+const bump = () => {};
 
 /* ================= BẢNG ƯỚC NGUYỆN ================= */
 const lanes = [...document.querySelectorAll('.lane')];
@@ -573,7 +655,7 @@ const xam = $('#xam'), xbox = document.querySelector('.xam-box'), tube = $('#tub
 const xq = []; let xBusy = false;
 function xinXam(name) {
   name = clean(name) || 'Phật tử';
-  bump(); pushNotice({ name, text: 'Đang lắc ống xăm đầu ngày…' });
+  score(name, 10, 'xam'); pushNotice({ name, text: 'Đang lắc ống xăm đầu ngày (+10 CĐ)' });
   xq.push(name); if (xq.length > 4) xq.shift();
   runXam();
 }
@@ -600,29 +682,108 @@ async function runXam() {
   }
 }
 
+/* ================= ĐIỂM CÔNG ĐỨC · PHẬT TỬ · XẾP HẠNG (lưu trên trình duyệt đang chạy trang) ================= */
+const SKEY = 'dichua_tot_v2';
+let tot = { huong: 0, chuong: 0, xam: 0, mo: 0, cd: 0 }, people = {};
+try { const sv = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (sv) { tot = Object.assign(tot, sv.tot); people = sv.people || {}; } } catch (e) {}
+let saveT = 0;
+function save() {
+  clearTimeout(saveT);
+  saveT = setTimeout(() => { try {
+    people = Object.fromEntries(Object.entries(people).sort((a, b) => b[1] - a[1]).slice(0, 300));
+    localStorage.setItem(SKEY, JSON.stringify({ tot, people }));
+  } catch (e) {} }, 800);
+}
+const fmt = n => Number(n).toLocaleString('vi-VN');
+function pop(el) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+function renderCounters() {
+  $('#cPeople').textContent = fmt(Object.keys(people).length);
+  $('#cCD').textContent = fmt(tot.cd);
+  $('#kHuong').textContent = fmt(tot.huong); $('#kChuong').textContent = fmt(tot.chuong);
+  $('#kXam').textContent = fmt(tot.xam); $('#kMo').textContent = fmt(tot.mo);
+}
+function renderBoard() {
+  const top = Object.entries(people).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  document.querySelectorAll('.bi').forEach((row, i) => {
+    const t = top[i]; row.querySelector('.bn').textContent = t ? t[0] : '—'; row.querySelector('b').textContent = t ? fmt(t[1]) : '';
+  });
+}
+function score(name, cd, kind) {
+  if (kind && tot[kind] !== undefined) tot[kind]++;
+  tot.cd += cd; people[name] = (people[name] || 0) + cd;
+  renderCounters(); renderBoard(); pop($('#cCD')); save(); touchDev(name);
+}
+
+// phật tử quỳ lạy: mỗi người xem một nhân vật, tối đa 12 người (người lâu không hoạt động nhất sẽ nhường chỗ)
+const hall = $('#hall'), HALL_MAX = 12, devs = new Map();
+const ROBES = ['#8fa3c7', '#b9a07a', '#8fb59a', '#c79a9a', '#a69ac7', '#7fb0b8'];
+function robeOf(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return ROBES[h % ROBES.length]; }
+function shortName(n) {  // tên ngắn dưới nhân vật: 2 từ cuối nếu vừa, không thì từ cuối
+  const w = String(n).trim().split(/\s+/); const two = w.slice(-2).join(' ');
+  return two.length <= 7 ? two : w[w.length - 1];
+}
+function touchDev(name) {
+  let d = devs.get(name);
+  if (!d) {
+    const el = document.createElement('div'); el.className = 'dev enter';
+    el.innerHTML = '<svg viewBox="0 0 40 50"><use href="#i-kneel"/></svg><span class="tag"></span>';
+    el.querySelector('svg').style.setProperty('--robe', robeOf(name));
+    el.querySelector('.tag').textContent = shortName(name);
+    if (devs.size >= HALL_MAX) {
+      let oldest = null; for (const [k, v] of devs) if (oldest === null || v.t < devs.get(oldest).t) oldest = k;
+      devs.get(oldest).el.replaceWith(el); devs.delete(oldest);
+    } else hall.appendChild(el);
+    d = { el, t: 0 }; devs.set(name, d); hall.classList.add('has');
+  }
+  d.t = Date.now();
+  d.el.classList.remove('bow'); void d.el.offsetWidth; d.el.classList.add('bow');
+}
+
+// sổ cầu an: khung nhỏ hiện tên và lời comment trên bàn thờ
+let socN = 0;
+function showSoc(name, text) {
+  const olds = stage.querySelectorAll('.soc'); if (olds.length >= 4) olds[0].remove();
+  const el = document.createElement('div'); el.className = 'soc';
+  el.style.left = (socN++ % 2 === 0 ? 2 : 68) + 'cqw'; el.style.top = rand(26, 62) + 'cqw';
+  el.innerHTML = '<div class="s-h">SỔ CẦU AN</div><div class="s-n"></div><div class="s-t"></div>';
+  el.querySelector('.s-n').textContent = name; el.querySelector('.s-t').textContent = text;
+  stage.appendChild(el); setTimeout(() => el.remove(), 6600);
+}
+
 /* ================= HÀNH ĐỘNG ================= */
 function thapHuong(name) {
-  name = clean(name) || 'Phật tử'; bump();
-  burst(60); strike(); ripples(51.5, 72, 2, 22, 1800);
-  pushNotice({ name, text: 'Đã thành kính thắp hương cầu an' });
+  name = clean(name) || 'Phật tử';
+  burst(60); strike(); ripples(51.5, 72, 2, 22, 1800); score(name, 5, 'huong');
+  pushNotice({ name, text: 'Đã thành kính thắp hương cầu an (+5 CĐ)' });
 }
 function thinhChuong(name) {
-  name = clean(name) || 'Phật tử'; bump();
-  bell(1); ripples(50, 46, 4, 36); pushNotice({ name, text: 'Đã thỉnh chuông cầu bình an' });
+  name = clean(name) || 'Phật tử';
+  bell(1); ripples(50, 46, 4, 36); score(name, 5, 'chuong');
+  pushNotice({ name, text: 'Đã thỉnh chuông cầu bình an (+5 CĐ)' });
 }
 function goMo(name) {
-  name = clean(name) || 'Phật tử'; bump();
+  name = clean(name) || 'Phật tử';
   for (let i = 0; i < 4; i++) setTimeout(() => { mo(i === 3); ripples(51.5, 72, 1, 26, 1400); }, i * 420);
-  pushNotice({ name, text: 'Đã gõ mõ niệm Phật' });
+  score(name, 3, 'mo'); pushNotice({ name, text: 'Đã gõ mõ niệm Phật (+3 CĐ)' });
 }
 function guiNguyen(name, text) {
   name = clean(name) || 'Phật tử'; text = clean(text, 60); if (!text) return;
-  bump(); addWish(name, text); bell(.45, 262);
-  pushNotice({ name, text: 'Đã gửi lời nguyện ước lên bảng' });
+  addWish(name, text); bell(.45, 262); score(name, 10); showSoc(name, text);
+  pushNotice({ name, text: 'Đã gửi lời nguyện ước (+10 CĐ)' });
+}
+function niemPhat(name, text) {  // bất kỳ comment nào cũng được ghi vào sổ cầu an
+  name = clean(name) || 'Phật tử'; text = clean(text, 60); if (text.length < 2) return;
+  score(name, 2); showSoc(name, text);
+}
+function qua(name, gift, coins) {
+  name = clean(name) || 'Phật tử';
+  const cd = Math.max(10, Math.round((Number(coins) || 1) * 2));
+  burst(90); strike(); bell(.7, 262); ripples(50, 46, 3, 36); score(name, cd, 'huong');
+  pushNotice({ name, text: 'Dâng quà ' + clean(gift, 20) + ' (+' + fmt(cd) + ' CĐ)' });
 }
 function handleComment(name, text) {
   text = String(text || '').trim(); if (!text) return;
-  const low = text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+  const low = text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
   if (/^(1|huong|thap huong)\b/.test(low)) return thapHuong(name);
   if (/^(2|chuong|thinh chuong)\b/.test(low)) return thinhChuong(name);
   if (/^(3|xam|que|xin xam|xin que)\b/.test(low)) return xinXam(name);
@@ -631,13 +792,54 @@ function handleComment(name, text) {
     const w = text.replace(/^(ước|nguyện)(\s+ước)?\s*[:\-]?\s*/i, '').trim();
     return guiNguyen(name, w || text);
   }
+  return niemPhat(name, text);
 }
-window.diChua = { thapHuong, thinhChuong, goMo, xinXam, guiNguyen, handleComment };
+window.diChua = { thapHuong, thinhChuong, goMo, xinXam, guiNguyen, handleComment, qua, niemPhat };
+renderCounters(); renderBoard();
+function resetScores() {
+  tot = { huong: 0, chuong: 0, xam: 0, mo: 0, cd: 0 }; people = {};
+  try { localStorage.removeItem(SKEY); } catch (e) {}
+  devs.forEach(d => d.el.remove()); devs.clear(); hall.classList.remove('has');
+  renderCounters(); renderBoard();
+}
 window.addEventListener('message', e => {
   const d = e.data; if (!d || typeof d !== 'object' || !d.diChua) return;
   if (d.type === 'comment') handleComment(d.name, d.text);
   else if (window.diChua[d.type]) window.diChua[d.type](d.name, d.text);
 });
+
+/* ================= KẾT NỐI LIVE: nhận comment TikTok từ máy chủ trung gian (TikTok-Live-Connector) ================= */
+let es = null, liveQ = [];
+const hLive = () => $('#hLive');
+function setLiveStatus(s) { const el = hLive(); if (el) el.textContent = 'Kết nối live: ' + s; }
+function connectLive(url) {
+  try { if (es) { es.close(); es = null; } } catch (e) {}
+  url = String(url || '').trim().replace(/\/+$/, '');
+  if (!url) { setLiveStatus('chưa nối'); return; }
+  if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  try { localStorage.setItem('dichua_server', url); } catch (e) {}
+  $('#hServer').value = url;
+  setLiveStatus('đang nối…');
+  try { es = new EventSource(url + '/events'); } catch (e) { setLiveStatus('địa chỉ không hợp lệ'); return; }
+  es.onopen = () => setLiveStatus('đã nối máy chủ');
+  es.onerror = () => setLiveStatus('mất kết nối, đang thử lại…');
+  es.onmessage = ev => { let d; try { d = JSON.parse(ev.data); } catch (_) { return; } onLiveEvent(d); };
+}
+function onLiveEvent(d) {
+  switch (d.type) {
+    case 'hello': case 'status': setLiveStatus(d.live ? 'đã nối TikTok LIVE ✔' : 'máy chủ đã nối, chờ phiên live bắt đầu…'); break;
+    case 'chat': case 'gift': case 'follow': case 'share':
+      liveQ.push(d); if (liveQ.length > 30) liveQ.shift(); break;
+  }
+}
+// xử lý lần lượt (mỗi 0,45 giây) để người xem đông cũng không bị dồn hiệu ứng
+setInterval(() => {
+  const d = liveQ.shift(); if (!d) return;
+  if (d.type === 'chat') handleComment(d.name, d.text);
+  else if (d.type === 'gift') qua(d.name, d.gift, d.coins);
+  else if (d.type === 'follow') thinhChuong(d.name);
+  else if (d.type === 'share') goMo(d.name);
+}, 450);
 
 /* ================= TỰ ĐỘNG CHUÔNG MÕ ================= */
 function autoSequence() {
@@ -653,11 +855,24 @@ function scheduleAuto() {
 
 /* ================= KHỞI ĐỘNG ================= */
 const actions = { huong: thapHuong, chuong: thinhChuong, xam: xinXam, mo: goMo };
-document.querySelectorAll('.btn').forEach(b => b.addEventListener('click', () => { initAudio(); actions[b.dataset.act](state.name); }));
+document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => { initAudio(); actions[b.dataset.act](state.name); }));
+
+/* ===== Nhạc nền (file mp3 do bạn tải lên cùng thư mục) ===== */
+const bgm = $('#bgm');
+let bgmVol = .35;
+try { const v = parseFloat(localStorage.getItem('dichua_vol')); if (!isNaN(v)) bgmVol = Math.min(1, Math.max(0, v)); } catch (e) {}
+if (params.get('music')) bgm.src = params.get('music');
+function applyBgm() { bgm.volume = bgmVol; bgm.muted = state.muted; $('#hVol').value = Math.round(bgmVol * 100); $('#hVolTxt').textContent = Math.round(bgmVol * 100); }
+function playBgm() { applyBgm(); const p = bgm.play(); if (p && p.catch) p.catch(() => {}); }
+$('#hVol').addEventListener('input', e => {
+  bgmVol = e.target.value / 100; applyBgm();
+  try { localStorage.setItem('dichua_vol', bgmVol); } catch (_) {}
+});
+applyBgm();
 
 async function enter() {
   if (state.started) return; state.started = true;
-  initAudio();
+  initAudio(); playBgm();
   $('#intro').classList.add('hide');
   try { if (navigator.wakeLock) await navigator.wakeLock.request('screen'); } catch (e) {}
   setTimeout(() => { bell(1); ripples(50, 46, 4, 36); burst(30); }, 350);
@@ -665,7 +880,7 @@ async function enter() {
 }
 $('#goBtn').addEventListener('click', enter);
 document.addEventListener('visibilitychange', async () => {
-  if (document.visibilityState === 'visible' && state.started) { try { if (navigator.wakeLock) await navigator.wakeLock.request('screen'); } catch (e) {} if (AC && AC.state === 'suspended') AC.resume(); }
+  if (document.visibilityState === 'visible' && state.started) { if (bgm.paused) bgm.play().catch(() => {}); try { if (navigator.wakeLock) await navigator.wakeLock.request('screen'); } catch (e) {} if (AC && AC.state === 'suspended') AC.resume(); }
 });
 
 // Bảng host: chạm 3 lần vào dòng tiêu đề (hoặc ?host=1, hoặc phím H)
@@ -678,7 +893,7 @@ $('#titlebar').addEventListener('click', () => {
 window.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return; if (e.key === 'h' || e.key === 'H') host.classList.toggle('open'); if (e.key === 'm' || e.key === 'M') $('#hMute').click(); });
 if (params.get('host') === '1') host.classList.add('open');
 $('#hAuto').addEventListener('change', e => state.auto = e.target.checked);
-$('#hMute').addEventListener('change', e => { state.muted = e.target.checked; if (master) master.gain.value = state.muted ? 0 : .9; });
+$('#hMute').addEventListener('change', e => { state.muted = e.target.checked; if (master) master.gain.value = state.muted ? 0 : .9; bgm.muted = state.muted; });
 host.addEventListener('click', e => {
   const b = e.target.closest('[data-h]'); if (!b) return;
   initAudio();
@@ -690,6 +905,8 @@ host.addEventListener('click', e => {
     case 'xam': xinXam(name); break;
     case 'nguyen': guiNguyen(name, wish); $('#hWish').value = ''; break;
     case 'close': host.classList.remove('open'); break;
+    case 'server': connectLive($('#hServer').value); break;
+    case 'reset': if (confirm('Xóa toàn bộ điểm công đức và bảng xếp hạng?')) resetScores(); break;
     case 'paste':
       $('#hPaste').value.split('\n').forEach((line, i) => {
         line = line.trim(); if (!line) return;
@@ -707,6 +924,10 @@ resize();
 lanes.forEach((l, i) => runLane(l, 600 + i * 2600));
 scheduleAuto();
 requestAnimationFrame(loop);
+{ // tự nối lại máy chủ live: ?server=https://... (hoặc địa chỉ đã lưu lần trước)
+  let saved = ''; try { saved = localStorage.getItem('dichua_server') || ''; } catch (e) {}
+  const s = params.get('server') || saved; if (s) connectLive(s);
+}
 if (params.get('skip') === '1') enter();
 })();
 </script>
