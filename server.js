@@ -79,6 +79,7 @@ function start() {
     broadcast({ type: 'gift', name: who(d), gift: (d.giftDetails && d.giftDetails.giftName) || '', count: d.repeatCount || 1,
       coins: ((d.giftDetails && d.giftDetails.diamondCount) || 1) * (d.repeatCount || 1) });
   });
+  conn.on(WebcastEvent.MEMBER, d => broadcast({ type: 'join', name: who(d) }));
   conn.on(WebcastEvent.FOLLOW, d => broadcast({ type: 'follow', name: who(d) }));
   conn.on(WebcastEvent.SHARE, d => broadcast({ type: 'share', name: who(d) }));
 

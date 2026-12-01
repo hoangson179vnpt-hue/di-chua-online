@@ -830,8 +830,26 @@ function onLiveEvent(d) {
     case 'hello': case 'status': setLiveStatus(d.live ? 'đã nối TikTok LIVE ✔' : 'máy chủ đã nối, chờ phiên live bắt đầu…'); break;
     case 'chat': case 'gift': case 'follow': case 'share':
       liveQ.push(d); if (liveQ.length > 30) liveQ.shift(); break;
+    case 'join': { // người vừa vào xem: chào 1 lần mỗi người
+      const k = clean(d.name); if (!k || greeted.has(k)) break;
+      greeted.add(k); if (joinQ.length < 6) joinQ.push(k); break;
+    }
   }
 }
+const greeted = new Set(), joinQ = [];
+const LOI_CHAO = [
+  'Chào mừng vào chùa · Nam Mô A Di Đà Phật 🙏',
+  'Hoan hỉ đón bạn · Chúc bình an, an lạc',
+  'A Di Đà Phật · Chúc bạn tâm an, vạn sự lành',
+  'Chào mừng quý Phật tử · Phúc lộc đầy nhà',
+  'Thiện duyên đưa bạn đến · Chúc mọi sự hanh thông',
+  'Nam Mô A Di Đà Phật · Chúc gia đạo bình an'
+];
+// chào từng người, cách nhau 3,5 giây (đông người vào cũng không bị dồn)
+setInterval(() => {
+  const n = joinQ.shift(); if (!n) return;
+  pushNotice({ name: shortName(n), text: LOI_CHAO[Math.floor(Math.random() * LOI_CHAO.length)] });
+}, 3500);
 // xử lý lần lượt (mỗi 0,45 giây) để người xem đông cũng không bị dồn hiệu ứng
 setInterval(() => {
   const d = liveQ.shift(); if (!d) return;
