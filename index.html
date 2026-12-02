@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Noto+Serif:wght@600;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.1"></script>
 <style>
 :root{
   --gold:#e8c46a; --gold-soft:#f6e2a8; --gold-deep:#b8893a;
@@ -803,9 +802,10 @@ function resetScores() {
   renderCounters(); renderBoard();
 }
 window.addEventListener('message', e => {
+  if (e.origin !== location.origin) return; // chỉ nhận lệnh từ chính trang này, không nhận từ trang lạ
   const d = e.data; if (!d || typeof d !== 'object' || !d.diChua) return;
   if (d.type === 'comment') handleComment(d.name, d.text);
-  else if (window.diChua[d.type]) window.diChua[d.type](d.name, d.text);
+  else if (Object.prototype.hasOwnProperty.call(window.diChua, d.type)) window.diChua[d.type](d.name, d.text);
 });
 
 /* ================= KẾT NỐI LIVE: nhận comment TikTok từ máy chủ trung gian (TikTok-Live-Connector) ================= */
@@ -821,7 +821,7 @@ function connectLive(url) {
   $('#hServer').value = url;
   setLiveStatus('đang nối…');
   try { es = new EventSource(url + '/events'); } catch (e) { setLiveStatus('địa chỉ không hợp lệ'); return; }
-  es.onopen = () => setLiveStatus('đã nối máy chủ');
+  es.onopen = () => setLiveStatus('đã nối máy chủ ' + url.replace(/^https?:\/\//i, ''));
   es.onerror = () => setLiveStatus('mất kết nối, đang thử lại…');
   es.onmessage = ev => { let d; try { d = JSON.parse(ev.data); } catch (_) { return; } onLiveEvent(d); };
 }
